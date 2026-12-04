@@ -47,7 +47,7 @@
 
 ## 3. Netlify (Free Frontend)
 
-The root [`netlify.toml`](../netlify.toml) pre-configures `base = "frontend"`, `command = "npm run build"`, and `publish = ".next"` so Netlify detects the Next.js App Router automatically (and [`frontend/next.config.mjs`](../frontend/next.config.mjs) skips `output: "standalone"` when `NETLIFY` is set).
+The root [`netlify.toml`](../netlify.toml) pre-configures `base = "frontend"`, `command = "npm run build"`, `publish = "out"`, and `NETLIFY_NEXT_PLUGIN_SKIP = "true"`, and [`frontend/next.config.mjs`](../frontend/next.config.mjs) enables static HTML export (`output: "export"`) whenever `NETLIFY` is set so every page is served directly without requiring Netlify's Next.js runtime plugin.
 
 1. Go to **[https://app.netlify.com](https://app.netlify.com)** and sign in with **GitHub**.
 2. Click **Add new site** → **Import an existing project** → choose **Deploy with GitHub** → select **`UsmanBari/mizan-ai`**.
@@ -55,9 +55,9 @@ The root [`netlify.toml`](../netlify.toml) pre-configures `base = "frontend"`, `
    - **Branch to deploy**: `main`
    - **Base directory**: `frontend`
    - **Build command**: `npm run build`
-   - **Publish directory**: `.next`
+   - **Publish directory**: `out` *(overridden automatically by `netlify.toml`, or set `out` in the UI too)*
 4. Click **Add environment variables** → **New variable**:
    - **Key**: `NEXT_PUBLIC_API_URL`
    - **Value**: `https://mizan-ai-api-wap0.onrender.com` *(no trailing slash)*
-5. Click **Deploy mizan-ai**. If an earlier deploy cached a stale build or showed `Page not found`, go to **Deploys → Trigger deploy → Clear cache and deploy site**, and check the deploy log to confirm the Netlify Next.js Runtime ran.
+5. Click **Deploy mizan-ai**. If an earlier deploy cached a stale build or showed `Page not found`, go to **Deploys → Trigger deploy → Clear cache and deploy site** and check the deploy log to confirm `frontend/out` was published.
 6. *(Optional)* Copy your Netlify URL (e.g. `https://mizan-ai.netlify.app`) and add `MIZAN_CORS_ORIGINS` = `https://mizan-ai.netlify.app,http://localhost:3000` in Render Environment Variables (all `*.netlify.app` and `*.vercel.app` origins are also matched by `cors_origin_regex` by default).

@@ -15,6 +15,7 @@ eval/data/psx_pdfs/
 eval/results/judge_cache.json
 frontend/node_modules/
 frontend/.next/
+frontend/out/
 frontend/next-env.d.ts
 .ipynb_checkpoints/
 eval/data/uploads/
