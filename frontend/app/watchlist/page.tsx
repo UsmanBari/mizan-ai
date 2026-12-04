@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { api, postJSON } from "@/lib/api";
 
 type W = { symbol: string; chat_id: string; email: string };
-type A = { symbol: string; doc_id: string; title: string; summary: string; created_at: string; channels: string[] };
+type A = { symbol: string; doc_id: string; title: string; summary: string; created_at: string; channels: string[];
+  needs_review?: boolean; review_reasons?: string[] };
 
 export default function Watchlist() {
   const [list, setList] = useState<W[]>([]);
@@ -80,13 +81,17 @@ export default function Watchlist() {
       </section>
 
       <section className="block">
-        <h2>Alerts sent</h2>
+        <h2>Alerts</h2>
         {alerts.length === 0 && <p className="muted">No alerts yet. Watch a company, then press "Check now" to test.</p>}
         <ul className="alerts">
           {alerts.map((a, i) => (
             <li key={i}>
               <div className="alert-head"><strong>{a.title}</strong>
-                <span className="muted">{new Date(a.created_at).toLocaleString()}, sent by {a.channels.join(" and ") || "the app only"}</span></div>
+                {a.needs_review && <span className="badge-review">Needs review</span>}
+                <span className="muted">{new Date(a.created_at).toLocaleString()}, {a.needs_review ? "not sent" : `sent by ${a.channels.join(" and ") || "the app only"}`}</span></div>
+              {a.needs_review && (a.review_reasons || []).length > 0 && (
+                <p className="review-note">Held back because the extracted figures failed a check: {(a.review_reasons || []).join("; ")}. Check the report before relying on this alert.</p>
+              )}
               <p>{a.summary}</p>
             </li>
           ))}

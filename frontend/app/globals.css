@@ -323,3 +323,13 @@ svg .bar.calc { fill: var(--computed); }
 .refusal { border-left: 3px solid var(--unverified); background: var(--unverified-bg); padding: 12px var(--s2); border-radius: 0 var(--r-md) var(--r-md) 0; }
 .refusal h2 { font-size: var(--t15); margin-bottom: 4px; }
 .refusal p:last-child { margin-bottom: 0; }
+.badge-review { display: inline-block; font-size: var(--t13); font-weight: 650; color: var(--unverified); background: var(--unverified-bg);
+                border: 1px solid #e9c68f; border-radius: 999px; padding: 1px 10px; margin: 0 var(--s1); }
+.review-note { font-size: var(--t13); color: var(--unverified); margin: 4px 0 var(--s1); }
+/* follow-up thread on the Ask page */
+.thread { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); max-width: 65ch; }
+.thread li { border-left: 3px solid var(--line); padding: 4px 0 4px var(--s2); }
+.thread-q, .current-q { font-weight: 650; margin: 0 0 4px; }
+.thread-a { color: var(--ink-2); font-size: var(--t15); }
+.thread-a p:last-child { margin-bottom: 0; }
+.current-q { font-size: var(--t18); }

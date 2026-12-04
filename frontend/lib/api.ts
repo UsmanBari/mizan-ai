@@ -19,6 +19,9 @@ export type Answer = {
   explanation?: string;
   refusal_reason?: string | null;
   basis?: string | null;
+  session_id?: string | null;   // follow-up questions share one session
+  followup?: boolean;           // earlier turns were used to read this question
+  incomplete?: boolean;         // step limit reached: partial evidence only
 };
 export type ReportedFigure = { field: string; value: number; unit?: string; statement?: string; period?: string; page?: number | null; doc_id?: string };
 export type CalculatedValue = { name: string; formula: string; result: number | null;

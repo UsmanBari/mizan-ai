@@ -32,6 +32,12 @@ export default function AskPage() {
   const [elapsed, setElapsed] = useState(0);
   const [err, setErr] = useState("");
   const [view, setView] = useState<View | null>(null);
+  // follow-up questions: one session id per analysis, earlier turns shown as a thread
+  const [sid, setSid] = useState("");
+  const [thread, setThread] = useState<{ q: string; a: Answer }[]>([]);
+  const newSid = () => (typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID() : `s${Date.now()}${Math.random().toString(36).slice(2, 10)}`);
+  useEffect(() => { setSid(newSid()); }, []);
 
   const loadDocs = () => api<Doc[]>("/documents").then(setDocs).catch(e => { setDocs([]); setErr(e.message); });
   useEffect(() => { loadDocs(); }, []);
@@ -72,12 +78,19 @@ export default function AskPage() {
   }, [ans]);
   const total = tally.found + tally.computed + tally.unverified;
 
+  function newAnalysis() {
+    if (sid) api(`/sessions/${sid}`, { method: "DELETE" }).catch(() => {});
+    setSid(newSid()); setThread([]); setAns(null); setView(null); setErr(""); setQ("");
+  }
+
   async function ask() {
-    if (!q.trim() || busy) return;
-    setBusy(true); setErr(""); setAns(null); setView(null);
+    if (busy) return;
+    if (!q.trim()) { setErr("Type a question first, for example: What was Lucky Cement's revenue in FY2026?"); return; }
+    setBusy(true); setErr(""); setView(null);
     try {
-      const a = await postJSON<Answer>("/ask", { question: q, mode, doc_ids: scope ? [scope] : null });
-      setAns(a);
+      const a = await postJSON<Answer>("/ask", { question: q, mode, doc_ids: scope ? [scope] : null, session_id: sid || null });
+      if (ans) setThread(t => [...t, { q: ans.question, a: ans }]);
+      setAns(a); setQ("");
       const first = a.evidence?.find(e => e.status === "found");
       // open the evidence for the first printed number on wide screens only; on phones it is a sheet
       if (first?.doc_id && window.matchMedia("(min-width: 981px)").matches)
@@ -159,7 +172,7 @@ export default function AskPage() {
 
       <div className="ask-box">
         <textarea value={q} onChange={e => setQ(e.target.value)} aria-label="Your question" rows={2}
-          placeholder={`e.g. ${examples[0] ?? "What was profit after tax?"}`}
+          placeholder={ans ? "Ask a follow-up, e.g. Why did it go up? or What about last year?" : `e.g. ${examples[0] ?? "What was profit after tax?"}`}
           onKeyDown={e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }} />
         <div className="ask-bar">
           <select value={scope} onChange={e => setScope(e.target.value)} aria-label="Which report">
@@ -167,6 +180,9 @@ export default function AskPage() {
             {docs.map(d => <option key={d.doc_id} value={d.doc_id}>{docLabel(d.doc_id, docs)}</option>)}
           </select>
           <span className="grow" />
+          {(ans || thread.length > 0) && (
+            <button type="button" className="secondary" onClick={newAnalysis} disabled={busy}>New analysis</button>
+          )}
           <button type="button" className="primary" onClick={ask} disabled={busy}>
             {busy ? <><span className="spinner on-dark" aria-hidden="true" />Reading the report… {elapsed}s</> : "Ask"}
           </button>
@@ -195,9 +211,23 @@ export default function AskPage() {
       )}
       {err && <p className="err" role="alert">{err}</p>}
 
+      {thread.length > 0 && (
+        <ol className="thread" aria-label="Earlier in this analysis">
+          {thread.map((t, i) => (
+            <li key={i}>
+              <p className="thread-q">{t.q}</p>
+              <div className="thread-a"><Markdown text={t.a.answer} /></div>
+            </li>
+          ))}
+        </ol>
+      )}
+
       {ans && (
         <div className="workspace">
           <section className="answer-col" aria-label="Answer">
+            <p className="current-q">{ans.question}</p>
+            {ans.followup && <p className="hint">Read as a follow-up to your earlier questions in this analysis.</p>}
+            {ans.incomplete && <p className="notice">Mizan reached its step limit before finishing. Below is only what it had verified; try naming the company and year, or pick the report in the list.</p>}
             {total > 0 && (
               <div className="provenance">
                 <ProvenanceLegend />
