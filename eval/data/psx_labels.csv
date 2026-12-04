@@ -59,12 +59,12 @@ ATRL_FY2026,ATRL,Attock Refinery Limited,2026-06-30,thousands,true,net_profit,26
 ATRL_FY2026,ATRL,Attock Refinery Limited,2026-06-30,thousands,true,eps_basic,244.45,83.93,236,burhan,Earnings per share - basic and diluted (Rupees) | type: annual | verify: burhan
 ATRL_FY2026,ATRL,Attock Refinery Limited,2026-06-30,thousands,true,total_assets,293173169,220143508,235,burhan,TOTAL ASSETS | filled by hand | verify: burhan
 ATRL_FY2026,ATRL,Attock Refinery Limited,2026-06-30,thousands,true,total_equity,186398731,153302673,234,burhan,unlabelled subtotal of share capital and reserves | filled by hand | verify: burhan
-APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,revenue,533096747,474097307,184,claude-draft,NET SALES | type: annual | verify: usman
-APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,profit_before_tax,27712542,16978879,184,claude-draft,PROFIT BEFORE TAXATION | type: annual | verify: usman
-APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,net_profit,16958895,10392588,184,claude-draft,PROFIT FOR THE YEAR | type: annual | verify: usman
-APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,eps_basic,136.31,83.53,184,claude-draft,Earnings per share - Basic and diluted (Rupees) | type: annual | verify: usman
-APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,total_assets,139456377,122302709,183,claude-draft,Total assets | type: annual | verify: usman
-APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,total_equity,75486139,62628870,182,claude-draft,SHARE CAPITAL AND RESERVES | type: annual | verify: usman
+APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,revenue,533096747,474097307,184,burhan,NET SALES | type: annual | verify: usman
+APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,profit_before_tax,27712542,16978705,184,burhan,PROFIT BEFORE TAXATION (after final taxes - levies) | verify: burhan
+APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,net_profit,16958895,10392588,184,burhan,PROFIT FOR THE YEAR | type: annual | verify: usman
+APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,eps_basic,136.31,83.53,184,burhan,Earnings per share - Basic and diluted (Rupees) | type: annual | verify: usman
+APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,total_assets,139456377,122302709,183,burhan,unlabelled total of assets | verify: burhan
+APL_FY2026,APL,Attock Petroleum Limited,2026-06-30,thousands,false,total_equity,75486139,62628870,182,burhan,unlabelled subtotal of share capital and reserves | verify: burhan
 KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,revenue,38530653234,37535700372,148,burhan,Revenue from contract with customers - net | type: annual | verify: burhan
 KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,profit_before_tax,15927964099,17688192049,148,burhan,Profit before taxation | type: annual | verify: burhan
 KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,net_profit,10697459177,11575154071,148,burhan,Profit after taxation | type: annual | verify: burhan
