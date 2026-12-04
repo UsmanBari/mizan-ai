@@ -1,2 +1,3 @@
-/** @type {import('next').NextConfig} */
-export default process.env.NETLIFY ? {} : { output: "standalone" };
+export default process.env.NETLIFY
+  ? { output: "export", images: { unoptimized: true } }
+  : { output: "standalone" };
