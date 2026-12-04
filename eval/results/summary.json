@@ -618,47 +618,43 @@
       "judge_share": 0.037
     },
     "agent": {
-      "runs": 1,
+      "runs": 2,
       "accuracy_per_run": [
-        0.881
+        0.881,
+        0.86
       ],
-      "incomplete_runs": [
-        {
-          "run": 2,
-          "n_graded": 141,
-          "n_target": 243
-        }
-      ],
-      "accuracy_mean": 0.881,
-      "accuracy_std": 0.0,
+      "incomplete_runs": [],
+      "accuracy_mean": 0.87,
+      "accuracy_std": 0.01,
       "accuracy_by_type": {
-        "cross_company": 0.926,
+        "cross_company": 0.917,
         "growth": 1.0,
         "lookup": 0.944,
-        "ratio": 0.963,
-        "unanswerable": 0.63
+        "ratio": 0.954,
+        "unanswerable": 0.602
       },
-      "numeric_accuracy": 0.973,
-      "refusal_rate": 0.14,
-      "hallucination_rate": 0.024,
-      "grounding_mean": 0.91,
-      "gold_page_retrieved": 0.995,
-      "citation_correct": 0.958,
-      "inline_page_mismatch_rate": 0.012,
-      "latency_p50_s": 4.65,
-      "latency_p95_s": 8.46,
-      "cost_per_request_usd": 0.00759,
+      "numeric_accuracy": 0.97,
+      "refusal_rate": 0.138,
+      "hallucination_rate": 0.029,
+      "grounding_mean": 0.9,
+      "gold_page_retrieved": 0.992,
+      "citation_correct": 0.955,
+      "inline_page_mismatch_rate": 0.008,
+      "latency_p50_s": 5.93,
+      "latency_p95_s": 25.42,
+      "cost_per_request_usd": 0.00758,
       "api_failure_rate": 0.0,
-      "steps_mean": 3.97,
-      "tool_calls_per_task": 1.49,
+      "steps_mean": 3.98,
+      "tool_calls_per_task": 1.47,
       "calc_tool_success_rate": 1.0,
       "error_causes": {
         "wrong_value_or_reasoning_with_evidence": 1,
-        "agent_step_limit": 8,
-        "false_answer_on_unanswerable": 20
+        "agent_step_limit": 17,
+        "false_answer_on_unanswerable": 43,
+        "refusal_despite_evidence": 2
       },
-      "n_graded": 243,
-      "judge_share": 0.016
+      "n_graded": 486,
+      "judge_share": 0.014
     },
     "paired_tests": {
       "rag_direct_vs_rag_calc": {
@@ -668,14 +664,14 @@
         "n": 243
       },
       "rag_direct_vs_agent": {
-        "a_only_correct": 12,
-        "b_only_correct": 94,
+        "a_only_correct": 17,
+        "b_only_correct": 89,
         "p_value": 0.0,
         "n": 243
       },
       "rag_calc_vs_agent": {
-        "a_only_correct": 11,
-        "b_only_correct": 100,
+        "a_only_correct": 15,
+        "b_only_correct": 94,
         "p_value": 0.0,
         "n": 243
       }
@@ -1604,13 +1600,13 @@
       "tool_selection_inferred": true
     },
     "psx_v2_agent_run2": {
-      "n": 141,
-      "task_success": 0.957,
-      "correct_tool_selection": 1.0,
+      "n": 243,
+      "task_success": 0.86,
+      "correct_tool_selection": 0.905,
       "tool_call_success_rate": 1.0,
-      "steps_mean": 4.18,
-      "steps_p95": 7,
-      "step_limit_hits": 6,
+      "steps_mean": 3.98,
+      "steps_p95": 8,
+      "step_limit_hits": 14,
       "tool_selection_inferred": false
     },
     "psx_v2_bm25_agent_run1": {
@@ -1712,41 +1708,41 @@
     "rag_calc": {
       "runs": 1,
       "accuracy_per_run": [
-        0.125
+        0.067
       ],
       "incomplete_runs": [],
-      "accuracy_mean": 0.125,
+      "accuracy_mean": 0.067,
       "accuracy_std": 0.0,
       "accuracy_by_type": {
-        "cross_company": 0.125
+        "cross_company": 0.067
       },
       "numeric_accuracy": 1,
       "refusal_rate": 0.875,
       "hallucination_rate": 0.0,
-      "grounding_mean": 1.0,
-      "gold_page_retrieved": 0.75,
-      "citation_correct": 0.125,
+      "grounding_mean": 0.955,
+      "gold_page_retrieved": 0.875,
+      "citation_correct": 0.312,
       "inline_page_mismatch_rate": 0,
-      "latency_p50_s": 31.62,
-      "latency_p95_s": 56.31,
-      "cost_per_request_usd": 0.00167,
-      "api_failure_rate": 0.111,
+      "latency_p50_s": 31.41,
+      "latency_p95_s": 61.34,
+      "cost_per_request_usd": 0.00165,
+      "api_failure_rate": 0.059,
       "steps_mean": 0,
-      "tool_calls_per_task": 0.25,
-      "calc_tool_success_rate": 0.5,
+      "tool_calls_per_task": 0.19,
+      "calc_tool_success_rate": 0.333,
       "error_causes": {
         "refusal_after_retrieval_miss": 1,
-        "refusal_despite_evidence": 6
+        "refusal_despite_evidence": 13
       },
-      "n_graded": 8,
+      "n_graded": 15,
       "judge_share": 0.0
     },
     "paired_tests": {
       "rag_direct_vs_rag_calc": {
-        "a_only_correct": 3,
+        "a_only_correct": 5,
         "b_only_correct": 0,
-        "p_value": 0.25,
-        "n": 8
+        "p_value": 0.0625,
+        "n": 15
       }
     }
   },
@@ -1804,50 +1800,50 @@
         }
       },
       "rag_calc": {
-        "n_paired": 8,
+        "n_paired": 16,
         "gemini-3.5-flash-lite": {
-          "overall_accuracy": 0.0,
-          "answerable_accuracy": 0.0,
+          "overall_accuracy": 0.062,
+          "answerable_accuracy": 0.062,
           "hallucination_rate": 0.0,
-          "refusal_rate": 0.875,
+          "refusal_rate": 0.812,
           "stages": {
-            "extraction_accuracy": 0.25,
-            "operand_selection_accuracy": 0.375,
+            "extraction_accuracy": 0.312,
+            "operand_selection_accuracy": 0.438,
             "formula_selection_accuracy": 0,
             "arithmetic_accuracy": 0,
-            "answerable_accuracy": 0.0,
-            "overall_accuracy": 0.0
+            "answerable_accuracy": 0.062,
+            "overall_accuracy": 0.062
           },
           "latency_p50_s": 1.24,
-          "latency_p95_s": 1.55,
-          "cost_per_request_usd": 0.0015
+          "latency_p95_s": 2.06,
+          "cost_per_request_usd": 0.00171
         },
         "openai/gpt-oss-120b": {
-          "overall_accuracy": 0.125,
-          "answerable_accuracy": 0.125,
-          "hallucination_rate": 0.0,
+          "overall_accuracy": 0.062,
+          "answerable_accuracy": 0.062,
+          "hallucination_rate": 0.5,
           "refusal_rate": 0.875,
           "stages": {
             "extraction_accuracy": 0.125,
-            "operand_selection_accuracy": 0.25,
-            "formula_selection_accuracy": 0.25,
-            "arithmetic_accuracy": 0.125,
-            "answerable_accuracy": 0.125,
-            "overall_accuracy": 0.125
+            "operand_selection_accuracy": 0.188,
+            "formula_selection_accuracy": 0.188,
+            "arithmetic_accuracy": 0.062,
+            "answerable_accuracy": 0.062,
+            "overall_accuracy": 0.062
           },
-          "latency_p50_s": 31.62,
-          "latency_p95_s": 56.31,
-          "cost_per_request_usd": 0.00167
+          "latency_p50_s": 31.41,
+          "latency_p95_s": 61.34,
+          "cost_per_request_usd": 0.00165
         },
         "mcnemar_overall": {
-          "n": 8,
-          "a_only_correct": 0,
+          "n": 16,
+          "a_only_correct": 1,
           "b_only_correct": 1,
           "p_value": 1.0
         },
         "mcnemar_answerable": {
-          "n": 8,
-          "a_only_correct": 0,
+          "n": 16,
+          "a_only_correct": 1,
           "b_only_correct": 1,
           "p_value": 1.0
         }
@@ -2067,11 +2063,95 @@
         "n_runs": 2
       },
       "agent|hybridx": {
-        "note": "1 complete run(s); need 2+",
-        "n_graded_per_run": [
-          243,
-          141
-        ]
+        "overall_accuracy": {
+          "mean": 0.871,
+          "std": 0.015,
+          "values": [
+            0.881,
+            0.86
+          ]
+        },
+        "answerable_accuracy": {
+          "mean": 0.947,
+          "std": 0.007,
+          "values": [
+            0.952,
+            0.942
+          ]
+        },
+        "extraction_accuracy": {
+          "mean": 0.948,
+          "std": 0.015,
+          "values": [
+            0.958,
+            0.937
+          ]
+        },
+        "operand_selection_accuracy": {
+          "mean": 0.867,
+          "std": 0.008,
+          "values": [
+            0.873,
+            0.862
+          ]
+        },
+        "formula_selection_accuracy": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "arithmetic_accuracy": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "abstention_precision": {
+          "mean": 0.97,
+          "std": 0.043,
+          "values": [
+            1.0,
+            0.939
+          ]
+        },
+        "abstention_recall": {
+          "mean": 0.602,
+          "std": 0.04,
+          "values": [
+            0.63,
+            0.574
+          ]
+        },
+        "abstention_f1": {
+          "mean": 0.743,
+          "std": 0.042,
+          "values": [
+            0.773,
+            0.713
+          ]
+        },
+        "selective_accuracy": {
+          "mean": 0.855,
+          "std": 0.009,
+          "values": [
+            0.861,
+            0.848
+          ]
+        },
+        "hallucination_rate": {
+          "mean": 0.029,
+          "std": 0.007,
+          "values": [
+            0.024,
+            0.033
+          ]
+        },
+        "n_runs": 2
       }
     }
   },
