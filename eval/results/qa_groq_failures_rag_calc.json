@@ -218,5 +218,16 @@
   "gold_page_retrieved": false,
   "answerable": true,
   "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_POWER_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was Power Cement Limited (POWER)'s unconsolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "364.35%",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
  }
 ]
