@@ -501,6 +501,96 @@
   },
   {
     "extractor": "rules",
+    "doc_id": "APL_FY2026",
+    "field": "revenue",
+    "gold": 533096747.0,
+    "pred": 117783636.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 184,
+    "pages_used": [
+      174,
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "APL_FY2026",
+    "field": "profit_before_tax",
+    "gold": 27712542.0,
+    "pred": 6215715.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 184,
+    "pages_used": [
+      174,
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "APL_FY2026",
+    "field": "net_profit",
+    "gold": 16958895.0,
+    "pred": 3811127.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 184,
+    "pages_used": [
+      174,
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "APL_FY2026",
+    "field": "eps_basic",
+    "gold": 136.31,
+    "pred": 30.63,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 184,
+    "pages_used": [
+      174,
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "APL_FY2026",
+    "field": "total_assets",
+    "gold": 139456377.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 183,
+    "pages_used": [
+      174,
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "APL_FY2026",
+    "field": "total_equity",
+    "gold": 75486139.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 182,
+    "pages_used": [
+      174,
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "rules",
     "doc_id": "KOHC_FY2026",
     "field": "revenue",
     "gold": 38530653234.0,
@@ -576,6 +666,48 @@
   },
   {
     "extractor": "rules",
+    "doc_id": "BERG_FY2026",
+    "field": "revenue",
+    "gold": 9176156.0,
+    "pred": 285000.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 129,
+    "pages_used": [
+      128,
+      129,
+      130
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "BERG_FY2026",
+    "field": "profit_before_tax",
+    "gold": 506230.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 129,
+    "pages_used": [
+      128,
+      129,
+      130
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "BERG_FY2026",
+    "field": "net_profit",
+    "gold": 310317.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 129,
+    "pages_used": [
+      128,
+      129,
+      130
+    ]
+  },
+  {
+    "extractor": "rules",
     "doc_id": "MTL_FY2026",
     "field": "revenue",
     "gold": 64238354.0,
@@ -647,6 +779,62 @@
       91,
       194,
       195
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DADX_FY2026",
+    "field": "revenue",
+    "gold": 959910.0,
+    "pred": -120248.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38,
+      39
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DADX_FY2026",
+    "field": "profit_before_tax",
+    "gold": 516723.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38,
+      39
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DADX_FY2026",
+    "field": "eps_basic",
+    "gold": 44.56,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38,
+      39
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DADX_FY2026",
+    "field": "total_equity",
+    "gold": 914485.0,
+    "pred": 2973108.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 37,
+    "pages_used": [
+      37,
+      38,
+      39
     ]
   },
   {
@@ -737,6 +925,156 @@
       27,
       28,
       29
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DGKC_Q1FY2027",
+    "field": "revenue",
+    "gold": 25046467.0,
+    "pred": 22961889.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      18,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DGKC_Q1FY2027",
+    "field": "profit_before_tax",
+    "gold": 4040906.0,
+    "pred": 3495652.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      18,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DGKC_Q1FY2027",
+    "field": "net_profit",
+    "gold": 2636133.0,
+    "pred": 2323198.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      18,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DGKC_Q1FY2027",
+    "field": "eps_basic",
+    "gold": 6.02,
+    "pred": 5.3,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      18,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "DGKC_Q1FY2027",
+    "field": "total_assets",
+    "gold": 212890003.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 35,
+    "pages_used": [
+      18,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "revenue",
+    "gold": 137170417.0,
+    "pred": 77752978.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      12,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "profit_before_tax",
+    "gold": 7708245.0,
+    "pred": 5387952.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      12,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "net_profit",
+    "gold": 6411931.0,
+    "pred": 3309848.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      12,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "eps_basic",
+    "gold": 60.14,
+    "pred": 31.04,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      12,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "rules",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "total_equity",
+    "gold": 159181156.0,
+    "pred": 230471209.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 34,
+    "pages_used": [
+      12,
+      34,
+      35,
+      36
     ]
   },
   {
@@ -1015,6 +1353,34 @@
   },
   {
     "extractor": "columns",
+    "doc_id": "APL_FY2026",
+    "field": "total_assets",
+    "gold": 139456377.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 183,
+    "pages_used": [
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "APL_FY2026",
+    "field": "total_equity",
+    "gold": 75486139.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 182,
+    "pages_used": [
+      182,
+      183,
+      184
+    ]
+  },
+  {
+    "extractor": "columns",
     "doc_id": "KOHC_FY2026",
     "field": "total_assets",
     "gold": 80009239225.0,
@@ -1039,6 +1405,32 @@
       146,
       147,
       148
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "BERG_FY2026",
+    "field": "profit_before_tax",
+    "gold": 506230.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 129,
+    "pages_used": [
+      128,
+      129
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "BERG_FY2026",
+    "field": "net_profit",
+    "gold": 310317.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 129,
+    "pages_used": [
+      128,
+      129
     ]
   },
   {
@@ -1071,6 +1463,84 @@
   },
   {
     "extractor": "columns",
+    "doc_id": "DADX_FY2026",
+    "field": "revenue",
+    "gold": 959910.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "DADX_FY2026",
+    "field": "profit_before_tax",
+    "gold": 516723.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "DADX_FY2026",
+    "field": "net_profit",
+    "gold": 479682.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "DADX_FY2026",
+    "field": "eps_basic",
+    "gold": 44.56,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 38,
+    "pages_used": [
+      37,
+      38
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "DADX_FY2026",
+    "field": "total_assets",
+    "gold": 2973109.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 37,
+    "pages_used": [
+      37,
+      38
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "DADX_FY2026",
+    "field": "total_equity",
+    "gold": 914485.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 37,
+    "pages_used": [
+      37,
+      38
+    ]
+  },
+  {
+    "extractor": "columns",
     "doc_id": "MLCF_Q1FY2027",
     "field": "total_assets",
     "gold": 245332202.0,
@@ -1081,6 +1551,76 @@
       27,
       28,
       29
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "DGKC_Q1FY2027",
+    "field": "total_assets",
+    "gold": 212890003.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 35,
+    "pages_used": [
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "profit_before_tax",
+    "gold": 7708245.0,
+    "pred": 7829633.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "net_profit",
+    "gold": 6411931.0,
+    "pred": 4804409.0,
+    "cause": "wrong_line_item_or_consolidation",
+    "gold_page": 36,
+    "pages_used": [
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "eps_basic",
+    "gold": 60.14,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 36,
+    "pages_used": [
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "extractor": "columns",
+    "doc_id": "ATRL_H1FY2026",
+    "field": "total_equity",
+    "gold": 159181156.0,
+    "pred": null,
+    "cause": "missing_field",
+    "gold_page": 34,
+    "pages_used": [
+      34,
+      35,
+      36
     ]
   },
   {
@@ -1242,8 +1782,8 @@
     "doc_id": "ATRL_FY2026",
     "field": "total_assets",
     "gold": 293173169.0,
-    "pred": 277786810.0,
-    "cause": "page_not_located",
+    "pred": null,
+    "cause": "missing_field_page_not_located",
     "gold_page": 235,
     "pages_used": [
       148,
@@ -1257,8 +1797,8 @@
     "doc_id": "ATRL_FY2026",
     "field": "total_equity",
     "gold": 186398731.0,
-    "pred": 172804030.0,
-    "cause": "page_not_located",
+    "pred": null,
+    "cause": "missing_field_page_not_located",
     "gold_page": 234,
     "pages_used": [
       148,
@@ -1275,21 +1815,6 @@
     "pred": null,
     "cause": "missing_field_page_not_located",
     "gold_page": 147,
-    "pages_used": [
-      55,
-      58,
-      74,
-      148
-    ]
-  },
-  {
-    "extractor": "api",
-    "doc_id": "KOHC_FY2026",
-    "field": "total_equity",
-    "gold": 58646462536.0,
-    "pred": null,
-    "cause": "missing_field_page_not_located",
-    "gold_page": 146,
     "pages_used": [
       55,
       58,
@@ -1415,8 +1940,8 @@
     "doc_id": "ATRL_FY2026",
     "field": "total_assets",
     "gold": 293173169.0,
-    "pred": 277786810.0,
-    "cause": "page_not_located",
+    "pred": null,
+    "cause": "missing_field_page_not_located",
     "gold_page": 235,
     "pages_used": [
       148,
@@ -1430,8 +1955,8 @@
     "doc_id": "ATRL_FY2026",
     "field": "total_equity",
     "gold": 186398731.0,
-    "pred": 172804030.0,
-    "cause": "page_not_located",
+    "pred": null,
+    "cause": "missing_field_page_not_located",
     "gold_page": 234,
     "pages_used": [
       148,
@@ -1448,21 +1973,6 @@
     "pred": null,
     "cause": "missing_field_page_not_located",
     "gold_page": 147,
-    "pages_used": [
-      55,
-      58,
-      74,
-      148
-    ]
-  },
-  {
-    "extractor": "api+columns",
-    "doc_id": "KOHC_FY2026",
-    "field": "total_equity",
-    "gold": 58646462536.0,
-    "pred": null,
-    "cause": "missing_field_page_not_located",
-    "gold_page": 146,
     "pages_used": [
       55,
       58,
