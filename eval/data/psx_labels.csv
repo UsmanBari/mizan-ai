@@ -71,12 +71,12 @@ KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,net_profit,1
 KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,eps_basic,11.64,11.97,148,burhan,Earnings per share - basic and diluted | type: annual | verify: burhan
 KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,total_assets,80009239225,66794311768,147,burhan,unlabelled total of assets | filled by hand | verify: burhan
 KOHC_FY2026,KOHC,Kohat Cement Company Limited,2026-06-30,units,true,total_equity,58646462536,47955194787,146,burhan,unlabelled subtotal of share capital and reserves | filled by hand | verify: burhan
-BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,revenue,9176156,8944694,129,claude-draft,Revenue from contract with customers - net | type: annual | verify: usman
-BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,profit_before_tax,506230,461486,129,claude-draft,Profit before income tax | type: annual | verify: usman
-BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,net_profit,310317,297289,129,claude-draft,Owners of the Company | type: annual | verify: usman
-BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,eps_basic,12.64,12.11,129,claude-draft,Earnings per share - basic and diluted (Rupees) | type: annual | verify: usman
-BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,total_assets,9363083,7957496,128,claude-draft,TOTAL ASSETS | type: annual | verify: usman
-BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,total_equity,4389210,3705195,128,claude-draft,TOTAL EQUITY | type: annual | verify: usman
+BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,revenue,9176156,8944694,129,burhan,Revenue from contract with customers - net | type: annual | verify: usman
+BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,profit_before_tax,506230,461486,129,burhan,Profit before income tax | type: annual | verify: usman
+BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,net_profit,310317,297289,129,burhan,Owners of the Company | type: annual | verify: usman
+BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,eps_basic,12.64,12.11,129,burhan,Earnings per share - basic and diluted (Rupees) | type: annual | verify: usman
+BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,total_assets,9363083,7957496,128,burhan,TOTAL ASSETS | type: annual | verify: usman
+BERG_FY2026,BERG,Berger Paints Pakistan Limited,2026-06-30,thousands,true,total_equity,4389210,3705195,128,burhan,TOTAL EQUITY | type: annual | verify: usman
 MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,revenue,64238354,53347603,194,burhan,Revenue from contracts with customers | type: annual | verify: burhan
 MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,profit_before_tax,14638779,8080792,194,burhan,Profit before income tax | type: annual | verify: burhan
 MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,net_profit,7945058,6357985,194,burhan,Profit after tax | type: annual | verify: burhan
