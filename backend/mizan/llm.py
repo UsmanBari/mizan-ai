@@ -7,6 +7,8 @@ token/cost accounting and robust JSON parsing.
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -14,7 +16,11 @@ from typing import Any, Optional, Type, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
+from .agent.prompts import PROMPT_VERSION
 from .config import MODEL_PRICES, get_settings
+from .telemetry import current_context, log_llm_call
+
+log = logging.getLogger("mizan.llm")
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -25,14 +31,23 @@ class Usage:
     tokens_out: int = 0
     calls: int = 0
     seconds: float = 0.0
+    cost_usd: float = 0.0
+    fallback: bool = False
+    fallback_model: Optional[str] = None
 
     def add(self, other: "Usage") -> None:
         self.tokens_in += other.tokens_in
         self.tokens_out += other.tokens_out
         self.calls += other.calls
         self.seconds += other.seconds
+        self.cost_usd += other.cost_usd
+        if other.fallback:
+            self.fallback = True
+            self.fallback_model = other.fallback_model or self.fallback_model
 
     def cost(self, price_in: float, price_out: float) -> float:
+        if self.cost_usd > 0:
+            return self.cost_usd
         return self.tokens_in / 1e6 * price_in + self.tokens_out / 1e6 * price_out
 
 
@@ -42,6 +57,8 @@ class LLMReply:
     tool_calls: list[dict] = field(default_factory=list)   # [{"id","name","arguments"(dict)}]
     usage: Usage = field(default_factory=Usage)
     raw_message: Optional[dict] = None
+    fallback: bool = False
+    model: str = ""
 
 
 class LLM:
@@ -50,6 +67,7 @@ class LLM:
                  price_out: float | None = None) -> None:
         from openai import OpenAI
         s = get_settings()
+        self.base_url = base_url or s.llm_base_url
         self.model = model or s.llm_model
         default_prices = MODEL_PRICES.get(self.model)
         if price_in is not None:
@@ -64,13 +82,28 @@ class LLM:
             self.price_out = default_prices[1]
         else:
             self.price_out = s.price_out_per_m
-        self.client = OpenAI(base_url=base_url or s.llm_base_url,
+        self.client = OpenAI(base_url=self.base_url,
                              api_key=api_key or s.llm_api_key or "not-needed",
                              timeout=s.llm_timeout_s, max_retries=s.llm_max_retries)
         self.total = Usage()
+        self._fallback_llm: Optional["LLM"] = None
+
+    def _get_groq_fallback(self) -> Optional["LLM"]:
+        s = get_settings()
+        groq_key = (os.environ.get("GROQ_API_KEY") or s.groq_api_key or "").strip()
+        if not groq_key or "api.groq.com" in (self.base_url or ""):
+            return None
+        if self._fallback_llm is None:
+            self._fallback_llm = LLM(
+                base_url=s.groq_base_url,
+                api_key=groq_key,
+                model=s.groq_model,
+            )
+        return self._fallback_llm
 
     def chat(self, messages: list[dict], tools: list[dict] | None = None,
-             temperature: float = 0.0, max_tokens: int = 1500, json_mode: bool = False) -> LLMReply:
+             temperature: float = 0.0, max_tokens: int = 1500, json_mode: bool = False,
+             _allow_fallback: bool = True) -> LLMReply:
         kwargs: dict[str, Any] = dict(model=self.model, messages=messages,
                                       temperature=temperature, max_tokens=max_tokens)
         if tools:
@@ -79,6 +112,9 @@ class LLM:
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
         t0 = time.perf_counter()
+        tctx = current_context()
+        pv = tctx.get("prompt_version") or PROMPT_VERSION
+        mode = tctx.get("mode")
         try:
             resp = self.client.chat.completions.create(**kwargs)
         except Exception as e:
@@ -90,6 +126,23 @@ class LLM:
                 fallback_kw = {k: v for k, v in kwargs.items() if k != "response_format"}
                 resp = self.client.chat.completions.create(**fallback_kw)
             else:
+                dt_err = time.perf_counter() - t0
+                fb = self._get_groq_fallback() if _allow_fallback else None
+                log_llm_call(
+                    model=self.model, prompt_version=pv, mode=mode, latency_s=dt_err,
+                    error=str(e)[:300], fallback=bool(fb),
+                )
+                if fb is not None:
+                    log.warning("Primary LLM (%s) failed (%s); retrying once with Groq fallback (%s)",
+                                self.model, str(e)[:120], fb.model)
+                    rep = fb.chat(messages, tools=tools, temperature=temperature,
+                                  max_tokens=max_tokens, json_mode=json_mode, _allow_fallback=False)
+                    rep.fallback = True
+                    rep.model = fb.model
+                    rep.usage.fallback = True
+                    rep.usage.fallback_model = fb.model
+                    self.total.add(rep.usage)
+                    return rep
                 raise
         dt = time.perf_counter() - t0
         msg = resp.choices[0].message
@@ -105,16 +158,27 @@ class LLM:
             msg = resp2.choices[0].message
             u_extra_in = getattr(resp.usage, "prompt_tokens", 0) or 0
             u_extra_out = getattr(resp.usage, "completion_tokens", 0) or 0
-            u = Usage(tokens_in=(getattr(resp2.usage, "prompt_tokens", 0) or 0) + u_extra_in,
-                      tokens_out=(getattr(resp2.usage, "completion_tokens", 0) or 0) + u_extra_out,
-                      calls=2, seconds=time.perf_counter() - t0)
+            t_in = (getattr(resp2.usage, "prompt_tokens", 0) or 0) + u_extra_in
+            t_out = (getattr(resp2.usage, "completion_tokens", 0) or 0) + u_extra_out
+            c_usd = t_in / 1e6 * self.price_in + t_out / 1e6 * self.price_out
+            u = Usage(tokens_in=t_in, tokens_out=t_out, calls=2, seconds=time.perf_counter() - t0, cost_usd=c_usd)
             self.total.add(u)
+            log_llm_call(
+                model=self.model, prompt_version=pv, mode=mode, latency_s=u.seconds,
+                tokens_in=t_in, tokens_out=t_out, cost_usd=c_usd, fallback=not _allow_fallback,
+            )
             return LLMReply(content=msg.content or "", tool_calls=[], usage=u,
-                            raw_message={"role": "assistant", "content": msg.content or ""})
-        u = Usage(tokens_in=getattr(resp.usage, "prompt_tokens", 0) or 0,
-                  tokens_out=getattr(resp.usage, "completion_tokens", 0) or 0,
-                  calls=1, seconds=dt)
+                            raw_message={"role": "assistant", "content": msg.content or ""},
+                            fallback=not _allow_fallback, model=self.model)
+        t_in = getattr(resp.usage, "prompt_tokens", 0) or 0
+        t_out = getattr(resp.usage, "completion_tokens", 0) or 0
+        c_usd = t_in / 1e6 * self.price_in + t_out / 1e6 * self.price_out
+        u = Usage(tokens_in=t_in, tokens_out=t_out, calls=1, seconds=dt, cost_usd=c_usd)
         self.total.add(u)
+        log_llm_call(
+            model=self.model, prompt_version=pv, mode=mode, latency_s=dt,
+            tokens_in=t_in, tokens_out=t_out, cost_usd=c_usd, fallback=not _allow_fallback,
+        )
         calls = []
         for tc in msg.tool_calls or []:
             try:
@@ -130,7 +194,8 @@ class LLM:
             raw["tool_calls"] = [tc.model_dump(exclude_none=True) for tc in msg.tool_calls]
             for tc in raw["tool_calls"]:
                 tc.setdefault("type", "function")
-        return LLMReply(content=msg.content or "", tool_calls=calls, usage=u, raw_message=raw)
+        return LLMReply(content=msg.content or "", tool_calls=calls, usage=u, raw_message=raw,
+                        fallback=not _allow_fallback, model=self.model)
 
     def structured(self, messages: list[dict], schema: Type[T], retries: int = 2,
                    max_tokens: int = 2000) -> tuple[Optional[T], Usage, Optional[str]]:

@@ -40,6 +40,18 @@ class Settings(BaseSettings):
     price_in_per_m: float = 0.30
     price_out_per_m: float = 2.50
 
+    # --- Groq Fallback (when Gemini fails and GROQ_API_KEY is set) --------
+    groq_api_key: str = ""
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_model: str = "openai/gpt-oss-120b"
+
+    # --- CORS & Observability (Langfuse free cloud) -----------------------
+    cors_origins: str = "*"
+    cors_origin_regex: str = r"^https://.*\.vercel\.app$"
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
+
     # --- Retrieval ---------------------------------------------------------
     embed_model: str = "BAAI/bge-small-en-v1.5"
     rerank_model: str = "BAAI/bge-reranker-base"

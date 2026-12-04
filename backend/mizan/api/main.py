@@ -41,8 +41,16 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("mizan.api")
 app = FastAPI(title="Mizan AI", version="0.4.0",
               description="Agentic analyst for Pakistan Stock Exchange filings")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
-                   expose_headers=["X-Highlight-Hits", "X-Highlight-Y"])
+_s = get_settings()
+_origins = [o.strip() for o in (_s.cors_origins or "*").split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_origins,
+    allow_origin_regex=_s.cors_origin_regex if "*" not in _origins else None,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["X-Highlight-Hits", "X-Highlight-Y"],
+)
 
 
 class AskRequest(BaseModel):

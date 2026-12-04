@@ -81,6 +81,8 @@ class Answer(BaseModel):
     cost_usd: float = 0.0
     refused: bool = False             # True when the system says it cannot answer
     tool_trace: list[dict] = []       # [{step, name, ok}] every tool call the agent made (observability + eval)
+    fallback: bool = False            # True when primary LLM failed and Groq fallback answered
+    fallback_model: Optional[str] = None
 
 
 class FinancialFact(BaseModel):
