@@ -5,7 +5,14 @@ Usman Bari (23i-0680) · Syed Burhan Ahmad (23i-0757) · Section A · FAST-NUCES
 
 Ask a question about a listed company's annual or quarterly report. You get an answer with **page citations**, and every number is **calculated by code, not by the language model**. Watch a company and get a **Telegram or email alert** when it publishes new results.
 
-**Live app:** _deployment link goes here (see docs/DEPLOY.md)_ · **Paper:** `paper/mizan_paper.pdf` · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI card](docs/AI_CARD.md) · [AI tools declaration](docs/AI_TOOLS_DECLARATION.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
+**Live app:** Frontend https://mmizan-ai.netlify.app/ · API https://mizan-ai-api-wap0.onrender.com (`/health`) · traces in Langfuse · **Paper:** `paper/mizan_paper.pdf` · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Deploy](docs/DEPLOY.md) · [AI card](docs/AI_CARD.md) · [AI tools declaration](docs/AI_TOOLS_DECLARATION.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
+
+## Deployment notes
+
+- Render free tier (512 MB RAM) runs the `bm25x` retriever (no dense embedding model in RAM); offline evaluation used `hybridx`, and agent accuracy did not differ significantly between `bm25` and `hybridx` (McNemar $p = 1.0$ across all 243 questions, [summary.json](eval/results/summary.json) `psx_v2_retrieval_qa`).
+- Live PSX share prices (**Trends**) require Playwright/Chromium, so live scraping runs in the local/Docker build rather than on the Render free container.
+- Render free tier sleeps after 15 minutes of inactivity; the first request after idle takes ~1 minute to cold-start.
+- Hugging Face Docker Spaces required a paid PRO plan, so the backend moved to Render Free (`backend/Dockerfile.render`) with Netlify static export (`frontend/out`) for the frontend.
 
 ## Status (Assignment 4)
 
