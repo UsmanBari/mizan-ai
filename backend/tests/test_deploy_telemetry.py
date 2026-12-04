@@ -29,10 +29,10 @@ def test_demo_store_archive_loads():
 
 
 def test_langfuse_noop_when_missing(monkeypatch):
-    monkeypatch.delenv("LANGFUSE_PUBLIC_KEY", raising=False)
-    monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
-    monkeypatch.delenv("MIZAN_LANGFUSE_PUBLIC_KEY", raising=False)
-    monkeypatch.delenv("MIZAN_LANGFUSE_SECRET_KEY", raising=False)
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "")
+    monkeypatch.setenv("MIZAN_LANGFUSE_PUBLIC_KEY", "")
+    monkeypatch.setenv("MIZAN_LANGFUSE_SECRET_KEY", "")
     get_settings.cache_clear()
     called = []
     monkeypatch.setattr(telemetry.httpx, "post", lambda *a, **k: called.append(a))
@@ -51,8 +51,8 @@ def test_langfuse_emits_trace_generation_and_tool(monkeypatch):
     monkeypatch.setenv("LANGFUSE_HOST", "https://cloud.langfuse.com")
     get_settings.cache_clear()
 
-    batches = []
-    monkeypatch.setattr(telemetry, "_emit", lambda events, async_send=True: batches.append(events))
+    spans_sent = []
+    monkeypatch.setattr(telemetry, "_emit", lambda spans, async_send=True: spans_sent.append(spans))
     assert telemetry.is_enabled() is True
 
     with telemetry.trace_context("agent", PROMPT_VERSION, "revenue?") as tctx:
@@ -78,20 +78,24 @@ def test_langfuse_emits_trace_generation_and_tool(monkeypatch):
         )
         tctx["latency_s"] = 0.45
 
-    assert len(batches) == 1
-    types = [e["type"] for e in batches[0]]
-    assert "trace-create" in types
-    assert "generation-create" in types
-    assert "span-create" in types
-    gen = next(e for e in batches[0] if e["type"] == "generation-create")
-    assert gen["body"]["metadata"]["prompt_version"] == PROMPT_VERSION
-    assert gen["body"]["metadata"]["mode"] == "agent"
+    assert len(spans_sent) == 1
+    names = [s["name"] for s in spans_sent[0]]
+    assert "mizan.agent" in names
+    assert "llm.chat" in names
+    assert "tool.compute_ratio" in names
+    gen = next(s for s in spans_sent[0] if s["name"] == "llm.chat")
+    attr_map = {a["key"]: a["value"] for a in gen["attributes"]}
+    assert attr_map["langfuse.observation.type"]["stringValue"] == "generation"
+    assert attr_map["langfuse.observation.metadata.prompt_version"]["stringValue"] == PROMPT_VERSION
+    assert attr_map["langfuse.observation.metadata.mode"]["stringValue"] == "agent"
 
 
 def test_groq_fallback_on_primary_failure(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "gsk_test_dummy")
-    monkeypatch.delenv("LANGFUSE_PUBLIC_KEY", raising=False)
-    monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "")
+    monkeypatch.setenv("MIZAN_LANGFUSE_PUBLIC_KEY", "")
+    monkeypatch.setenv("MIZAN_LANGFUSE_SECRET_KEY", "")
     get_settings.cache_clear()
 
     primary = LLM(base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key="gem", model="gemini-3.5-flash-lite")
@@ -117,3 +121,17 @@ def test_groq_fallback_on_primary_failure(monkeypatch):
     assert ans.fallback_model == fb.model
     assert "100" in ans.answer
     assert ans.cost_usd > 0
+
+
+def test_retriever_kind_bm25x_override(monkeypatch):
+    from mizan import services
+    from mizan.retrieval.query import ExpandedRetriever
+
+    monkeypatch.setenv("MIZAN_RETRIEVER_KIND", "bm25x")
+    get_settings.cache_clear()
+    monkeypatch.setattr(services, "get_store", lambda: MemoryStore())
+    services.reset_retriever()
+    retr = services.get_retriever()
+    assert isinstance(retr, ExpandedRetriever)
+    assert retr.name == "bm25x"
+    services.reset_retriever()

@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     langfuse_host: str = "https://cloud.langfuse.com"
 
     # --- Retrieval ---------------------------------------------------------
+    retriever_kind: str = ""  # "" -> hybridx (or bm25x on 512 MB hosts via MIZAN_RETRIEVER_KIND)
     embed_model: str = "BAAI/bge-small-en-v1.5"
     rerank_model: str = "BAAI/bge-reranker-base"
     use_reranker: bool = False

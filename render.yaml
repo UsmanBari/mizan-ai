@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: mizan-ai-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: MIZAN_DATA_DIR
+        value: /data
+      - key: MIZAN_USE_RERANKER
+        value: "false"
+      - key: MIZAN_RETRIEVER_KIND
+        value: bm25x
+      - key: MIZAN_LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
+      - key: MIZAN_LLM_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false

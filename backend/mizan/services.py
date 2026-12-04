@@ -23,8 +23,9 @@ def get_retriever(kind: str | None = None):
     from .retrieval.retrievers import build_retriever
     s = get_settings()
     if _retriever is None or kind:
+        eff = kind or s.retriever_kind or ("hybridx+rerank" if s.use_reranker else "hybridx")
         try:
-            _retriever = build_retriever(get_store(), kind or ("hybridx+rerank" if s.use_reranker else "hybridx"))
+            _retriever = build_retriever(get_store(), eff)
         except ImportError:  # sentence-transformers not installed -> lexical only
             _retriever = build_retriever(get_store(), "bm25x")
     return _retriever
