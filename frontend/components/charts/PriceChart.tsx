@@ -61,7 +61,7 @@ export function MarketPanel({ symbol, onPage }: { symbol: string; onPage: (doc_i
         <div><dt>P/E</dt><dd>{res.pe?.value ?? "—"}</dd>
           <dd className="hint">{res.pe == null ? "no checked annual EPS"
             : res.pe.value == null ? res.pe.note
-            : <>EPS Rs {res.pe.eps.value} (FY{res.pe.eps.period_end.slice(0, 4)}{res.pe.eps.page != null && <>, <button type="button" className="text-btn"
+            : <>{res.pe.eps.basis} EPS Rs {res.pe.eps.value}, last 12 months to {day(res.pe.eps.period_end)} (FY{res.pe.eps.period_end.slice(0, 4)}{res.pe.eps.page != null && <>, <button type="button" className="text-btn"
                 onClick={() => onPage(res.pe!.eps.doc_id, res.pe!.eps.page!)}>page {res.pe.eps.page}</button></>})</>}</dd></div>
       </dl>
       <PriceChart res={res} trend={trend} />
