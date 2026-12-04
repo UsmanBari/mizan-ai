@@ -1640,36 +1640,36 @@
   "qa_groq": {
     "rag_direct": {
       "runs": 1,
-      "accuracy_mean": 0.488,
+      "accuracy_mean": 0.52,
       "accuracy_std": 0.0,
       "accuracy_by_type": {
         "cross_company": 0.4,
         "growth": 0.55,
-        "lookup": 1.0
+        "lookup": 0.7
       },
-      "numeric_accuracy": 0.69,
-      "refusal_rate": 0.22,
-      "hallucination_rate": 0.125,
-      "grounding_mean": 0.687,
-      "gold_page_retrieved": 0.732,
-      "citation_correct": 0.585,
+      "numeric_accuracy": 0.684,
+      "refusal_rate": 0.2,
+      "hallucination_rate": 0.1,
+      "grounding_mean": 0.743,
+      "gold_page_retrieved": 0.74,
+      "citation_correct": 0.58,
       "inline_page_mismatch_rate": 0,
-      "latency_p50_s": 25.73,
+      "latency_p50_s": 25.39,
       "latency_p95_s": 32.56,
-      "cost_per_request_usd": 0.00136,
-      "api_failure_rate": 0.024,
+      "cost_per_request_usd": 0.00134,
+      "api_failure_rate": 0.02,
       "steps_mean": 0,
       "tool_calls_per_task": 0.0,
       "calc_tool_success_rate": null,
       "error_causes": {
         "refusal_after_retrieval_miss": 4,
-        "refusal_despite_evidence": 5,
+        "refusal_despite_evidence": 6,
         "ungrounded_number (hallucination)": 4,
         "wrong_value_or_reasoning_with_evidence": 5,
-        "retrieval_miss": 3
+        "retrieval_miss": 5
       },
-      "n_graded": 41,
-      "judge_share": 0.122
+      "n_graded": 50,
+      "judge_share": 0.1
     },
     "paired_tests": {}
   },
@@ -1678,51 +1678,51 @@
     "n_target": 100,
     "modes": {
       "rag_direct": {
-        "n_paired": 41,
+        "n_paired": 50,
         "gemini-3.5-flash-lite": {
-          "overall_accuracy": 0.512,
-          "answerable_accuracy": 0.512,
-          "hallucination_rate": 0.179,
-          "refusal_rate": 0.317,
+          "overall_accuracy": 0.52,
+          "answerable_accuracy": 0.52,
+          "hallucination_rate": 0.147,
+          "refusal_rate": 0.32,
           "stages": {
-            "extraction_accuracy": 1,
+            "extraction_accuracy": 0.857,
             "operand_selection_accuracy": null,
             "formula_selection_accuracy": null,
             "arithmetic_accuracy": null,
-            "answerable_accuracy": 0.512,
-            "overall_accuracy": 0.512
+            "answerable_accuracy": 0.52,
+            "overall_accuracy": 0.52
           },
-          "latency_p50_s": 1.51,
+          "latency_p50_s": 1.49,
           "latency_p95_s": 2.69,
-          "cost_per_request_usd": 0.00183
+          "cost_per_request_usd": 0.00176
         },
         "openai/gpt-oss-120b": {
-          "overall_accuracy": 0.488,
-          "answerable_accuracy": 0.488,
-          "hallucination_rate": 0.125,
-          "refusal_rate": 0.22,
+          "overall_accuracy": 0.52,
+          "answerable_accuracy": 0.52,
+          "hallucination_rate": 0.1,
+          "refusal_rate": 0.2,
           "stages": {
-            "extraction_accuracy": 1,
+            "extraction_accuracy": 0.778,
             "operand_selection_accuracy": null,
             "formula_selection_accuracy": null,
             "arithmetic_accuracy": null,
-            "answerable_accuracy": 0.488,
-            "overall_accuracy": 0.488
+            "answerable_accuracy": 0.52,
+            "overall_accuracy": 0.52
           },
-          "latency_p50_s": 25.73,
+          "latency_p50_s": 25.39,
           "latency_p95_s": 32.56,
-          "cost_per_request_usd": 0.00136
+          "cost_per_request_usd": 0.00134
         },
         "mcnemar_overall": {
-          "n": 41,
+          "n": 50,
           "a_only_correct": 5,
-          "b_only_correct": 4,
+          "b_only_correct": 5,
           "p_value": 1.0
         },
         "mcnemar_answerable": {
-          "n": 41,
+          "n": 50,
           "a_only_correct": 5,
-          "b_only_correct": 4,
+          "b_only_correct": 5,
           "p_value": 1.0
         }
       }
@@ -1762,6 +1762,18 @@
       "tokens_in": 4808,
       "tokens_out": 2713,
       "cost_usd": 0.00822
+    }
+  },
+  "psx_v2_runs": {
+    "description": "Mean +- std over complete repeated runs.",
+    "conditions": {
+      "rag_direct|hybridx": {
+        "note": "1 complete run(s); need 2+",
+        "n_graded_per_run": [
+          243,
+          63
+        ]
+      }
     }
   }
 }
