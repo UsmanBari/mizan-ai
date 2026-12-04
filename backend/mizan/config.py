@@ -47,7 +47,7 @@ class Settings(BaseSettings):
 
     # --- CORS & Observability (Langfuse free cloud) -----------------------
     cors_origins: str = "*"
-    cors_origin_regex: str = r"^https://.*\.vercel\.app$"
+    cors_origin_regex: str = r"^https://.*\.(vercel|netlify)\.app$"
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "https://cloud.langfuse.com"
