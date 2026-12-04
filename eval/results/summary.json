@@ -1727,5 +1727,41 @@
         }
       }
     }
+  },
+  "alerts": {
+    "n_pairs": 24,
+    "n_real": 20,
+    "n_synthetic": 4,
+    "template": {
+      "change_correct": 1.0,
+      "faithful": 1.0,
+      "direction_ok": 1.0,
+      "no_advice": 1.0,
+      "mentions_period": 1.0,
+      "mentions_unit": 1.0,
+      "faithful_real": 1.0,
+      "faithful_synthetic": 1.0,
+      "three_sentences": null,
+      "n_unsupported_numbers": 0,
+      "n_direction_errors": 0
+    },
+    "api:gemini-3.5-flash-lite": {
+      "change_correct": 1.0,
+      "faithful": 1.0,
+      "direction_ok": 1.0,
+      "no_advice": 1.0,
+      "mentions_period": 1.0,
+      "mentions_unit": 1.0,
+      "faithful_real": 1.0,
+      "faithful_synthetic": 1.0,
+      "three_sentences": 0.625,
+      "n_unsupported_numbers": 0,
+      "n_direction_errors": 0,
+      "latency_p50_s": 2.61,
+      "latency_p95_s": 12.74,
+      "tokens_in": 4808,
+      "tokens_out": 2713,
+      "cost_usd": 0.00822
+    }
   }
 }
