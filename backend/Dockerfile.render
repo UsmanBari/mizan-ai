@@ -10,8 +10,9 @@ COPY eval/data/psx_labels.csv eval/data/psx_reports.csv /app/eval/data/
 ENV MIZAN_DATA_DIR=/data \
     MIZAN_USE_RERANKER=false \
     MIZAN_RETRIEVER_KIND=bm25x
-RUN mkdir -p /data/uploads \
+RUN mkdir -p /data/uploads /data/market \
  && python -c "import gzip, pickle; s=pickle.load(gzip.open('/app/backend/demo_store.pkl.gz','rb')); s._vecs={}; pickle.dump(s, open('/data/store.pkl','wb'))" \
  && rm -f /app/backend/demo_store.pkl.gz
+COPY backend/market_cache/ /data/market/
 EXPOSE 10000
 CMD ["sh", "-c", "uvicorn mizan.api.main:app --host 0.0.0.0 --port ${PORT:-10000}"]

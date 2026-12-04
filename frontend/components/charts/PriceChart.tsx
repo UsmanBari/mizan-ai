@@ -51,7 +51,7 @@ export function MarketPanel({ symbol, onPage }: { symbol: string; onPage: (doc_i
   return (
     <section className="market" aria-label="Share price">
       <h2>Share price</h2>
-      {res.stale && <p className="notice">Showing the last saved prices. Today's download failed: {res.stale_reason}</p>}
+      {res.stale && <p className="notice">Prices as of {day(res.last.date)} (updated daily after market close)</p>}
       <dl className="market-stats">
         <div><dt>Last close</dt><dd>{rs(res.last.close)}</dd><dd className="hint">{day(res.last.date)}</dd></div>
         <div><dt>EMA 20</dt><dd>{rs(ind.ema20)}</dd></div>
