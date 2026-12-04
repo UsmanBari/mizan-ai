@@ -121,13 +121,14 @@
 
 ## 7. Structured Extraction Evaluation (`extraction`, Burhan's Results)
 
-Setup: 15 PSX reports × 6 fields = **90 examples** (dev = 54, held-out = 36).
+Setup: 20 PSX reports x 6 fields = **120 examples** (dev = 54, held-out = 66). Held-out labels were drafted by Gemini (eval/draft_labels.py) and then verified by hand against the PDF page, which may favour Gemini's line choices.
 
 | Extractor | Overall Acc | Dev / Held-out Acc | Coverage | Schema-Valid | Unit Acc | Statement Page Located | Latency p50 / p95 | Cost / Report |
 |---|---:|---|---|---|---|---|---|---|
-| `rules` | 0.378 | 0.463 / 0.250 | 0.800 | 1.000 | 0.533 | 0.867 | 0.05s / 0.11s | \$0.00 |
-| `rules+columns` | 0.744 | 0.852 / 0.583 | 0.778 | 1.000 | 0.933 | **0.933** | 0.26s / 0.58s | \$0.00 |
-| **`api:gemini-3.5-flash-lite`** | **0.867** | **0.870 / 0.861** | **0.944** | **1.000** | **0.933** | 0.867 | 1.99s / 4.81s | **\$0.00423** |
+| `rules` | 0.342 | 0.463 / 0.242 | 0.792 | 1.000 | 0.500 | 0.900 | 0.05s / 0.11s | $0.00000 |
+| `rules+columns` | 0.683 | 0.852 / 0.545 | 0.725 | 1.000 | 0.900 | 0.950 | 0.25s / 0.58s | $0.00000 |
+| `api:gemini-3.5-flash-lite` | 0.908 | 0.870 / 0.939 | 0.950 | 1.000 | 0.950 | 0.900 | 6.52s / 12.35s | $0.00405 |
+| `api:gemini-3.5-flash-lite+columns` | 0.908 | 0.870 / 0.939 | 0.950 | 1.000 | 0.950 | 0.900 | 6.69s / 12.57s | $0.00405 |
 
 ---
 
@@ -140,4 +141,4 @@ Setup: 15 PSX reports × 6 fields = **90 examples** (dev = 54, held-out = 36).
 | QA (`rag_direct`, FinanceBench / PSX v2) | 3.03s / 1.38s | 10.20s / 2.83s | \$0.00105 / \$0.00164 | \$31.50 / \$49.20 |
 | QA (`rag_calc`, FinanceBench / PSX v2) | 2.12s / 1.24s | 6.75s / 5.26s | \$0.00120 / \$0.00159 | \$36.00 / \$47.70 |
 | QA (`agent`, FinanceBench `bm25x` / PSX v2 `hybridx` / PSX v2 `bm25`) | 12.31s / 4.65s / 5.09s | 23.98s / 8.46s / 9.72s | \$0.01155 / \$0.00759 / \$0.00861 | \$346.50 / \$227.70 / \$258.30 |
-| Extraction (`rules+columns` vs `gemini-3.5-flash-lite`) | 0.26s vs 1.99s | 0.58s vs 4.81s | \$0.00 vs \$0.00423 / report | — |
+| Extraction (`rules+columns` vs `gemini-3.5-flash-lite`) | 0.25s vs 6.52s | 0.58s vs 12.35s | \$0.00 vs \$0.00405 / report | — |
