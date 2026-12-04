@@ -317,7 +317,7 @@ def summarise(modes, runs, dataset="financebench", retriever_kind: str | None = 
     tag = _file_tag(dataset, retriever_kind, custom_tag)
     summary, majority = {}, {}
     for mode in modes:
-        per_run, recs_all = [], []
+        per_run, recs_all, loaded, incomplete = [], [], [], []
         for r in range(1, runs + 1):
             path = RESULTS / f"qa{tag}_{mode}_run{r}.jsonl"
             if not path.exists():
@@ -330,7 +330,14 @@ def summarise(modes, runs, dataset="financebench", retriever_kind: str | None = 
             recs = list(last.values())
             ok = [x for x in recs if "error" not in x]
             graded = [x for x in ok if x.get("correct") is not None]
-            if not graded:
+            if graded:
+                loaded.append((r, recs, ok, graded))
+        # A run that stopped part-way (e.g. at the daily quota) covers only some questions, so mixing it
+        # into the mean would bias it. Only runs that graded (almost) as many questions as the fullest run count.
+        full = max((len(g) for _, _, _, g in loaded), default=0)
+        for r, recs, ok, graded in loaded:
+            if len(graded) < 0.98 * full:
+                incomplete.append({"run": r, "n_graded": len(graded), "n_target": full})
                 continue
             per_run.append(sum(x["correct"] for x in graded) / len(graded))
             recs_all += [dict(x, _failed=False) for x in ok] + [dict(x, _failed=True) for x in recs if "error" in x]
@@ -353,6 +360,8 @@ def summarise(modes, runs, dataset="financebench", retriever_kind: str | None = 
         gold_cit_vals = [x["gold_page_cited"] for x in ok if x.get("gold_page_cited") is not None]
         summary[mode] = {
             "runs": len(per_run),
+            "accuracy_per_run": [round(a, 3) for a in per_run],
+            "incomplete_runs": incomplete,
             "accuracy_mean": round(statistics.mean(per_run), 3),
             "accuracy_std": round(statistics.pstdev(per_run), 3) if len(per_run) > 1 else 0.0,
             "accuracy_by_type": by_type,
