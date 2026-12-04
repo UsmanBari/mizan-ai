@@ -1154,5 +1154,444 @@
         "refused": false
       }
     ]
+  },
+  "psx_v2_folds": {
+    "description": "Mean +- sample std over 3 fixed folds of the 243 PSX v2 questions, stratified by question type (seed 42), run 1, gemini-3.5-flash-lite. Measures variation across question subsets, not run-to-run model variation.",
+    "conditions": {
+      "rag_direct|hybridx": {
+        "overall_accuracy": {
+          "mean": 0.601,
+          "std": 0.031,
+          "values": [
+            0.63,
+            0.568,
+            0.605
+          ]
+        },
+        "answerable_accuracy": {
+          "mean": 0.555,
+          "std": 0.027,
+          "values": [
+            0.571,
+            0.524,
+            0.571
+          ]
+        },
+        "extraction_accuracy": {
+          "mean": 0.881,
+          "std": 0.116,
+          "values": [
+            1,
+            0.769,
+            0.875
+          ]
+        },
+        "operand_selection_accuracy": {
+          "mean": null,
+          "std": null,
+          "values": []
+        },
+        "formula_selection_accuracy": {
+          "mean": null,
+          "std": null,
+          "values": []
+        },
+        "arithmetic_accuracy": {
+          "mean": null,
+          "std": null,
+          "values": []
+        },
+        "abstention_precision": {
+          "mean": 0.426,
+          "std": 0.057,
+          "values": [
+            0.469,
+            0.448,
+            0.361
+          ]
+        },
+        "abstention_recall": {
+          "mean": 0.759,
+          "std": 0.064,
+          "values": [
+            0.833,
+            0.722,
+            0.722
+          ]
+        },
+        "abstention_f1": {
+          "mean": 0.545,
+          "std": 0.06,
+          "values": [
+            0.6,
+            0.553,
+            0.481
+          ]
+        },
+        "selective_accuracy": {
+          "mean": 0.723,
+          "std": 0.083,
+          "values": [
+            0.735,
+            0.635,
+            0.8
+          ]
+        },
+        "hallucination_rate": {
+          "mean": 0.15,
+          "std": 0.026,
+          "values": [
+            0.122,
+            0.173,
+            0.156
+          ]
+        },
+        "n_per_fold": [
+          81,
+          81,
+          81
+        ]
+      },
+      "rag_calc|hybridx": {
+        "overall_accuracy": {
+          "mean": 0.531,
+          "std": 0.069,
+          "values": [
+            0.605,
+            0.469,
+            0.519
+          ]
+        },
+        "answerable_accuracy": {
+          "mean": 0.466,
+          "std": 0.072,
+          "values": [
+            0.54,
+            0.397,
+            0.46
+          ]
+        },
+        "extraction_accuracy": {
+          "mean": 0.503,
+          "std": 0.024,
+          "values": [
+            0.524,
+            0.476,
+            0.508
+          ]
+        },
+        "operand_selection_accuracy": {
+          "mean": 0.471,
+          "std": 0.009,
+          "values": [
+            0.476,
+            0.46,
+            0.476
+          ]
+        },
+        "formula_selection_accuracy": {
+          "mean": 0.385,
+          "std": 0.051,
+          "values": [
+            0.356,
+            0.444,
+            0.356
+          ]
+        },
+        "arithmetic_accuracy": {
+          "mean": 0.385,
+          "std": 0.051,
+          "values": [
+            0.356,
+            0.444,
+            0.356
+          ]
+        },
+        "abstention_precision": {
+          "mean": 0.343,
+          "std": 0.038,
+          "values": [
+            0.385,
+            0.333,
+            0.31
+          ]
+        },
+        "abstention_recall": {
+          "mean": 0.759,
+          "std": 0.064,
+          "values": [
+            0.833,
+            0.722,
+            0.722
+          ]
+        },
+        "abstention_f1": {
+          "mean": 0.472,
+          "std": 0.048,
+          "values": [
+            0.526,
+            0.456,
+            0.433
+          ]
+        },
+        "selective_accuracy": {
+          "mean": 0.716,
+          "std": 0.11,
+          "values": [
+            0.81,
+            0.595,
+            0.744
+          ]
+        },
+        "hallucination_rate": {
+          "mean": 0.057,
+          "std": 0.036,
+          "values": [
+            0.024,
+            0.095,
+            0.051
+          ]
+        },
+        "n_per_fold": [
+          81,
+          81,
+          81
+        ]
+      },
+      "agent|hybridx": {
+        "overall_accuracy": {
+          "mean": 0.881,
+          "std": 0.043,
+          "values": [
+            0.84,
+            0.877,
+            0.926
+          ]
+        },
+        "answerable_accuracy": {
+          "mean": 0.952,
+          "std": 0.016,
+          "values": [
+            0.937,
+            0.952,
+            0.968
+          ]
+        },
+        "extraction_accuracy": {
+          "mean": 0.958,
+          "std": 0.018,
+          "values": [
+            0.968,
+            0.937,
+            0.968
+          ]
+        },
+        "operand_selection_accuracy": {
+          "mean": 0.873,
+          "std": 0.028,
+          "values": [
+            0.905,
+            0.857,
+            0.857
+          ]
+        },
+        "formula_selection_accuracy": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "arithmetic_accuracy": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "abstention_precision": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "abstention_recall": {
+          "mean": 0.63,
+          "std": 0.14,
+          "values": [
+            0.5,
+            0.611,
+            0.778
+          ]
+        },
+        "abstention_f1": {
+          "mean": 0.767,
+          "std": 0.104,
+          "values": [
+            0.667,
+            0.759,
+            0.875
+          ]
+        },
+        "selective_accuracy": {
+          "mean": 0.862,
+          "std": 0.046,
+          "values": [
+            0.819,
+            0.857,
+            0.91
+          ]
+        },
+        "hallucination_rate": {
+          "mean": 0.024,
+          "std": 0.008,
+          "values": [
+            0.028,
+            0.029,
+            0.015
+          ]
+        },
+        "n_per_fold": [
+          81,
+          81,
+          81
+        ]
+      },
+      "agent|bm25": {
+        "overall_accuracy": {
+          "mean": 0.885,
+          "std": 0.038,
+          "values": [
+            0.877,
+            0.852,
+            0.926
+          ]
+        },
+        "answerable_accuracy": {
+          "mean": 0.921,
+          "std": 0.032,
+          "values": [
+            0.921,
+            0.889,
+            0.952
+          ]
+        },
+        "extraction_accuracy": {
+          "mean": 0.921,
+          "std": 0.032,
+          "values": [
+            0.921,
+            0.889,
+            0.952
+          ]
+        },
+        "operand_selection_accuracy": {
+          "mean": 0.841,
+          "std": 0.048,
+          "values": [
+            0.889,
+            0.794,
+            0.841
+          ]
+        },
+        "formula_selection_accuracy": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "arithmetic_accuracy": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "abstention_precision": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "abstention_recall": {
+          "mean": 0.759,
+          "std": 0.064,
+          "values": [
+            0.722,
+            0.722,
+            0.833
+          ]
+        },
+        "abstention_f1": {
+          "mean": 0.862,
+          "std": 0.04,
+          "values": [
+            0.839,
+            0.839,
+            0.909
+          ]
+        },
+        "selective_accuracy": {
+          "mean": 0.862,
+          "std": 0.043,
+          "values": [
+            0.853,
+            0.824,
+            0.909
+          ]
+        },
+        "hallucination_rate": {
+          "mean": 0.054,
+          "std": 0.008,
+          "values": [
+            0.059,
+            0.059,
+            0.045
+          ]
+        },
+        "n_per_fold": [
+          81,
+          81,
+          81
+        ]
+      }
+    }
+  },
+  "agent_metrics": {
+    "psx_v2_agent_run1": {
+      "n": 243,
+      "task_success": 0.881,
+      "correct_tool_selection": 0.918,
+      "tool_call_success_rate": null,
+      "steps_mean": 3.97,
+      "steps_p95": 7,
+      "step_limit_hits": 8,
+      "tool_selection_inferred": true
+    },
+    "psx_v2_bm25_agent_run1": {
+      "n": 243,
+      "task_success": 0.885,
+      "correct_tool_selection": 0.947,
+      "tool_call_success_rate": null,
+      "steps_mean": 4.4,
+      "steps_p95": 8,
+      "step_limit_hits": 20,
+      "tool_selection_inferred": true
+    }
   }
 }
