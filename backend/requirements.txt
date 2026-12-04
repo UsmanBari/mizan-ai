@@ -1,5 +1,5 @@
 # core
-fastapi>=0.115
+fastapi>=0.115,<0.165.1  # 0.165.1 telemetry breaks with opentelemetry-api 1.46 (CI, 4 Dec)
 uvicorn[standard]>=0.30
 pydantic>=2.7
 pydantic-settings>=2.3
