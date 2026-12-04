@@ -16,53 +16,17 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: cd frontend && npm ci && npm run build
-  deploy-hf:
+  deploy-render:
     needs: [backend, frontend]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install --no-cache-dir huggingface_hub
-      - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Trigger Render Deploy Hook (when configured)
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
-          python - <<'PY'
-          import os, shutil
-          from pathlib import Path
-          from huggingface_hub import HfApi
-
-          token = os.environ.get("HF_TOKEN", "").strip()
-          if not token:
-              raise SystemExit("HF_TOKEN repo secret is not set; skipping upload.")
-
-          stage = Path("hf_space")
-          shutil.rmtree(stage, ignore_errors=True)
-          shutil.copytree("backend", stage / "backend", ignore=shutil.ignore_patterns(".env", ".venv", "__pycache__", "tests", "data"))
-          shutil.copytree("eval/results", stage / "eval" / "results")
-          (stage / "eval" / "data").mkdir(parents=True, exist_ok=True)
-          for fname in ("psx_labels.csv", "psx_reports.csv"):
-              if Path("eval/data", fname).exists():
-                  shutil.copy2(Path("eval/data", fname), stage / "eval" / "data" / fname)
-          shutil.copy2("backend/Dockerfile", stage / "Dockerfile")
-          (stage / "README.md").write_text(
-              "---\n"
-              "title: Mizan AI\n"
-              "emoji: \"\\U0001F4CA\"\n"
-              "colorFrom: emerald\n"
-              "colorTo: slate\n"
-              "sdk: docker\n"
-              "app_port: 7860\n"
-              "---\n\n"
-              "# Mizan AI Backend\n\n"
-              "FastAPI backend for PSX filing analysis.\n",
-              encoding="utf-8",
-          )
-          HfApi(token=token).upload_folder(
-              folder_path=str(stage),
-              repo_id="usmanbari2005/mizan-ai",
-              repo_type="space",
-              commit_message=f"Deploy backend {os.environ.get('GITHUB_SHA', '')[:7]}",
-          )
-          PY
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
+          else
+            echo "RENDER_DEPLOY_HOOK_URL not set; Render auto-deploys from GitHub directly."
+          fi

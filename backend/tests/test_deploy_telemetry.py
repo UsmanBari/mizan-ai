@@ -121,3 +121,17 @@ def test_groq_fallback_on_primary_failure(monkeypatch):
     assert ans.fallback_model == fb.model
     assert "100" in ans.answer
     assert ans.cost_usd > 0
+
+
+def test_retriever_kind_bm25x_override(monkeypatch):
+    from mizan import services
+    from mizan.retrieval.query import ExpandedRetriever
+
+    monkeypatch.setenv("MIZAN_RETRIEVER_KIND", "bm25x")
+    get_settings.cache_clear()
+    monkeypatch.setattr(services, "get_store", lambda: MemoryStore())
+    services.reset_retriever()
+    retr = services.get_retriever()
+    assert isinstance(retr, ExpandedRetriever)
+    assert retr.name == "bm25x"
+    services.reset_retriever()
