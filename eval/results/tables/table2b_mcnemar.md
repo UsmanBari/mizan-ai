@@ -3,7 +3,7 @@
 | Pair | Only A correct | Only B correct | Exact McNemar p |
 |---|---|---|---|
 | rag_direct vs rag_calc | 19 | 12 | 0.2810 |
-| rag_direct vs agent | 17 | 89 | 0.0000 |
-| rag_calc vs agent | 15 | 94 | 0.0000 |
+| rag_direct vs agent | 12 | 96 | 0.0000 |
+| rag_calc vs agent | 11 | 102 | 0.0000 |
 | agent|bm25 vs agent|hybridx (overall_all_243) | 15 | 14 | 1.0000 |
 | agent|bm25 vs agent|hybridx (answerable_189) | 8 | 14 | 0.2863 |
