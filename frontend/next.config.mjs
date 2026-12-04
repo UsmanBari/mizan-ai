@@ -1,2 +1,2 @@
 /** @type {import('next').NextConfig} */
-export default { output: "standalone" };
+export default process.env.NETLIFY ? {} : { output: "standalone" };

@@ -2,7 +2,7 @@
 
 **Architecture (100% Free, Zero Credit Card Required)**:
 - **Backend**: FastAPI + pre-baked `store.pkl` (9 PSX FY2026 filings + 5,211 chunks + 108 verified facts) on **Render** Free Web Service (`backend/Dockerfile.render`, `512 MB` RAM, `MIZAN_RETRIEVER_KIND=bm25x`, `MIZAN_USE_RERANKER=false`). Our PSX v2 ablation shows `agent | bm25` (`0.885`) matches `agent | hybridx` (`0.881`, McNemar `p = 1.0000`) while staying well below Render's 512 MB RAM ceiling.
-- **Frontend**: Next.js 15 App Router on **Vercel** (`NEXT_PUBLIC_API_URL` pointing to Render URL).
+- **Frontend**: Next.js 15 App Router on **Netlify** (or Vercel) (`NEXT_PUBLIC_API_URL` pointing to Render URL).
 - **CI/CD**: `.github/workflows/ci.yml` runs `pytest` + `npm run build` on every push/PR, and both Render and Vercel auto-deploy on push to `main`.
 - **Observability & Fallback**: **Langfuse Cloud v4** (`/api/public/otel/v1/traces`) + automatic **Groq** retry fallback when Gemini fails (`GROQ_API_KEY`).
 
@@ -45,14 +45,17 @@
 
 ---
 
-## 3. Vercel (Free Frontend)
+## 3. Netlify (Free Frontend)
 
-1. Go to **[https://vercel.com](https://vercel.com)** and sign in with **GitHub**.
-2. Click **Add New…** → **Project** → **Import** `UsmanBari/mizan-ai`.
-3. Under **Root Directory**, click **Edit** → choose **`frontend`** → **Continue**.
-4. Expand **Environment Variables**:
+1. Go to **[https://app.netlify.com](https://app.netlify.com)** and sign in with **GitHub**.
+2. Click **Add new site** → **Import an existing project** → choose **Deploy with GitHub** → select **`UsmanBari/mizan-ai`**.
+3. Configure these build settings:
+   - **Branch to deploy**: `main`
+   - **Base directory**: `frontend`
+   - **Build command**: `npm run build`
+   - **Publish directory**: `.next`
+4. Click **Add environment variables** → **New variable**:
    - **Key**: `NEXT_PUBLIC_API_URL`
-   - **Value**: `https://<your-render-service>.onrender.com` *(no trailing slash)*
-   - Click **Add**.
-5. Click **Deploy**.
-6. *(Optional)* Copy your Vercel URL (e.g. `https://mizan-ai.vercel.app`) and add `MIZAN_CORS_ORIGINS` = `https://mizan-ai.vercel.app,http://localhost:3000` in Render Environment Variables (all `*.vercel.app` origins are already allowed by `cors_origin_regex`).
+   - **Value**: `https://mizan-ai-api-wap0.onrender.com` *(no trailing slash)*
+5. Click **Deploy mizan-ai**.
+6. *(Optional)* Copy your Netlify URL (e.g. `https://mizan-ai.netlify.app`) and add `MIZAN_CORS_ORIGINS` = `https://mizan-ai.netlify.app,http://localhost:3000` in Render Environment Variables (all `*.netlify.app` and `*.vercel.app` origins are also matched by `cors_origin_regex` by default).
