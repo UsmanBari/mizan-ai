@@ -40,7 +40,7 @@ def get_engine():
     llm = get_llm()
     if llm is None:
         raise RuntimeError("No LLM configured: set MIZAN_LLM_API_KEY (or point MIZAN_LLM_BASE_URL to Ollama)")
-    return QAEngine(get_store(), get_retriever(), llm)
+    return QAEngine(get_store(), get_retriever(), llm, market_tool=True)
 
 
 def get_extractor():

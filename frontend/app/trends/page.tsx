@@ -4,6 +4,7 @@ import { api, shortName } from "@/lib/api";
 import { PageEvidence } from "@/components/EvidencePanel";
 import { CalcCell } from "@/components/CalcCell";
 import { ChartFrame, type Tip } from "@/components/charts/ChartFrame";
+import { MarketPanel } from "@/components/charts/PriceChart";
 import {
   METRICS, factDocs, fmtShown, freqName, metric, periodName, printed, shown, unitLabel,
   type Cell, type Company, type TrendsRes,
@@ -87,6 +88,7 @@ export default function TrendsPage() {
       </div>
       {err && <p className="err" role="alert">{err}</p>}
       {busy && <p className="loading"><span className="spinner" aria-hidden="true" />Loading…</p>}
+      {symbol && <MarketPanel symbol={symbol} onPage={(doc_id, page) => setOpen({ kind: "page", doc_id, page })} />}
 
       {res && !busy && (
         <div className="workspace">

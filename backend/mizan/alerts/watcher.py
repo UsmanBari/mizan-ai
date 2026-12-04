@@ -74,6 +74,16 @@ def process_new_document(store: Store, doc_id: str, extractor, llm: LLM | None) 
     summary = summarise(llm, doc.company, doc.period or doc.doc_type, res.highlights.unit, rows)
     alert = Alert(symbol=doc.symbol, doc_id=doc_id, title=f"{doc.symbol}: new {doc.doc_type} results",
                   summary=summary)
+    # figures that fail a consistency check (assets != liabilities + equity, EPS sign ...)
+    # are kept for a person to review, and never sent out automatically
+    checks = list(res.warnings or [])
+    if checks:
+        alert.needs_review = True
+        alert.review_reasons = checks
+        alert.title = f"{doc.symbol}: new {doc.doc_type} results (needs review)"
+        store.add_alert(alert)
+        log.warning("alert for %s held for review: %s", doc_id, "; ".join(checks))
+        return alert
     for w in store.watchlist():
         if w["symbol"] != doc.symbol:
             continue

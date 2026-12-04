@@ -186,9 +186,11 @@ def format_conflict_message(conflicts: list[dict]) -> str:
 
 class QAEngine:
     def __init__(self, store: Store, retriever, llm: LLM, k: int | None = None,
-                 max_steps: int | None = None) -> None:
+                 max_steps: int | None = None, market_tool: bool = False) -> None:
         s = get_settings()
         self.store, self.retriever, self.llm = store, retriever, llm
+        # the market-data tool is opt-in so evaluation runs keep the original tool list
+        self.tools = P.TOOLS + [P.MARKET_TOOL] if market_tool else P.TOOLS
         self.k = k or s.top_k
         self.max_steps = max_steps or s.agent_max_steps
 
@@ -487,6 +489,12 @@ class QAEngine:
             basis = "consolidated" if fh.consolidated else "unconsolidated"
             ctx["basis"] = ctx.get("basis") or basis
             return fh.model_dump_json()
+        if name == "get_market_data" and P.MARKET_TOOL in self.tools:
+            from ..market import MarketDataError, market_summary
+            try:
+                return json.dumps(market_summary(str(args.get("symbol", "")), self.store))
+            except MarketDataError as e:
+                return f"Tool error: {e}"
         if name == "calculate":
             c = calculate(str(args.get("expression", "")), args.get("variables") or {})
             ctx["calcs"].append(c)
@@ -614,7 +622,7 @@ def build_agent_graph(engine: QAEngine, doc_ids, ctx: dict):
     from langgraph.graph import END, StateGraph
 
     def agent_node(state: AgentState) -> dict:
-        reply = engine.llm.chat(state["messages"], tools=P.TOOLS)
+        reply = engine.llm.chat(state["messages"], tools=engine.tools)
         ctx["usage"].add(reply.usage)
         msgs = state["messages"] + [reply.raw_message]
         final = state["final"]

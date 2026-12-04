@@ -323,3 +323,29 @@ svg .bar.calc { fill: var(--computed); }
 .refusal { border-left: 3px solid var(--unverified); background: var(--unverified-bg); padding: 12px var(--s2); border-radius: 0 var(--r-md) var(--r-md) 0; }
 .refusal h2 { font-size: var(--t15); margin-bottom: 4px; }
 .refusal p:last-child { margin-bottom: 0; }
+.badge-review { display: inline-block; font-size: var(--t13); font-weight: 650; color: var(--unverified); background: var(--unverified-bg);
+                border: 1px solid #e9c68f; border-radius: 999px; padding: 1px 10px; margin: 0 var(--s1); }
+.review-note { font-size: var(--t13); color: var(--unverified); margin: 4px 0 var(--s1); }
+/* follow-up thread on the Ask page */
+.thread { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); max-width: 65ch; }
+.thread li { border-left: 3px solid var(--line); padding: 4px 0 4px var(--s2); }
+.thread-q, .current-q { font-weight: 650; margin: 0 0 4px; }
+.thread-a { color: var(--ink-2); font-size: var(--t15); }
+.thread-a p:last-child { margin-bottom: 0; }
+.current-q { font-size: var(--t18); }
+
+/* share price panel (trends page) */
+.market { margin: 0 0 var(--s4); }
+.market h2 { margin: 0 0 var(--s2); }
+.market h3 { font-size: var(--t15); margin: var(--s3) 0 0; }
+.market-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s2); margin: 0 0 var(--s3); }
+.market-stats div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; }
+.market-stats dt { font-size: var(--t13); color: var(--muted); }
+.market-stats dd { margin: 2px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.market-stats dd.hint { font-weight: 400; }
+svg .price { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+svg .ema20 { fill: none; stroke: var(--computed); stroke-width: 1.5; stroke-dasharray: 5 3; }
+svg .ema50 { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+svg .rsi { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
+svg .release { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.reactions td:nth-child(2) { max-width: 34ch; }

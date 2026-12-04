@@ -140,3 +140,17 @@ def format_passages(hits) -> str:
         body = h.chunk.text.split("\n", 1)[-1]  # drop the header line, we re-tag it
         out.append(f"[{i}] [{h.chunk.doc_id} | page {h.chunk.page}]\n{body}")
     return "\n\n".join(out)
+
+
+# Market-data tool. Only offered when the engine is built with market_tool=True (the web
+# API does this). The evaluation scripts build the engine without it, so TOOLS above and
+# the QA runs stay exactly as they were.
+MARKET_TOOL = {"type": "function", "function": {
+    "name": "get_market_data",
+    "description": "Latest PSX closing price, EMA 20/50, RSI 14, P/E (last close / basic EPS of the "
+                   "latest annual report) and the price change 1, 3 and 5 trading days after recent "
+                   "results announcements. Market data, not report data: always give the price date "
+                   "and say it comes from the PSX portal.",
+    "parameters": {"type": "object", "properties": {
+        "symbol": {"type": "string", "description": "PSX ticker symbol, e.g. LUCK, HUBC"}},
+        "required": ["symbol"]}}}

@@ -95,11 +95,15 @@ We compare four modes that share the model, prompts version and retriever:
 \subsection{Deterministic abstention}
 After the loop, code refuses if a tool reported a conflict, a period mismatch, or missing operands with no figure found, or if every calculation failed. This rule, not the model, makes the abstention decision.
 
+\subsection{Alerts and market data}
+For a watched company, code downloads each new report, extracts its figures, compares them with the previous report of the same type and computes the changes; the model only writes a three-sentence summary from those numbers. An alert whose figures fail a consistency check (e.g.\ assets $\neq$ liabilities + equity) is held for review and not sent. The web app also shows daily PSX prices with EMA, RSI, P/E and the price change after each results announcement, all computed in code; market data is not part of the evaluation.
+
 \section{Experimental Setup}
 \subsection{Data}
 \textbf{FinanceBench} \cite{islam2023financebench}: the 150-question open sample over 84 filings; 10 questions for development and 140 for testing. Page numbers in the release are 0-based and were converted.
 \textbf{PSX QA v2} (ours): nine FY2026 annual reports of non-financial companies (LUCK, PIOC, OGDC, POL, PRL, HUBC, AGIL, GHNI, POWER). Labels were drafted from the PDF text with an AI assistant and then verified value by value against the page by one of the authors; only verified rows are used. From them we generate 243 questions in five types (Table~\ref{tab:data}). Ratio, growth and cross-company answers are computed from the verified labels by the same ratio definitions, and each question stores its gold operands (field, period, basis, value, page) and formula. Unanswerable questions either ask for periods that are not in the library (18 questions on FY2020 and FY2022) or ask to combine incompatible periods, such as a first-quarter figure with a full-year figure or a half-year EPS with an annual one (36 questions); the reports in the library do not contain those interim figures.
-\textbf{PSX extraction}: 90 examples (15 reports $\times$ 6 fields), 54 for development and 36 held out (six reports never seen during development).
+\textbf{PSX extraction}: 120 examples (20 reports $\times$ 6 fields: revenue, profit before tax, net profit, basic EPS, total assets, total equity), 54 for development (the nine reports whose failures we studied while writing the column-aware rules) and 66 held out (eleven reports added afterwards, including two interim reports and two first-quarter reports). Every value was verified against its PDF page by an author; for interim reports the cumulative column is the gold value. The held-out labels were drafted with Gemini before verification.
+\textbf{Alert summaries}: 24 pairs. Twenty come from the verified labels (the current-period figures of each report against the comparison column printed in the same report); four are synthetic edge cases (no previous figure, a loss turning into a profit, a profit turning into a loss, and a previous value of zero).
 
 \begin{table}[t]
 \caption{PSX QA v2 question types}
@@ -251,10 +255,10 @@ Hybridx + reranker & 0.111 & 0.524 & 0.692 & 0.301 & 808 \\
 \end{table}
 
 \subsection{Extraction}
-Table~\ref{tab:ext} compares three extractors. Rebuilding columns from word positions doubled the accuracy of the rule baseline (0.378 to 0.744), mostly by stopping prior-year values from being read as current. The rules, however, drop to 0.583 on the six held-out reports, while the LLM stays at 0.861, at USD 0.004 per report. All 12 LLM failures began with the statement-page locator choosing the wrong page.
+Table~\ref{tab:ext} compares three extractors. Rebuilding columns from word positions doubled the accuracy of the rule baseline (0.342 to 0.683). The rules, however, reach only 0.545 on the eleven held-out reports, while the LLM reaches 0.939 (0.908 overall) at USD 0.004 per report and a median of 6.5\,s. No extractor returned a prior-year value, and re-reading the LLM's values from the current-year column changed none of them. The LLM's 11 errors fall into two groups: six in one report, where figures were read from a multi-year summary page in Rs million instead of the statements in Rs '000, and five fields it did not return (three total-assets values, one total-equity value and one EPS). Because the held-out labels were drafted with Gemini before verification, the held-out score may favour the LLM; every value was nevertheless checked on the page.
 
 \begin{table}[t]
-\caption{Extraction on PSX reports (90 examples; held-out = 6 unseen reports)}
+\caption{Extraction on PSX reports (120 examples; held-out = 11 unseen reports)}
 \label{tab:ext}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -263,9 +267,9 @@ Table~\ref{tab:ext} compares three extractors. Rebuilding columns from word posi
 \toprule
 Extractor & Field acc. & Dev / held-out & Unit acc. & Cost/report \\
 \midrule
-Regex rules & 0.378 & 0.463 / 0.250 & 0.533 & 0 \\
-Rules + columns & 0.744 & 0.852 / 0.583 & 0.933 & 0 \\
-Gemini 3.5 Flash-Lite & \textbf{0.867} & \textbf{0.870 / 0.861} & \textbf{0.933} & \$0.0042 \\
+Regex rules & 0.342 & 0.463 / 0.242 & 0.500 & 0 \\
+Rules + columns & 0.683 & 0.852 / 0.545 & 0.900 & 0 \\
+Gemini 3.5 Flash-Lite & \textbf{0.908} & \textbf{0.870 / 0.939} & \textbf{0.950} & \$0.0041 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -277,10 +281,12 @@ Gemini 3.5 Flash-Lite & \textbf{0.867} & \textbf{0.870 / 0.861} & \textbf{0.933}
 
 \textbf{Second model.} \pending{Groq Llama 3.3 70B vs.\ Gemini 3.5 Flash-Lite on a stratified 100-question subset: accuracy, stage scores, latency, McNemar}.
 
+\textbf{Alert summaries.} On the 24 pairs, the LLM's three-sentence summaries contained no number outside the given values, no wrong direction word (``rose'' for a fall or the reverse) and no investment advice, the same as the no-AI template, and every summary named the period and unit. The model followed the three-sentence instruction in 15 of 24 cases (0.625). Reading the outputs showed what these checks do not score: in two of the three summaries we read closely, the model restated the old and new values instead of the computed change, and once it repeated the unit (``thousand in thousands''). Latency was 2.6\,s at the median and the 24 summaries cost USD 0.008 in total. Because the numbers are computed in code and listed below every alert, a summary can be incomplete but, on this set, not wrong.
+
 \section{Discussion and Limitations}
 Our results suggest a shift in where effort should go. Once computation is in code, the errors that remain are about \emph{which} numbers to use: the right line item, period and accounting basis. These are the choices an analyst also gets wrong, and they are not fixed by better arithmetic or, for an agent with access to structured facts, by better first-pass retrieval. A practical consequence is that systems should expose operand provenance (field, period, basis, page), as Mizan does, so that a user can check the inputs and not only the result.
 
-The study has clear limits. (1) Each condition ran once on the free tier; the fold standard deviations measure variation across question subsets, not across runs \pending{update when runs 2--3 are complete}. (2) PSX QA v2 covers nine annual reports of non-financial companies; banks and insurers use different statements and are out of scope. Five more reports are labelled but not yet verified. (3) Ratio, growth and cross-company gold answers are computed from verified labels with the same formulas the system uses; this tests whether the system finds and combines the right inputs, not whether the formulas themselves are correct, which we checked by hand. (4) The FinanceBench comparison uses small per-template samples, and 40\% of FinanceBench agent attempts failed on API limits or the step limit. (5) Labels were drafted with AI assistance and verified by one author each; inter-annotator agreement on labels was not measured. (6) The agent's abstention recall (0.63) is low, so period checks must also cover multi-year summary tables.
+The study has clear limits. (1) Each condition ran once on the free tier; the fold standard deviations measure variation across question subsets, not across runs \pending{update when runs 2--3 are complete}. (2) PSX QA v2 covers nine annual reports of non-financial companies; banks and insurers use different statements and are out of scope. Eleven further reports are verified and used for extraction, but not yet in the QA benchmark. (3) Ratio, growth and cross-company gold answers are computed from verified labels with the same formulas the system uses; this tests whether the system finds and combines the right inputs, not whether the formulas themselves are correct, which we checked by hand. (4) The FinanceBench comparison uses small per-template samples, and 40\% of FinanceBench agent attempts failed on API limits or the step limit. (5) Labels were drafted with AI assistance and verified by one author each; inter-annotator agreement on labels was not measured. (6) The agent's abstention recall (0.63) is low, so period checks must also cover multi-year summary tables.
 
 \section{Conclusion}
 We built an agent for PSX filings in which a language model proposes and code decides, and we evaluated it by stage rather than end to end. On a new 243-question benchmark the agent reached 88.1\% accuracy against 60.1\% for standard RAG, never refused an answerable question, and transferred from US filings without loss. Arithmetic and formula errors disappeared; operand selection and refusal on out-of-library periods are what remain. The code, data, labels and every result in this paper are available at \url{https://github.com/UsmanBari/mizan-ai}, and \texttt{make results} regenerates all tables from the logged runs.
