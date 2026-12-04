@@ -333,3 +333,19 @@ svg .bar.calc { fill: var(--computed); }
 .thread-a { color: var(--ink-2); font-size: var(--t15); }
 .thread-a p:last-child { margin-bottom: 0; }
 .current-q { font-size: var(--t18); }
+
+/* share price panel (trends page) */
+.market { margin: 0 0 var(--s4); }
+.market h2 { margin: 0 0 var(--s2); }
+.market h3 { font-size: var(--t15); margin: var(--s3) 0 0; }
+.market-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s2); margin: 0 0 var(--s3); }
+.market-stats div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; }
+.market-stats dt { font-size: var(--t13); color: var(--muted); }
+.market-stats dd { margin: 2px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.market-stats dd.hint { font-weight: 400; }
+svg .price { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+svg .ema20 { fill: none; stroke: var(--computed); stroke-width: 1.5; stroke-dasharray: 5 3; }
+svg .ema50 { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+svg .rsi { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
+svg .release { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.reactions td:nth-child(2) { max-width: 34ch; }

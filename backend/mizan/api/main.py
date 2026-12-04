@@ -30,6 +30,7 @@ from ..agent.engine import (
 )
 from ..config import get_settings
 from ..ingest.pipeline import ingest_pdf, ingest_psx_symbol
+from ..market import MarketDataError, analyse as analyse_market, clean_symbol, get_prices
 from ..models import Answer
 from ..ratios import RATIOS, canonical_ratio_name, compute as compute_ratio
 from ..services import get_engine, get_extractor, get_llm, get_retriever, reset_retriever
@@ -425,6 +426,18 @@ def trends(
         "periods": periods,
         "series": series,
     }
+
+
+@app.get("/market/{symbol}")
+def market(symbol: str, refresh: bool = False, days: int = 250):
+    """Daily PSX prices with EMA 20/50, RSI 14, P/E and price reaction to results.
+    Prices are downloaded at most once a day and cached; see mizan/market.py."""
+    try:
+        sym = clean_symbol(symbol)
+        data = get_prices(sym, refresh=refresh)
+    except MarketDataError as e:
+        raise HTTPException(503, f"Market data is not available right now: {e}")
+    return analyse_market(sym, data, get_store(), days=max(30, min(days, 2000)))
 
 
 @app.get("/documents")
