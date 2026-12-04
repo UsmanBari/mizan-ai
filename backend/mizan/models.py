@@ -80,6 +80,7 @@ class Answer(BaseModel):
     tokens_out: int = 0
     cost_usd: float = 0.0
     refused: bool = False             # True when the system says it cannot answer
+    tool_trace: list[dict] = []       # [{step, name, ok}] every tool call the agent made (observability + eval)
 
 
 class FinancialFact(BaseModel):
@@ -139,3 +140,5 @@ class Alert(BaseModel):
     summary: str
     created_at: datetime = Field(default_factory=_utcnow)
     channels: list[str] = []
+    needs_review: bool = False        # extracted figures failed a consistency check: not sent automatically
+    review_reasons: list[str] = []

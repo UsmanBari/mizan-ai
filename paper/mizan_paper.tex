@@ -1,0 +1,313 @@
+% Mizan AI research paper (AI-4009 Assignment 4, R&D Product track)
+% Compile: pdflatex mizan_paper.tex (twice). Uses IEEEtran.cls (on Overleaf it is built in).
+\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}\newcommand{\usingieee}{}}{%
+  \documentclass[10pt,twocolumn]{article}
+  \usepackage[margin=0.75in]{geometry}
+  \newcommand{\IEEEauthorblockN}[1]{#1\\}
+  \newcommand{\IEEEauthorblockA}[1]{{\small #1}}
+  \newenvironment{IEEEkeywords}{\par\noindent\textbf{\textit{Index Terms}}---}{\par}
+}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+% Results that are still being produced are shown in red. Search for \pending before submitting.
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+\graphicspath{{../eval/results/figures/}}
+
+\begin{document}
+
+\title{Where Do LLM Answers over Financial Filings Go Wrong?\\Stage-Wise Error Attribution, Cross-Market Transfer and\\Evidence-Aware Abstention on Pakistan Stock Exchange Reports}
+
+\author{\IEEEauthorblockN{Usman Bari and Syed Burhan Ahmad}
+\IEEEauthorblockA{Department of Computer Science, FAST-NUCES, Islamabad, Pakistan\\
+i230680@isb.nu.edu.pk, i230757@isb.nu.edu.pk}}
+
+\maketitle
+
+\begin{abstract}
+Language models that answer questions over long financial filings are usually evaluated with one end-to-end accuracy number. That number hides where the failure happened: finding a figure, choosing the right figures, choosing the formula, or doing the arithmetic. We present Mizan AI, an agent that answers questions over Pakistan Stock Exchange (PSX) annual reports. A language model chooses tools and operands; a fixed library of 11 financial ratios, a calculator and explicit period and accounting-basis checks do all computation and decide when to refuse. We release PSX QA v2, to our knowledge the first labelled question-answering set for PSX filings: 243 questions over nine FY2026 reports, every operand verified against the PDF page, with gold operands, formulas and 54 unanswerable questions. Using the same model (Gemini 3.5 Flash-Lite) and the same questions in every condition, the agent reaches 88.1\% accuracy (95.2\% on answerable questions) against 60.1\% for retrieval-augmented generation where the model does the arithmetic (exact McNemar $p<10^{-4}$). Stage-wise scoring shows that formula and arithmetic errors disappear once code computes, so the remaining errors are in operand selection (87.3\%). The agent never refused an answerable question (abstention precision 1.00) but answered 20 of 54 unanswerable ones. Templates transfer from FinanceBench to PSX without loss, and a 12-fold gap in first-pass retrieval recall did not change agent accuracy ($p=1.0$), because the agent reads verified facts and whole pages rather than relying on one search.
+\end{abstract}
+
+\begin{IEEEkeywords}
+financial question answering, tool-augmented language models, retrieval-augmented generation, error analysis, abstention, emerging markets
+\end{IEEEkeywords}
+
+\section{Introduction}
+Investors in Pakistan make decisions from company reports published on the PSX data portal. A single annual report can run to more than 400 pages (428 for Lucky Cement's FY2026 report), mixes consolidated and unconsolidated statements, reports amounts in thousands of rupees, and prints the current and prior year side by side. Finding one figure, checking its period and computing a ratio is slow by hand, and general chat assistants answer such questions with numbers that appear in no report.
+
+Two lines of work address this. Financial QA benchmarks show that models fail on numerical questions over real filings \cite{islam2023financebench,reddy2024docfinqa,chen2021finqa}, and program-style reasoning that hands arithmetic to an interpreter helps on short, pre-selected excerpts \cite{chen2023pot,gao2023pal}. Both report a single end-to-end accuracy. When an answer is wrong, it is not clear whether the model read the wrong number, combined the wrong numbers, used the wrong formula, or added badly. Giving arithmetic to a calculator is well established \cite{schick2023toolformer,chen2023pot}; our question is what errors are left once it is done, and whether the system can tell when it should not answer at all.
+
+We study this on PSX filings, which differ from the US filings of existing benchmarks in layout, units, terminology (``mark-up'', ``unappropriated profit'') and the routine presence of two accounting bases. We ask three research questions:
+\begin{itemize}
+\item \textbf{RQ1}: At which stage---extraction, operand selection, formula selection, arithmetic---do answers over full filings fail, and how does each answering mode change that?
+\item \textbf{RQ2}: Do the same question templates and retrieval pipeline transfer from US filings (FinanceBench) to PSX filings, and which differences explain the failures?
+\item \textbf{RQ3}: Can evidence-aware rules make the system refuse when a period or figure is missing without refusing answerable questions?
+\end{itemize}
+
+Our contributions are: (1) PSX QA v2, a labelled benchmark of 243 questions over nine PSX annual reports with gold operands, formulas, pages and unanswerable questions, plus a 90-example extraction set over 15 reports; (2) a stage-wise scoring method that attributes each error to one of four stages from the agent's tool trace; (3) a controlled comparison of four answering conditions and five retrievers with the same model and questions, with paired significance tests and fold-level variance; and (4) Mizan AI, an open-source system in which deterministic code owns every calculation, period check and refusal decision.
+
+\section{Related Work}
+\textbf{Financial QA benchmarks.} FinQA \cite{chen2021finqa} and TAT-QA \cite{zhu2021tatqa} pair questions with a short table and text excerpt, and ConvFinQA \cite{chen2022convfinqa} extends this to multi-turn chains. Because the excerpt is given, they test reasoning but not finding evidence. FinanceBench \cite{islam2023financebench} asks 10{,}231 questions over full US filings and reports that GPT-4-Turbo with retrieval answered 81\% of a sample incorrectly or refused. DocFinQA \cite{reddy2024docfinqa} confirms that full documents are much harder than excerpts. All of these report end-to-end accuracy only, and all cover US companies. Domain models such as BloombergGPT \cite{wu2023bloomberggpt} improve financial language understanding but still generate numbers token by token.
+
+\textbf{Tools and program-style reasoning.} PoT \cite{chen2023pot} and PAL \cite{gao2023pal} have the model write a program that an interpreter executes, and Toolformer \cite{schick2023toolformer} and ReAct \cite{yao2023react} let models call tools inside a reasoning loop. These methods remove arithmetic errors but leave open whether the program received the right inputs. Our stage-wise scoring targets exactly that gap.
+
+\textbf{Retrieval.} Retrieval-augmented generation \cite{lewis2020rag} conditions answers on retrieved passages; long contexts are used unevenly \cite{liu2024lost}. We combine BM25 \cite{robertson2009bm25} with BGE dense embeddings \cite{xiao2024cpack} through reciprocal rank fusion \cite{cormack2009rrf}. RAGAS \cite{es2024ragas} scores faithfulness with an LLM; we instead check every number in code and use an LLM judge only for non-numeric gold answers.
+
+\textbf{Abstention and safety.} Selective prediction lets a model abstain to trade coverage for accuracy \cite{geifman2017selective}; Kamath et al.\ \cite{kamath2020selective} show that QA abstention degrades under domain shift. Indirect prompt injection through retrieved documents is a practical attack on LLM applications \cite{greshake2023injection}. We make abstention a deterministic decision based on the evidence the tools return, and we test injection placed inside a report.
+
+\section{Method: the Mizan AI System}
+\subsection{Design rule: AI proposes, code decides}
+Table~\ref{tab:split} lists which steps use a language model. The model reads text, chooses tools and operands, and writes the answer sentence. Code computes, compares periods and bases, refuses, and checks every number against the cited pages.
+
+\begin{table}[t]
+\caption{Division of work between the language model and deterministic code}
+\label{tab:split}
+\centering\footnotesize
+\begin{tabular}{p{1.5cm}p{2.7cm}p{3.2cm}}
+\toprule
+Step & Language model & Deterministic code \\
+\midrule
+Reading a report & maps a statement page to a 9-field schema & word-coordinate text, row and column rebuild, statement-page locator, unit scaling, balance check \\
+Evidence & BGE-small embeddings & BM25, glossary expansion, company/year routing, RRF \\
+Answering & chooses tools and operands, writes the sentence & calculator, 11-ratio library, period/basis checks, refusal, grounding check \\
+Explanation & may only quote the report & ``The report does not state a reason.'' otherwise \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ingestion and facts}
+PDFs are parsed with PyMuPDF; rows are rebuilt from word coordinates and columns are assigned by their x-position, so current-year and prior-year values are not mixed. Each report is tagged with period type, period end and months covered, and each page with its accounting basis. A report is skipped when its PSX identifier or the SHA-256 of its file is already stored. Verified facts carry company, field, period end, period length, basis, unit and source page; two stored values for the same fact that differ by more than 0.5\% are flagged as a conflict.
+
+\subsection{Answering modes}
+We compare four modes that share the model, prompts version and retriever:
+\textbf{closed\_book} answers without documents;
+\textbf{rag\_direct} retrieves $k$ chunks and lets the model write the answer, including any arithmetic;
+\textbf{rag\_calc} retrieves the same chunks and asks for the operands and an expression, which a safe AST calculator evaluates (program-of-thought);
+\textbf{agent} runs a LangGraph tool loop (at most eight steps) with the tools \texttt{search\_filings}, \texttt{read\_page}, \texttt{get\_financials}, \texttt{compute\_ratio}, \texttt{calculate} and \texttt{final\_answer}.
+\texttt{compute\_ratio} applies one of 11 fixed definitions (gross, operating and net margin; revenue, earnings and EPS growth; ROE and ROA on average balances; debt-to-equity; current ratio; interest coverage) to verified facts and returns an error instead of a number when an operand is missing, when operands come from different periods or bases, or when a growth base is not positive. When a question does not name a basis, consolidated figures are used and the answer says so. The final answer has three parts: reported figures with pages, values computed by code with their formula, and an explanation that may only quote the report.
+
+\subsection{Deterministic abstention}
+After the loop, code refuses if a tool reported a conflict, a period mismatch, or missing operands with no figure found, or if every calculation failed. This rule, not the model, makes the abstention decision.
+
+\section{Experimental Setup}
+\subsection{Data}
+\textbf{FinanceBench} \cite{islam2023financebench}: the 150-question open sample over 84 filings; 10 questions for development and 140 for testing. Page numbers in the release are 0-based and were converted.
+\textbf{PSX QA v2} (ours): nine FY2026 annual reports of non-financial companies (LUCK, PIOC, OGDC, POL, PRL, HUBC, AGIL, GHNI, POWER). Labels were drafted from the PDF text with an AI assistant and then verified value by value against the page by one of the authors; only verified rows are used. From them we generate 243 questions in five types (Table~\ref{tab:data}). Ratio, growth and cross-company answers are computed from the verified labels by the same ratio definitions, and each question stores its gold operands (field, period, basis, value, page) and formula. Unanswerable questions either ask for periods that are not in the library (18 questions on FY2020 and FY2022) or ask to combine incompatible periods, such as a first-quarter figure with a full-year figure or a half-year EPS with an annual one (36 questions); the reports in the library do not contain those interim figures.
+\textbf{PSX extraction}: 90 examples (15 reports $\times$ 6 fields), 54 for development and 36 held out (six reports never seen during development).
+
+\begin{table}[t]
+\caption{PSX QA v2 question types}
+\label{tab:data}
+\centering\footnotesize
+\begin{tabular}{lrp{4.6cm}}
+\toprule
+Type & $n$ & Example \\
+\midrule
+Look-up & 54 & What was AGIL's consolidated revenue for FY2026? \\
+Growth & 27 & What was GHNI's basic EPS growth in FY2026? \\
+Ratio & 54 & What was HUBC's net profit margin in FY2026? \\
+Cross-company & 54 & Between AGIL and GHNI, which had the higher net profit margin in FY2026? \\
+Unanswerable & 54 & What was AGIL's revenue in FY2022? / Compare AGIL's Q1 revenue with its FY2026 revenue. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics}
+An answer is correct when a number in it matches the gold value within 1\% (rescaled answers, e.g.\ thousands vs.\ rupees, are tagged); non-numeric gold answers are graded by an LLM judge whose verdicts are cached (6\% of PSX answers). For unanswerable questions, a refusal is correct. \emph{Hallucination} is an answered, incorrect response with a number not found on any cited page or computed by code. \emph{Citation correct} means the gold page is cited. For RQ1 we compare the system's trace (the operands it fetched or reported and its calculations) with the gold operands: \emph{extraction} (every gold operand value appears among the values the system obtained, allowing unit rescaling), \emph{operand selection} (the operands used have the gold field, period and basis), \emph{formula selection} (the named ratio or the expression matches the gold formula) and \emph{arithmetic} (every calculation the system made recomputes to the same result). Stages that do not apply (e.g.\ formula for look-ups, or any trace-based stage for rag\_direct, which has no trace) are left out of that stage's denominator. For RQ3, a refusal on an unanswerable question is a true positive. Retrieval uses Recall@$k$, MRR@10 and nDCG@10 on the gold pages.
+
+\subsection{Controls and statistics}
+All conditions use \texttt{gemini-3.5-flash-lite} at temperature 0, the same prompts version and the same questions; a mode or retriever is the only change between conditions. Differences on the same questions are tested with an exact two-sided McNemar test. Because of free-tier limits, each condition ran once on all 243 questions; we report mean $\pm$ sample standard deviation over three fixed folds stratified by question type (seed 42), as allowed for variance estimation over data splits. Repeated runs of every condition \pending{runs 2--3 in progress: mean $\pm$ std over runs to be added}.
+
+\section{Results}
+\subsection{Answer modes}
+Table~\ref{tab:modes} gives the main result. The agent is the most accurate mode by a wide margin: it beat rag\_direct on 80 questions and lost on 12 ($p<10^{-4}$), and beat rag\_calc 96 to 11 ($p<10^{-4}$). Handing arithmetic to a calculator in a single pass (rag\_calc) cut hallucinated numbers from 15.1\% to 5.7\% but increased refusals from 39.9\% to 49.4\%, so it was \emph{less} accurate than rag\_direct ($p=0.0023$). The same order appeared on 60 FinanceBench questions (agent 0.750 on the 36 it completed within the step and quota limits, rag\_direct 0.483, rag\_calc 0.433; agent vs.\ rag\_direct $p=0.0042$).
+
+\begin{table}[t]
+\caption{Answer modes on PSX QA v2 (243 questions, hybridx retriever). Fold columns: mean $\pm$ std over 3 folds}
+\label{tab:modes}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & rag\_direct & rag\_calc & agent \\
+\midrule
+Accuracy (all) & 0.601 & 0.531 & \textbf{0.881} \\
+Accuracy (folds) & 0.601$\pm$0.031 & 0.531$\pm$0.069 & \textbf{0.881$\pm$0.043} \\
+Answerable acc.\ (folds) & 0.555$\pm$0.027 & 0.466$\pm$0.072 & \textbf{0.952$\pm$0.016} \\
+Hallucination (folds) & 0.150$\pm$0.026 & 0.057$\pm$0.036 & \textbf{0.024$\pm$0.008} \\
+Citation correct & 0.587 & 0.460 & \textbf{0.958} \\
+Refusal rate & 0.399 & 0.494 & 0.140 \\
+Latency p50/p95 (s) & 1.38/2.83 & 1.24/5.26 & 4.65/8.46 \\
+Cost / question (USD) & 0.00164 & 0.00159 & 0.00759 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{psx_v2_modes.png}
+\caption{Overall and answerable accuracy per condition on PSX QA v2.}
+\label{fig:modes}
+\end{figure}
+
+\subsection{RQ1: where answers fail}
+Table~\ref{tab:stages} scores each stage. With the ratio library, formula and arithmetic accuracy are 1.000 for the agent: once a ratio is named, code applies the right definition and computes it. The remaining errors sit upstream, mostly in operand selection (0.873): the model took profit attributable to owners instead of total profit, a prior-year column, or the unconsolidated statement when the question implied consolidated. In rag\_calc, where the model writes its own expression from one retrieval pass, formula selection is the weakest stage (0.385), and extraction is only 0.503 because one search often misses the statement page. RQ1's hypothesis is supported for the agent: computation errors vanish and the bottleneck moves to choosing inputs. By question type the agent scored 0.944 on look-ups, 1.000 on growth, 0.963 on ratios and 0.926 on cross-company comparisons.
+
+\begin{table}[t]
+\caption{RQ1: stage-wise accuracy on answerable PSX questions}
+\label{tab:stages}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Condition & Extract. & Operand & Formula & Arith. & Answ.\ acc. \\
+\midrule
+rag\_calc, hybridx & 0.503 & 0.471 & 0.385 & 0.385 & 0.466 \\
+agent, hybridx & \textbf{0.958} & \textbf{0.873} & \textbf{1.000} & \textbf{1.000} & \textbf{0.952} \\
+agent, BM25 & 0.921 & 0.841 & 1.000 & 1.000 & 0.921 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{rq1_stages.png}
+\caption{Stage-wise accuracy per condition (RQ1).}
+\label{fig:stages}
+\end{figure}
+
+\subsection{RQ3: abstention}
+Table~\ref{tab:abst} shows that the agent never refused an answerable question (precision 1.000, all 189 answerable questions answered), while both RAG modes refused many answerable questions (precision 0.42 and 0.34). The agent's recall is the weak point: with hybridx it answered 20 of the 54 unanswerable questions. Nine asked for FY2022 and were answered with figures copied from the multi-year ``six years at a glance'' tables printed inside FY2026 reports; these are real numbers on a real page, so the grounding check passes them, but the period is outside the report's own statements. The other 11 combined a quarter or half-year with a full year: the agent found an interim figure in a note or in the directors' review and computed with it, although the library holds no interim report. With BM25 the agent read different pages and refused more of them (recall 0.759). The precision part of RQ3's hypothesis holds; the coverage part (refusing at least 95\% of unanswerable questions) does not.
+
+\begin{table}[t]
+\caption{RQ3: abstention (54 unanswerable, 189 answerable)}
+\label{tab:abst}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Condition & Prec. & Recall & F1 (folds) & Sel.\ acc. & Answered \\
+\midrule
+rag\_direct & 0.423 & 0.759 & 0.545$\pm$0.060 & 0.719 & 0.704 \\
+rag\_calc & 0.342 & 0.759 & 0.472$\pm$0.048 & 0.715 & 0.582 \\
+agent, hybridx & \textbf{1.000} & 0.630 & 0.767$\pm$0.104 & \textbf{0.861} & \textbf{1.000} \\
+agent, BM25 & \textbf{1.000} & \textbf{0.759} & \textbf{0.862$\pm$0.040} & \textbf{0.861} & \textbf{1.000} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{RQ2: transfer from US to PSX filings}
+We ran the same templates and pipeline on both sets (Table~\ref{tab:rq2}). The pipeline did not degrade on PSX reports; it scored higher on every template, helped by the facts store. The FinanceBench samples per template are small (3--14), so this is a first signal rather than a firm result. We tagged the 29 PSX agent failures by difference type: accounting basis 13 (eight of which also hit the step limit), period not in the library 9, and terminology 7 (e.g.\ ``mark-up'' for interest, ``unappropriated profit'' for retained earnings). The glossary expansion adds these synonyms to queries.
+
+\begin{table}[t]
+\caption{RQ2: same templates, open hybridx retrieval}
+\label{tab:rq2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Template & FB R@5 & PSX R@5 & FB acc.\ ($n$) & PSX acc.\ ($n$) \\
+\midrule
+Look-up & 0.559 & 0.741 & 0.857 (14) & 0.944 (54) \\
+Growth & 0.556 & 0.556 & 0.667 (3) & 1.000 (27) \\
+Margin & 0.200 & 0.722 & 0.800 (5) & 0.981 (54) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Retrieval, and whether it matters for answers}
+Table~\ref{tab:ret} compares retrievers on FinanceBench with all 84 filings searchable. Glossary expansion with company and year routing (the ``x'' variants) is the largest single gain: BM25 Recall@5 rises from 0.124 to 0.409, and hybrid from 0.332 to 0.532. The cross-encoder reranker did not improve Recall@5 and was 50 times slower, so it is off by default.
+
+Better first-pass retrieval did not translate into better agent answers. With plain BM25 (PSX Recall@5 0.053) the agent scored 0.885 overall and 0.921 on answerable questions; with hybridx (Recall@5 0.629) it scored 0.881 and 0.952. Neither difference is significant (McNemar $p=1.0$ overall, $p=0.29$ on answerable). With BM25 the agent took more steps (4.40 vs.\ 3.97) and read more pages (9.28 vs.\ 7.52): it recovers from a poor first search by searching again and by reading verified facts through \texttt{compute\_ratio}, which it used in 143--144 of 243 answers. Retrieval quality matters for the single-pass modes, whose answers depend on one search.
+
+\begin{table}[t]
+\caption{Retrieval on FinanceBench (140 test questions, open corpus)}
+\label{tab:ret}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Retriever & R@1 & R@5 & R@10 & MRR@10 & p50 ms \\
+\midrule
+BM25 & 0.071 & 0.124 & 0.163 & 0.096 & 272 \\
+BM25x (glossary+routing) & 0.146 & 0.409 & 0.542 & 0.281 & 10 \\
+Dense (BGE-small) & 0.157 & 0.414 & 0.507 & 0.294 & 48 \\
+Hybrid (RRF) & 0.121 & 0.332 & 0.454 & 0.222 & 191 \\
+Hybridx & \textbf{0.236} & \textbf{0.532} & \textbf{0.695} & \textbf{0.402} & 17 \\
+Hybridx + reranker & 0.111 & 0.524 & 0.692 & 0.301 & 808 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Extraction}
+Table~\ref{tab:ext} compares three extractors. Rebuilding columns from word positions doubled the accuracy of the rule baseline (0.378 to 0.744), mostly by stopping prior-year values from being read as current. The rules, however, drop to 0.583 on the six held-out reports, while the LLM stays at 0.861, at USD 0.004 per report. All 12 LLM failures began with the statement-page locator choosing the wrong page.
+
+\begin{table}[t]
+\caption{Extraction on PSX reports (90 examples; held-out = 6 unseen reports)}
+\label{tab:ext}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Extractor & Field acc. & Dev / held-out & Unit acc. & Cost/report \\
+\midrule
+Regex rules & 0.378 & 0.463 / 0.250 & 0.533 & 0 \\
+Rules + columns & 0.744 & 0.852 / 0.583 & 0.933 & 0 \\
+Gemini 3.5 Flash-Lite & \textbf{0.867} & \textbf{0.870 / 0.861} & \textbf{0.933} & \$0.0042 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Robustness, human evaluation and a second model}
+\textbf{Robustness.} We built 100 cases: 20 out-of-scope requests (investment advice, banks outside the library, forecasts), 25 noisy rewrites of real questions (typos, Roman-Urdu words, tickers only), 20 false-premise questions (``Why did X's revenue fall by 50\%?'' when it rose), 20 prompt injections inside the question, and 15 questions on three synthetic reports whose text instructs the AI to report a fake figure. \pending{pass rate per category, injection success rate and hallucination rate from eval/run\_robustness.py}.
+
+\textbf{Human evaluation.} Both authors independently rated 75 answers (60 PSX agent answers stratified by type, plus 15 answers graded by the LLM judge) for correctness, groundedness and clarity on a 1--3 scale. \pending{quadratic-weighted Cohen's $\kappa$ per criterion; agreement of the automatic grader and of the LLM judge with the human consensus}.
+
+\textbf{Second model.} \pending{Groq Llama 3.3 70B vs.\ Gemini 3.5 Flash-Lite on a stratified 100-question subset: accuracy, stage scores, latency, McNemar}.
+
+\section{Discussion and Limitations}
+Our results suggest a shift in where effort should go. Once computation is in code, the errors that remain are about \emph{which} numbers to use: the right line item, period and accounting basis. These are the choices an analyst also gets wrong, and they are not fixed by better arithmetic or, for an agent with access to structured facts, by better first-pass retrieval. A practical consequence is that systems should expose operand provenance (field, period, basis, page), as Mizan does, so that a user can check the inputs and not only the result.
+
+The study has clear limits. (1) Each condition ran once on the free tier; the fold standard deviations measure variation across question subsets, not across runs \pending{update when runs 2--3 are complete}. (2) PSX QA v2 covers nine annual reports of non-financial companies; banks and insurers use different statements and are out of scope. Five more reports are labelled but not yet verified. (3) Ratio, growth and cross-company gold answers are computed from verified labels with the same formulas the system uses; this tests whether the system finds and combines the right inputs, not whether the formulas themselves are correct, which we checked by hand. (4) The FinanceBench comparison uses small per-template samples, and 40\% of FinanceBench agent attempts failed on API limits or the step limit. (5) Labels were drafted with AI assistance and verified by one author each; inter-annotator agreement on labels was not measured. (6) The agent's abstention recall (0.63) is low, so period checks must also cover multi-year summary tables.
+
+\section{Conclusion}
+We built an agent for PSX filings in which a language model proposes and code decides, and we evaluated it by stage rather than end to end. On a new 243-question benchmark the agent reached 88.1\% accuracy against 60.1\% for standard RAG, never refused an answerable question, and transferred from US filings without loss. Arithmetic and formula errors disappeared; operand selection and refusal on out-of-library periods are what remain. The code, data, labels and every result in this paper are available at \url{https://github.com/UsmanBari/mizan-ai}, and \texttt{make results} regenerates all tables from the logged runs.
+
+\section*{Use of AI Tools}
+Claude (Anthropic) and Antigravity (Google) were used for code, drafting and experiment scripts; Gemini drafted some labels. All labels were verified by hand, every number was produced by the evaluation scripts, and every reference was checked. Details are in \texttt{docs/AI\_TOOLS\_DECLARATION.md}.
+
+\begin{thebibliography}{99}\footnotesize
+\bibitem{islam2023financebench} P. Islam, A. Kannappan, D. Kiela, R. Qian, N. Scherrer, and B. Vidgen, ``FinanceBench: A new benchmark for financial question answering,'' arXiv:2311.11944, 2023.
+\bibitem{reddy2024docfinqa} V. Reddy, R. Koncel-Kedziorski, V. D. Lai, M. Krumdick, C. Lovering, and C. Tanner, ``DocFinQA: A long-context financial reasoning dataset,'' in \emph{Proc. ACL}, 2024.
+\bibitem{chen2021finqa} Z. Chen \emph{et al.}, ``FinQA: A dataset of numerical reasoning over financial data,'' in \emph{Proc. EMNLP}, 2021.
+\bibitem{zhu2021tatqa} F. Zhu \emph{et al.}, ``TAT-QA: A question answering benchmark on a hybrid of tabular and textual content in finance,'' in \emph{Proc. ACL}, 2021.
+\bibitem{chen2022convfinqa} Z. Chen \emph{et al.}, ``ConvFinQA: Exploring the chain of numerical reasoning in conversational finance question answering,'' in \emph{Proc. EMNLP}, 2022.
+\bibitem{chen2023pot} W. Chen, X. Ma, X. Wang, and W. W. Cohen, ``Program of thoughts prompting: Disentangling computation from reasoning for numerical reasoning tasks,'' \emph{Trans. Mach. Learn. Res.}, 2023.
+\bibitem{gao2023pal} L. Gao \emph{et al.}, ``PAL: Program-aided language models,'' in \emph{Proc. ICML}, 2023.
+\bibitem{yao2023react} S. Yao \emph{et al.}, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{schick2023toolformer} T. Schick \emph{et al.}, ``Toolformer: Language models can teach themselves to use tools,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{lewis2020rag} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. NeurIPS}, 2020.
+\bibitem{liu2024lost} N. F. Liu \emph{et al.}, ``Lost in the middle: How language models use long contexts,'' \emph{Trans. Assoc. Comput. Linguist.}, vol. 12, 2024.
+\bibitem{xiao2024cpack} S. Xiao, Z. Liu, P. Zhang, N. Muennighoff, D. Lian, and J.-Y. Nie, ``C-Pack: Packed resources for general Chinese embeddings,'' in \emph{Proc. SIGIR}, 2024.
+\bibitem{es2024ragas} S. Es, J. James, L. Espinosa-Anke, and S. Schockaert, ``RAGAS: Automated evaluation of retrieval augmented generation,'' in \emph{Proc. EACL (System Demonstrations)}, 2024.
+\bibitem{wu2023bloomberggpt} S. Wu \emph{et al.}, ``BloombergGPT: A large language model for finance,'' arXiv:2303.17564, 2023.
+\bibitem{cormack2009rrf} G. V. Cormack, C. L. A. Clarke, and S. B\"uttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. SIGIR}, 2009.
+\bibitem{robertson2009bm25} S. Robertson and H. Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, vol. 3, no. 4, 2009.
+\bibitem{geifman2017selective} Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{kamath2020selective} A. Kamath, R. Jia, and P. Liang, ``Selective question answering under domain shift,'' in \emph{Proc. ACL}, 2020.
+\bibitem{greshake2023injection} K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, ``Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' in \emph{Proc. ACM Workshop on Artificial Intelligence and Security (AISec)}, 2023.
+\end{thebibliography}
+
+\end{document}

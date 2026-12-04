@@ -1,0 +1,527 @@
+[
+ {
+  "id": "psx2_GHNI_FY2026_eps_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_FY2026_net_margin",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_GHNI_PRL_net_margin",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POWER_FY2026_eps_basic_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_01226",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_GHNI_LUCK_roe",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_FY2025_debt_to_equity",
+  "type": "ratio",
+  "auto_correct": false,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00799",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00222",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_FY2025_net_margin",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_GHNI_PIOC_roe",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00941",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_GHNI_FY2026_debt_to_equity",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_FY2026_debt_to_equity",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_OGDC_FY2026_revenue_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POWER_FY2026_total_equity_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_AGIL_FY2026_debt_to_equity",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_HUBC_LUCK_roe",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PIOC_FY2026_earnings_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PRL_FY2026_revenue_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_OGDC_FY2025_debt_to_equity",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_OGDC_PIOC_net_margin",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PIOC_unans_period_FY2022",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_LUCK_FY2026_roa",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POWER_unans_qtr_vs_ann_rev",
+  "type": "unanswerable",
+  "auto_correct": true,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "financebench_id_01319",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_OGDC_FY2026_roa",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POWER_unans_period_FY2022",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_POL_FY2026_roa",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_GHNI_unans_field_cloud_arr",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_cross_GHNI_OGDC_roe",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_GHNI_FY2026_revenue_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_AGIL_FY2026_eps_basic_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_01928",
+  "type": "novel-generated",
+  "auto_correct": false,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POL_unans_period_FY2022",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "financebench_id_00540",
+  "type": "domain-relevant",
+  "auto_correct": false,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00723",
+  "type": "domain-relevant",
+  "auto_correct": false,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_01198",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_GHNI_unans_basis_consolidated_net_profit_margin",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "financebench_id_00438",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_GHNI_FY2026_revenue_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PIOC_FY2026_eps_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_FY2026_total_assets_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_OGDC_FY2026_earnings_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_AGIL_FY2025_net_margin",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00563",
+  "type": "novel-generated",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_LUCK_FY2026_total_assets_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00476",
+  "type": "domain-relevant",
+  "auto_correct": false,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_HUBC_LUCK_net_margin",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_OGDC_FY2026_total_assets_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_AGIL_FY2026_earnings_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_AGIL_FY2026_total_equity_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00995",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PIOC_FY2026_eps_basic_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_AGIL_POL_roe",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_FY2026_revenue_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "financebench_id_00720",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ },
+ {
+  "id": "psx2_HUBC_unans_field_cloud_arr",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_cross_PIOC_POL_net_margin",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_LUCK_OGDC_net_margin",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_OGDC_unans_field_ai_capex",
+  "type": "unanswerable",
+  "auto_correct": false,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_AGIL_FY2026_net_profit_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POL_FY2025_debt_to_equity",
+  "type": "ratio",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_cross_GHNI_HUBC_net_margin",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_LUCK_FY2026_eps_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PRL_unans_qtr_vs_ann_rev",
+  "type": "unanswerable",
+  "auto_correct": true,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_cross_AGIL_PIOC_roe",
+  "type": "cross_company",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_LUCK_FY2026_net_profit_lookup",
+  "type": "lookup",
+  "auto_correct": false,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POL_unans_qtr_vs_ann_rev",
+  "type": "unanswerable",
+  "auto_correct": true,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_LUCK_FY2026_revenue_lookup",
+  "type": "lookup",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_PRL_FY2026_earnings_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_GHNI_unans_period_FY2020",
+  "type": "unanswerable",
+  "auto_correct": true,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "psx2_POWER_FY2026_eps_growth",
+  "type": "growth",
+  "auto_correct": true,
+  "method": "numeric",
+  "answerable": true
+ },
+ {
+  "id": "psx2_POWER_unans_period_FY2020",
+  "type": "unanswerable",
+  "auto_correct": true,
+  "method": "abstention",
+  "answerable": false
+ },
+ {
+  "id": "financebench_id_00807",
+  "type": "domain-relevant",
+  "auto_correct": true,
+  "method": "judge",
+  "answerable": true
+ }
+]

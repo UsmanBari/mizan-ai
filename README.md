@@ -1,11 +1,36 @@
 # Mizan AI: an agentic analyst for Pakistan Stock Exchange filings
 
-**AI-4009 Generative AI · Assignment 3 (Part 1) · R&D Product track**
+**AI-4009 Generative AI · Assignment 4 (final project) · R&D Product track**
 Usman Bari (23i-0680) · Syed Burhan Ahmad (23i-0757) · Section A · FAST-NUCES Islamabad
 
 Ask a question about a listed company's annual or quarterly report. You get an answer with **page citations**, and every number is **calculated by code, not by the language model**. Watch a company and get a **Telegram or email alert** when it publishes new results.
 
----
+**Live app:** _deployment link goes here (see docs/DEPLOY.md)_ · **Paper:** `paper/mizan_paper.pdf` · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [AI card](docs/AI_CARD.md) · [AI tools declaration](docs/AI_TOOLS_DECLARATION.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
+
+## Status (Assignment 4)
+
+| Area | Status |
+|---|---|
+| Ask with three-part answers, evidence trail, refusals, follow-up questions in a session | Done |
+| Compare (2–4 companies), Trends, Reports, Watchlist + Telegram/email alerts (held for review when figures fail a check) | Done |
+| Evaluation: retrieval, QA modes, RQ1 stages, RQ2 transfer, RQ3 abstention, extraction, robustness/safety, alerts, human evaluation, agent tool metrics | Done; robustness, alerts and human ratings are filled in by the scripts below |
+| Repeated runs (3 per condition) | Run 1 complete; 3-fold mean ± std reported; runs 2–3 in progress (`--only-run`) |
+| Deployment, Langfuse traces, CI | See docs/DEPLOY.md |
+
+## Reproduce the paper's results (no API calls)
+```bash
+make results          # = python eval/score_stages.py && python eval/score_folds.py && python eval/agent_metrics.py && python eval/make_results.py
+```
+Tables are written to `eval/results/tables/` (markdown + CSV); every number comes from the logged runs in `eval/results/*.jsonl`.
+
+To re-run experiments (needs `MIZAN_LLM_API_KEY`, resumable, stops cleanly at the free-tier quota):
+```bash
+python -u eval/run_qa.py --dataset psx_v2 --modes rag_direct rag_calc agent --retriever hybridx --only-run 2
+python eval/build_robustness.py && python -u eval/run_robustness.py
+python -u eval/run_alerts.py
+python eval/human_eval.py sample   # then both raters fill eval/data/human_eval/rater_*.csv
+python eval/human_eval.py score
+```
 
 ## What works in this version (Assignment 3)
 
@@ -64,7 +89,7 @@ docker compose up --build
 
 ### Tests
 ```bash
-cd backend && pytest -q          # 70 unit + functional tests, no network needed
+cd backend && pytest -q          # 104 unit + functional tests, no network needed
 ```
 
 ## Evaluation
@@ -118,8 +143,9 @@ backend/mizan/
   alerts/                watcher (diff + summary) and notifiers (Telegram, email)
   store.py               MemoryStore (disk persistence + facts table + conflict detection) / PgStore
   worker.py              Celery worker + 30-min beat schedule
-backend/tests/           70 unit + functional tests (scripted fake LLM)
-eval/                    experiment scripts, data, results, notebooks
+backend/tests/           104 unit + functional tests (scripted fake LLM)
+eval/                    experiment scripts, data, results, notebooks; `make results` rebuilds the tables
+paper/                   IEEE research paper (LaTeX source + PDF)
 frontend/                Next.js app (Ask · Reports · Watchlist · Evaluation)
 docs/                    error analysis, proposal results, demo + viva guide, AI tool declaration
 ```
