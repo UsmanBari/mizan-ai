@@ -75,5 +75,82 @@
   "gold_page_retrieved": true,
   "answerable": true,
   "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_OGDC_POWER_net_margin",
+  "type": "cross_company",
+  "question": "Between Oil & Gas Development Company Limited (OGDC) and Power Cement Limited (POWER), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "53.96% \u2014 Oil & Gas Development Company Limited (OGDC) had the higher net profit margin (53.96% vs 11.14%).",
+  "answer": "OGDC's net profit margin was {ogdc_margin}% and POWER's was {power_margin}%; OGDC achieved the higher net profit margin in FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_GHNI_LUCK_net_margin",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and Lucky Cement Limited (LUCK), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "17.24% \u2014 Lucky Cement Limited (LUCK) had the higher net profit margin (17.24% vs 11.42%).",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_GHNI_PIOC_net_margin",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and Pioneer Cement Limited (PIOC), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "17.09% \u2014 Pioneer Cement Limited (PIOC) had the higher net profit margin (17.09% vs 11.42%).",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_LUCK_POL_net_margin",
+  "type": "cross_company",
+  "question": "Between Lucky Cement Limited (LUCK) and Pakistan Oilfields Limited (POL), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "52.61% \u2014 Pakistan Oilfields Limited (POL) had the higher net profit margin (52.61% vs 17.24%).",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_OGDC_PRL_net_margin",
+  "type": "cross_company",
+  "question": "Between Oil & Gas Development Company Limited (OGDC) and Pakistan Refinery Limited (PRL), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "53.96% \u2014 Oil & Gas Development Company Limited (OGDC) had the higher net profit margin (53.96% vs 4.50%).",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_GHNI_POWER_roe",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and Power Cement Limited (POWER), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "38.58% \u2014 Ghandhara Industries Limited (GHNI) had the higher return on equity (ROE) (38.58% vs 15.92%).",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_AGIL_OGDC_net_margin",
+  "type": "cross_company",
+  "question": "Between Agriauto Industries Limited (AGIL) and Oil & Gas Development Company Limited (OGDC), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "53.96% \u2014 Oil & Gas Development Company Limited (OGDC) had the higher net profit margin (53.96% vs 6.92%).",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
  }
 ]
