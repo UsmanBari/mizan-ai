@@ -11,6 +11,7 @@ import shutil
 import statistics
 import time
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -39,8 +40,16 @@ from ..store import get_store
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("mizan.api")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    from ..market import seed_market_cache
+    seed_market_cache()
+    yield
+
+
 app = FastAPI(title="Mizan AI", version="0.4.0",
-              description="Agentic analyst for Pakistan Stock Exchange filings")
+              description="Agentic analyst for Pakistan Stock Exchange filings",
+              lifespan=_lifespan)
 _s = get_settings()
 _origins = [o.strip() for o in (_s.cors_origins or "*").split(",") if o.strip()]
 app.add_middleware(

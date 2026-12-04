@@ -189,3 +189,46 @@ def test_market_endpoint(cache, monkeypatch):
     r = c.get("/market/HUBC")
     assert r.status_code == 503 and "not available" in r.json()["detail"]
     assert c.get("/market/..%2Fx").status_code in (404, 503)
+
+
+def test_bundled_market_cache_and_missing_playwright(tmp_path, monkeypatch):
+    data_market = tmp_path / "data_market"
+    repo_cache = tmp_path / "repo_cache"
+    repo_cache.mkdir()
+    sample = {
+        "symbol": "LUCK",
+        "fetched_on": M._today(),
+        "fetched_at": "2026-12-04T11:30:00+00:00",
+        "source": M.SOURCE,
+        "bars": [["2026-12-03", 900.0, 1000], ["2026-12-04", 910.0, 1200]],
+        "announcements": [],
+    }
+    (repo_cache / "LUCK.json").write_text(json.dumps(sample), encoding="utf-8")
+
+    monkeypatch.setattr(M, "cache_dir", lambda: data_market)
+    monkeypatch.setattr(M, "repo_cache_dir", lambda: repo_cache)
+    monkeypatch.setattr(M, "_playwright_available", lambda: False)
+
+    copied = M.seed_market_cache()
+    assert copied == ["LUCK"] and (data_market / "LUCK.json").exists()
+
+    # FastAPI startup also seeds from repo_cache when missing
+    (data_market / "LUCK.json").unlink()
+    from fastapi.testclient import TestClient
+    from mizan.api import main
+    from mizan.store import set_store
+    set_store(_store_with_eps(50.0))
+    with TestClient(main.app, raise_server_exceptions=False) as client:
+        assert (data_market / "LUCK.json").exists()
+        resp = client.get("/market/LUCK")
+        assert resp.status_code == 200 and resp.json()["stale"] is True
+
+    # Direct get_prices with missing Playwright returns stale=True (same-day and older cache)
+    out = M.get_prices("LUCK")
+    assert out["stale"] is True and out["bars"][-1][1] == 910.0
+
+    data_market.joinpath("LUCK.json").write_text(
+        json.dumps({**sample, "fetched_on": "2026-12-01"}), encoding="utf-8"
+    )
+    out_old = M.get_prices("LUCK")
+    assert out_old["stale"] is True and out_old["bars"][-1][1] == 910.0

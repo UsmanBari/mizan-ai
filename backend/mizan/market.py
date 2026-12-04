@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import threading
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -285,6 +286,34 @@ def cache_dir() -> Path:
     return d
 
 
+def repo_cache_dir() -> Path:
+    return Path(__file__).resolve().parents[1] / "market_cache"
+
+
+def seed_market_cache(source_dir: Optional[Path] = None, target_dir: Optional[Path] = None) -> list[str]:
+    """Copy bundled backend/market_cache/<SYM>.json files into <data_dir>/market/ if missing."""
+    src = source_dir or repo_cache_dir()
+    if not src.exists():
+        return []
+    dst = target_dir or cache_dir()
+    dst.mkdir(parents=True, exist_ok=True)
+    copied: list[str] = []
+    for f in sorted(src.glob("*.json")):
+        dest = dst / f.name
+        if not dest.exists():
+            shutil.copy2(f, dest)
+            copied.append(f.stem)
+    return copied
+
+
+def _playwright_available() -> bool:
+    try:
+        import playwright.sync_api  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
 def _today() -> str:
     return datetime.now(PKT).date().isoformat()
 
@@ -309,15 +338,21 @@ def save_cache(symbol: str, data: dict) -> None:
 def get_prices(symbol: str, refresh: bool = False,
                fetcher: Callable[[str], dict] | None = None) -> dict:
     """Cached series for `symbol`; downloads at most once per day (Pakistan time).
-    If the download fails but an older copy exists, the older copy is returned
-    with stale=True and the reason, so the page still works."""
+    If Playwright is missing or the download fails and a cached copy exists, the
+    cached copy is returned with stale=True and never raises."""
     sym = clean_symbol(symbol)
     with _LOCKS_GUARD:
         lock = _LOCKS.setdefault(sym, threading.Lock())
     with lock:
         cached = load_cache(sym)
         if cached and cached.get("fetched_on") == _today() and not refresh:
+            if fetcher is None and not _playwright_available():
+                return {**cached, "stale": True,
+                        "stale_reason": "Playwright is not installed; serving daily cached prices."}
             return {**cached, "stale": False}
+        if cached and fetcher is None and not _playwright_available():
+            return {**cached, "stale": True,
+                    "stale_reason": "Playwright is not installed; serving daily cached prices."}
         try:
             raw = (fetcher or fetch_live)(sym)
             bars = parse_eod(raw["eod"])
