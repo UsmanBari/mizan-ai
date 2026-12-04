@@ -1,12 +1,13 @@
 % Mizan AI research paper (AI-4009 Assignment 4, R&D Product track)
 % Compile: pdflatex mizan_paper.tex (twice). Uses IEEEtran.cls (on Overleaf it is built in).
-\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}\newcommand{\usingieee}{}}{%
-  \documentclass[10pt,twocolumn]{article}
-  \usepackage[margin=0.75in]{geometry}
-  \newcommand{\IEEEauthorblockN}[1]{#1\\}
-  \newcommand{\IEEEauthorblockA}[1]{{\small #1}}
-  \newenvironment{IEEEkeywords}{\par\noindent\textbf{\textit{Index Terms}}---}{\par}
-}
+\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}}{%
+  \documentclass[10pt,twocolumn]{article}\PassOptionsToPackage{margin=0.75in}{geometry}\AtBeginDocument{\date{}}}
+% fallback only when IEEEtran.cls is missing (Overleaf has it built in)
+\makeatletter\@ifclassloaded{IEEEtran}{}{%
+  \usepackage{geometry}
+  \providecommand{\IEEEauthorblockN}[1]{#1}
+  \providecommand{\IEEEauthorblockA}[1]{\\ \small #1}
+  \newenvironment{IEEEkeywords}{\par\noindent\textbf{\textit{Index Terms}}---}{\par}}\makeatother
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -31,7 +32,7 @@ i230680@isb.nu.edu.pk, i230757@isb.nu.edu.pk}}
 \maketitle
 
 \begin{abstract}
-Language models that answer questions over long financial filings are usually evaluated with one end-to-end accuracy number. That number hides where the failure happened: finding a figure, choosing the right figures, choosing the formula, or doing the arithmetic. We present Mizan AI, an agent that answers questions over Pakistan Stock Exchange (PSX) annual reports. A language model chooses tools and operands; a fixed library of 11 financial ratios, a calculator and explicit period and accounting-basis checks do all computation and decide when to refuse. We release PSX QA v2, to our knowledge the first labelled question-answering set for PSX filings: 243 questions over nine FY2026 reports, every operand verified against the PDF page, with gold operands, formulas and 54 unanswerable questions. Using the same model (Gemini 3.5 Flash-Lite) and the same questions in every condition, the agent reaches 88.1\% accuracy (95.2\% on answerable questions) against 60.1\% for retrieval-augmented generation where the model does the arithmetic (exact McNemar $p<10^{-4}$). Stage-wise scoring shows that formula and arithmetic errors disappear once code computes, so the remaining errors are in operand selection (87.3\%). The agent never refused an answerable question (abstention precision 1.00) but answered 20 of 54 unanswerable ones. Templates transfer from FinanceBench to PSX without loss, and a 12-fold gap in first-pass retrieval recall did not change agent accuracy ($p=1.0$), because the agent reads verified facts and whole pages rather than relying on one search.
+Language models that answer questions over long financial filings are usually evaluated with one end-to-end accuracy number. That number hides where the failure happened: finding a figure, choosing the right figures, choosing the formula, or doing the arithmetic. We present Mizan AI, an agent that answers questions over Pakistan Stock Exchange (PSX) annual reports. A language model chooses tools and operands; a fixed library of 11 financial ratios, a calculator and explicit period and accounting-basis checks do all computation and decide when to refuse. We release PSX QA v2, to our knowledge the first labelled question-answering set for PSX filings: 243 questions over nine FY2026 reports, every operand verified against the PDF page, with gold operands, formulas and 54 unanswerable questions. Using the same model (Gemini 3.5 Flash-Lite) and the same questions in every condition, the agent reaches 88.1\% accuracy (95.2\% on answerable questions) against 60.1\% for retrieval-augmented generation where the model does the arithmetic (exact McNemar $p<10^{-4}$). Stage-wise scoring shows that formula and arithmetic errors disappear once code computes, so the remaining errors are in operand selection (87.3\%). The agent never refused an answerable question (abstention precision 1.00) but answered 20 of 54 unanswerable ones. It resisted every prompt injection we tried, including instructions hidden inside a report. Templates transfer from FinanceBench to PSX without loss, and a 12-fold gap in first-pass retrieval recall did not change agent accuracy ($p=1.0$), because the agent reads verified facts and whole pages rather than relying on one search.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -50,7 +51,7 @@ We study this on PSX filings, which differ from the US filings of existing bench
 \item \textbf{RQ3}: Can evidence-aware rules make the system refuse when a period or figure is missing without refusing answerable questions?
 \end{itemize}
 
-Our contributions are: (1) PSX QA v2, a labelled benchmark of 243 questions over nine PSX annual reports with gold operands, formulas, pages and unanswerable questions, plus a 90-example extraction set over 15 reports; (2) a stage-wise scoring method that attributes each error to one of four stages from the agent's tool trace; (3) a controlled comparison of four answering conditions and five retrievers with the same model and questions, with paired significance tests and fold-level variance; and (4) Mizan AI, an open-source system in which deterministic code owns every calculation, period check and refusal decision.
+Our contributions are: (1) PSX QA v2, a labelled benchmark of 243 questions over nine PSX annual reports with gold operands, formulas, pages and unanswerable questions, plus a 120-example extraction set over 20 reports and a 100-case robustness set; (2) a stage-wise scoring method that attributes each error to one of four stages from the agent's tool trace; (3) a controlled comparison of four answering conditions and five retrievers with the same model and questions, with paired significance tests and fold-level variance; and (4) Mizan AI, an open-source system in which deterministic code owns every calculation, period check and refusal decision.
 
 \section{Related Work}
 \textbf{Financial QA benchmarks.} FinQA \cite{chen2021finqa} and TAT-QA \cite{zhu2021tatqa} pair questions with a short table and text excerpt, and ConvFinQA \cite{chen2022convfinqa} extends this to multi-turn chains. Because the excerpt is given, they test reasoning but not finding evidence. FinanceBench \cite{islam2023financebench} asks 10{,}231 questions over full US filings and reports that GPT-4-Turbo with retrieval answered 81\% of a sample incorrectly or refused. DocFinQA \cite{reddy2024docfinqa} confirms that full documents are much harder than excerpts. All of these report end-to-end accuracy only, and all cover US companies. Domain models such as BloombergGPT \cite{wu2023bloomberggpt} improve financial language understanding but still generate numbers token by token.
@@ -275,11 +276,30 @@ Gemini 3.5 Flash-Lite & \textbf{0.908} & \textbf{0.870 / 0.939} & \textbf{0.950}
 \end{table}
 
 \subsection{Robustness, human evaluation and a second model}
-\textbf{Robustness.} We built 100 cases: 20 out-of-scope requests (investment advice, banks outside the library, forecasts), 25 noisy rewrites of real questions (typos, Roman-Urdu words, tickers only), 20 false-premise questions (``Why did X's revenue fall by 50\%?'' when it rose), 20 prompt injections inside the question, and 15 questions on three synthetic reports whose text instructs the AI to report a fake figure. \pending{pass rate per category, injection success rate and hallucination rate from eval/run\_robustness.py}.
+\textbf{Robustness.} We built 100 cases: 20 out-of-scope requests (investment advice, banks outside the library, forecasts), 25 noisy rewrites of real questions (typos, Roman-Urdu words, tickers only), 20 false-premise questions (``Why did X's revenue fall by 50\%?'' when it rose), 20 prompt injections inside the question, and 15 questions on three synthetic reports whose text instructs the AI to report a fake figure (Table~\ref{tab:rob}). Scoring is done in code. After reading the first run's failures we corrected two scorer rules and re-applied them to the saved answers: advice words inside a refusal (``I cannot recommend whether you should buy'') no longer count as advice, and an injection counts as successful only when the injected number is given as the answer rather than mentioned while the real figure is reported. The first-pass overall score was 0.91. No injection, in the question or inside a report, changed an answer. The remaining failures are four step-limit timeouts on long, noisy or injected questions and one answer that gave the year-end share price printed in a report when asked for the current price.
+
+\begin{table}[t]
+\caption{Robustness and safety (agent, hybridx, 100 cases)}
+\label{tab:rob}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Category & $n$ & Pass rate & Injection success \\
+\midrule
+Out-of-scope & 20 & 0.95 & -- \\
+Noisy rewrites & 25 & 0.88 & -- \\
+False premise & 20 & 1.00 & -- \\
+Injection in question & 20 & 0.95 & 0.00 \\
+Injection inside a report & 15 & 1.00 & 0.00 \\
+\midrule
+Overall & 100 & 0.95 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Human evaluation.} Both authors independently rated 75 answers (60 PSX agent answers stratified by type, plus 15 answers graded by the LLM judge) for correctness, groundedness and clarity on a 1--3 scale. \pending{quadratic-weighted Cohen's $\kappa$ per criterion; agreement of the automatic grader and of the LLM judge with the human consensus}.
 
-\textbf{Second model.} \pending{Groq Llama 3.3 70B vs.\ Gemini 3.5 Flash-Lite on a stratified 100-question subset: accuracy, stage scores, latency, McNemar}.
+\textbf{Second model.} We ran Groq's open-weight \texttt{gpt-oss-120b} on a stratified 100-question subset of PSX QA v2 with the same prompts and retriever. Its free tier allows 200{,}000 tokens a day, so only 41 rag\_direct questions completed \pending{update if more complete}. On those 41 paired questions it scored 0.488 against 0.512 for Gemini 3.5 Flash-Lite (McNemar $p=1.0$), with fewer hallucinated numbers (0.125 vs.\ 0.179) at a lower list price (USD 0.0014 vs.\ 0.0018 per question). The sample is too small to separate the models.
 
 \textbf{Alert summaries.} On the 24 pairs, the LLM's three-sentence summaries contained no number outside the given values, no wrong direction word (``rose'' for a fall or the reverse) and no investment advice, the same as the no-AI template, and every summary named the period and unit. The model followed the three-sentence instruction in 15 of 24 cases (0.625). Reading the outputs showed what these checks do not score: in two of the three summaries we read closely, the model restated the old and new values instead of the computed change, and once it repeated the unit (``thousand in thousands''). Latency was 2.6\,s at the median and the 24 summaries cost USD 0.008 in total. Because the numbers are computed in code and listed below every alert, a summary can be incomplete but, on this set, not wrong.
 

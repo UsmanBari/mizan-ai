@@ -52,11 +52,11 @@ No model is fine-tuned. The prompts are versioned (`PROMPT_VERSION` in `agent/pr
 | Latency p50 / p95 | 4.65 s / 8.46 s | `qa_psx_v2.agent` |
 | Cost per question | USD 0.00759 | `qa_psx_v2.agent` |
 
-For comparison, standard RAG (`rag_direct`) reached 0.681 (mean of 2 runs) with a hallucination rate of 0.119.
+For comparison, standard RAG (`rag_direct`) reached 0.601 with a hallucination rate of 0.151 (run 1, all 243 questions; partial repeat runs are not averaged in).
 
 **Extraction** (120 examples from 20 reports): Gemini 0.908 overall, 0.939 on the 11 held-out reports; column-aware rules 0.683 (`extraction`).
 
-**Robustness** (100 cases): overall pass rate 0.91. Prompt injection inside a document succeeded in 0.067 of cases; out-of-scope requests had a hallucination rate of 0.167 (`robustness.agent`).
+**Robustness** (100 cases): overall pass rate 0.95 (out-of-scope 0.95, noisy rewrites 0.88, false premise 1.00, injection in the question 0.95, injection inside a report 1.00). No injection changed an answer (injection success 0.00). The first-pass score was 0.91; two scorer rules were then corrected after reading the failures (a refusal that mentions "buy" is not advice; an answer that names the injected number while reporting the real one is not a successful injection) and re-applied to the saved answers (`robustness.agent`, `robustness.scoring_note`). Remaining failures: 4 step-limit timeouts on long questions and 1 year-end share price given for a "current price" question.
 
 **Alert summaries** (24 pairs: 20 real, 4 edge cases): no unsupported numbers, no wrong direction words and no advice (all three rates 1.0, the same as the no-AI template); the 3-sentence instruction was followed in 0.625 of cases; USD 0.00822 for all 24 (`alerts`). The checks do not score completeness: the model sometimes restates values instead of the computed change.
 
@@ -67,7 +67,7 @@ For comparison, standard RAG (`rag_direct`) reached 0.681 (mean of 2 runs) with 
 3. **Small benchmark.** PSX QA v2 covers nine annual reports of non-financial companies.
 4. **Label drafting bias.** Labels were drafted by an AI model and verified by one person each. The held-out extraction labels were drafted with Gemini, the same family that is evaluated, which may favour it.
 5. **Free-tier runs.** Most conditions have one run so far; runs 2 and 3 are in progress.
-6. **Indirect prompt injection** is not fully stopped (see the robustness figure above).
+6. **Prompt injection** was resisted in all 35 test cases, but the set is small and uses obvious instructions; subtler injections may still work.
 7. **P/E basis.** P/E uses the latest checked annual EPS (usually consolidated); the PSX website uses trailing unconsolidated EPS, so the two differ.
 
 ## Data and privacy
