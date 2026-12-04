@@ -32,8 +32,11 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 2
     # USD per 1M tokens (input, output) -- used only for cost reporting
-    # gemini-3.5-flash list price (ai.google.dev/pricing, checked 22 Nov 2026);
-    # gemini-3.5-flash-lite is 0.30 / 2.50
+    # gemini-3.5-flash-lite list price (ai.google.dev/pricing, checked 22 Nov 2026): 0.30 / 2.50
+    # Groq list prices (groq.com/pricing, checked 4 Dec 2026):
+    #   llama-3.3-70b-versatile: 0.59 / 0.79
+    #   openai/gpt-oss-120b: 0.33 / 0.71
+    #   qwen/qwen3.8-27b: 0.80 / 4.00
     price_in_per_m: float = 0.30
     price_out_per_m: float = 2.50
 
@@ -57,6 +60,15 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     psx_base_url: str = "https://dps.psx.com.pk"
     poll_minutes: int = 30
+
+
+# Official list prices (USD per 1M input / output tokens)
+MODEL_PRICES: dict[str, tuple[float, float]] = {
+    "gemini-3.5-flash-lite": (0.30, 2.50),       # ai.google.dev/pricing, checked 22 Nov 2026
+    "llama-3.3-70b-versatile": (0.59, 0.79),     # groq.com/pricing, checked 4 Dec 2026
+    "openai/gpt-oss-120b": (0.33, 0.71),         # groq.com/pricing, checked 4 Dec 2026
+    "qwen/qwen3.8-27b": (0.80, 4.00),            # groq.com/pricing, checked 4 Dec 2026
+}
 
 
 @lru_cache

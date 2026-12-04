@@ -102,7 +102,13 @@ class Judge:
 
 def _is_daily_quota(msg: str) -> bool:
     low = msg.lower()
-    return "perday" in low or "per_day" in low or ("daily" in low and "quota" in low)
+    return (
+        "perday" in low
+        or "per_day" in low
+        or ("daily" in low and "quota" in low)
+        or "tokens per day" in low
+        or "requests per day" in low
+    )
 
 
 def grade(q: dict, ans, store, judge: Judge) -> dict:
@@ -204,13 +210,22 @@ def _file_tag(dataset: str, retriever_kind: str | None = None, custom_tag: str |
 
 
 def run(modes, runs, limit, retriever_kind, scoped, judge_model, dataset="financebench", custom_tag=None,
-        only_run: int | None = None):
+        only_run: int | None = None, questions_file: str | None = None):
     if dataset == "psx":
         qs, store = load_psx(), build_psx_store()
     elif dataset == "psx_v2":
         qs, store = load_psx_v2(), build_psx_store()
     else:
         qs, store = load_financebench("test"), build_store(load_financebench("all"))
+    if questions_file:
+        qp = Path(questions_file)
+        if qp.suffix == ".json":
+            qs = json.loads(qp.read_text(encoding="utf-8"))
+        else:
+            qs = [json.loads(l) for l in open(qp, encoding="utf-8")]
+        for q in qs:
+            q["split"] = "test"
+            q["gold_pages"] = [tuple(p) for p in q.get("gold_pages", [])]
     qs = qs[:limit] if limit else qs
     retriever = build_retriever(store, retriever_kind)
     s = get_settings()
@@ -397,13 +412,26 @@ if __name__ == "__main__":
     ap.add_argument("--scoped", action="store_true", help="restrict search to the question's filing")
     ap.add_argument("--judge-model", default=None, help="model for non-numeric answers (default: same as MIZAN_LLM_MODEL)")
     ap.add_argument("--dataset", choices=["financebench", "psx", "psx_v2"], default="financebench")
+    ap.add_argument("--questions-file", default=None, help="override questions from a JSON/JSONL subset file")
     ap.add_argument("--tag", default=None, help="optional suffix tag for output jsonl and summary section")
+    ap.add_argument("--base-url", default=None, help="override MIZAN_LLM_BASE_URL for this run")
+    ap.add_argument("--api-key", default=None, help="override MIZAN_LLM_API_KEY for this run")
+    ap.add_argument("--model", default=None, help="override MIZAN_LLM_MODEL for this run")
     ap.add_argument("--summarise-only", action="store_true")
     ap.add_argument("--only-run", type=int, default=None,
                     help="run just this repetition (e.g. 2 or 3), so two people can run different repeats")
     a = ap.parse_args()
+    import os
+    if a.base_url:
+        os.environ["MIZAN_LLM_BASE_URL"] = a.base_url
+    if a.api_key:
+        os.environ["MIZAN_LLM_API_KEY"] = a.api_key
+    if a.model:
+        os.environ["MIZAN_LLM_MODEL"] = a.model
+    if a.base_url or a.api_key or a.model:
+        get_settings.cache_clear()
     if a.summarise_only:
         summarise(a.modes, a.runs, a.dataset, retriever_kind=a.retriever, custom_tag=a.tag)
     else:
         run(a.modes, a.runs, a.limit, a.retriever, a.scoped, a.judge_model or get_settings().llm_model, a.dataset, custom_tag=a.tag,
-            only_run=a.only_run)
+            only_run=a.only_run, questions_file=a.questions_file)

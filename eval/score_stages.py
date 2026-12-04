@@ -18,7 +18,7 @@ import re
 import statistics
 from collections import Counter
 
-from common import DATA, RESULTS, build_psx_store, load_financebench, load_psx_v2, numbers, numeric_match, update_summary
+from common import DATA, RESULTS, build_psx_store, load_financebench, load_psx_v2, numbers, numeric_match, percentile, update_summary
 
 from mizan.calculator import calculate
 from mizan.ratios import FIELD_ALIASES, canonical_ratio_name
@@ -211,13 +211,17 @@ def _check_arithmetic(rec: dict, q: dict) -> bool | None:
     return ok_any
 
 
-def score_file(path, q_map: dict[str, dict]) -> dict:
+def _load_valid_recs(path) -> dict[str, dict]:
     last = {}
     for row in map(json.loads, open(path, encoding="utf-8")):
         if "error" in row and row["id"] in last and "error" not in last[row["id"]]:
             continue
         last[row["id"]] = row
-    ok = [r for r in last.values() if "error" not in r and r["id"] in q_map]
+    return {k: v for k, v in last.items() if "error" not in v}
+
+
+def _score_recs(ok: list[dict], q_map: dict[str, dict]) -> dict:
+    ok = [r for r in ok if r["id"] in q_map]
     if not ok:
         return {}
 
@@ -263,11 +267,19 @@ def score_file(path, q_map: dict[str, dict]) -> dict:
     sel_acc = sum(bool(r.get("correct")) for r in answered) / len(answered) if answered else 0.0
     cov = len(answered) / len(ok)
     ans_cov = tn / len(ans_recs) if ans_recs else 0.0
+    halluc = sum(1 for r in answered if not r.get("correct") and r.get("grounding", 1.0) < 1) / max(1, len(answered))
+    lats = [float(r.get("latency_s", 0.0)) for r in ok]
+    costs = [float(r.get("cost_usd", 0.0)) for r in ok]
 
     return {
         "n_total": len(ok),
         "n_answerable": len(ans_recs),
         "n_unanswerable": len(unans_recs),
+        "hallucination_rate": round(halluc, 3),
+        "refusal_rate": round(sum(bool(r.get("refused")) for r in ok) / len(ok), 3),
+        "latency_p50_s": round(percentile(lats, 0.5), 2),
+        "latency_p95_s": round(percentile(lats, 0.95), 2),
+        "cost_per_request_usd": round(statistics.mean(costs), 5),
         "stages": {
             "extraction_accuracy": round(statistics.mean(ext_scores), 3) if ext_scores else None,
             "operand_selection_accuracy": round(statistics.mean(op_scores), 3) if op_scores else None,
@@ -287,6 +299,10 @@ def score_file(path, q_map: dict[str, dict]) -> dict:
             "answerable_coverage": round(ans_cov, 3),
         },
     }
+
+
+def score_file(path, q_map: dict[str, dict]) -> dict:
+    return _score_recs(list(_load_valid_recs(path).values()), q_map)
 
 
 def _fb_template(q: dict) -> str:
@@ -551,6 +567,62 @@ def main() -> None:
             f"PSX_acc={row['psx_accuracy']} (R@5={row['psx_retrieval_r5_open_hybridx']})"
         )
     print("PSX failure difference tags:", dict(psx_fail_tags))
+
+    # D3 Model comparison on stratified 100-question subset -----------------
+    subset_path = DATA / "psx_v2_subset100.json"
+    if subset_path.exists():
+        subset_ids = {q["id"] for q in json.loads(subset_path.read_text(encoding="utf-8"))}
+        comp: dict[str, dict] = {"subset": "eval/data/psx_v2_subset100.json", "n_target": len(subset_ids), "modes": {}}
+        for mode in ("rag_direct", "rag_calc", "agent"):
+            g_path = RESULTS / f"qa_psx_v2_{mode}_run1.jsonl"
+            q_path = RESULTS / f"qa_groq_{mode}_run1.jsonl"
+            if not (g_path.exists() and q_path.exists()):
+                continue
+            g_recs = _load_valid_recs(g_path)
+            q_recs = _load_valid_recs(q_path)
+            paired_ids = sorted(subset_ids & set(g_recs) & set(q_recs))
+            if not paired_ids:
+                continue
+            g_scored = _score_recs([g_recs[i] for i in paired_ids], q_map)
+            q_scored = _score_recs([q_recs[i] for i in paired_ids], q_map)
+            paired_ans = [i for i in paired_ids if q_map[i].get("answerable", True)]
+            groq_model = next((q_recs[i].get("model") for i in paired_ids if q_recs[i].get("model")), "groq")
+            comp["modes"][mode] = {
+                "n_paired": len(paired_ids),
+                "gemini-3.5-flash-lite": {
+                    "overall_accuracy": g_scored["stages"]["overall_accuracy"],
+                    "answerable_accuracy": g_scored["stages"]["answerable_accuracy"],
+                    "hallucination_rate": g_scored["hallucination_rate"],
+                    "refusal_rate": g_scored["refusal_rate"],
+                    "stages": g_scored["stages"],
+                    "latency_p50_s": g_scored["latency_p50_s"],
+                    "latency_p95_s": g_scored["latency_p95_s"],
+                    "cost_per_request_usd": g_scored["cost_per_request_usd"],
+                },
+                groq_model: {
+                    "overall_accuracy": q_scored["stages"]["overall_accuracy"],
+                    "answerable_accuracy": q_scored["stages"]["answerable_accuracy"],
+                    "hallucination_rate": q_scored["hallucination_rate"],
+                    "refusal_rate": q_scored["refusal_rate"],
+                    "stages": q_scored["stages"],
+                    "latency_p50_s": q_scored["latency_p50_s"],
+                    "latency_p95_s": q_scored["latency_p95_s"],
+                    "cost_per_request_usd": q_scored["cost_per_request_usd"],
+                },
+                "mcnemar_overall": _mcnemar(
+                    [bool(g_recs[i].get("correct")) for i in paired_ids],
+                    [bool(q_recs[i].get("correct")) for i in paired_ids],
+                ),
+                "mcnemar_answerable": _mcnemar(
+                    [bool(g_recs[i].get("correct")) for i in paired_ans],
+                    [bool(q_recs[i].get("correct")) for i in paired_ans],
+                ),
+            }
+        if comp["modes"]:
+            update_summary("model_comparison", comp)
+            print("\n=== D3 Model Comparison (PSX v2 Subset 100) ===")
+            for mode, md in comp["modes"].items():
+                print(f"Mode: {mode} (n={md['n_paired']}) McNemar overall p={md['mcnemar_overall']['p_value']} ans p={md['mcnemar_answerable']['p_value']}")
 
 
 if __name__ == "__main__":

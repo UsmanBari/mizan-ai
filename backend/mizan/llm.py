@@ -14,7 +14,7 @@ from typing import Any, Optional, Type, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from .config import get_settings
+from .config import MODEL_PRICES, get_settings
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -51,8 +51,19 @@ class LLM:
         from openai import OpenAI
         s = get_settings()
         self.model = model or s.llm_model
-        self.price_in = s.price_in_per_m if price_in is None else price_in
-        self.price_out = s.price_out_per_m if price_out is None else price_out
+        default_prices = MODEL_PRICES.get(self.model)
+        if price_in is not None:
+            self.price_in = price_in
+        elif default_prices and (s.price_in_per_m, s.price_out_per_m) == MODEL_PRICES["gemini-3.5-flash-lite"]:
+            self.price_in = default_prices[0]
+        else:
+            self.price_in = s.price_in_per_m
+        if price_out is not None:
+            self.price_out = price_out
+        elif default_prices and (s.price_in_per_m, s.price_out_per_m) == MODEL_PRICES["gemini-3.5-flash-lite"]:
+            self.price_out = default_prices[1]
+        else:
+            self.price_out = s.price_out_per_m
         self.client = OpenAI(base_url=base_url or s.llm_base_url,
                              api_key=api_key or s.llm_api_key or "not-needed",
                              timeout=s.llm_timeout_s, max_retries=s.llm_max_retries)
@@ -68,9 +79,38 @@ class LLM:
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
         t0 = time.perf_counter()
-        resp = self.client.chat.completions.create(**kwargs)
+        try:
+            resp = self.client.chat.completions.create(**kwargs)
+        except Exception as e:
+            el = str(e).lower()
+            if tools and "tool" in el and ("400" in el or "parse" in el or "tool_use_failed" in el):
+                fallback_kw = {k: v for k, v in kwargs.items() if k not in ("tools", "tool_choice")}
+                resp = self.client.chat.completions.create(**fallback_kw)
+            elif json_mode and "json" in el and ("400" in el or "json_validate_failed" in el):
+                fallback_kw = {k: v for k, v in kwargs.items() if k != "response_format"}
+                resp = self.client.chat.completions.create(**fallback_kw)
+            else:
+                raise
         dt = time.perf_counter() - t0
         msg = resp.choices[0].message
+        if tools and not (msg.content or "").strip() and not msg.tool_calls:
+            # Reasoning models on OpenAI-compatible endpoints (e.g. Groq gpt-oss) can
+            # emit an empty content/tool response when attempting final_answer; re-run without tools.
+            fallback_kw = {k: v for k, v in kwargs.items() if k not in ("tools", "tool_choice")}
+            fallback_kw["max_tokens"] = max(fallback_kw.get("max_tokens", 1500), 3000)
+            fallback_kw["messages"] = list(messages) + [
+                {"role": "user", "content": "State the final answer concisely from the tool results above, with values and units."}
+            ]
+            resp2 = self.client.chat.completions.create(**fallback_kw)
+            msg = resp2.choices[0].message
+            u_extra_in = getattr(resp.usage, "prompt_tokens", 0) or 0
+            u_extra_out = getattr(resp.usage, "completion_tokens", 0) or 0
+            u = Usage(tokens_in=(getattr(resp2.usage, "prompt_tokens", 0) or 0) + u_extra_in,
+                      tokens_out=(getattr(resp2.usage, "completion_tokens", 0) or 0) + u_extra_out,
+                      calls=2, seconds=time.perf_counter() - t0)
+            self.total.add(u)
+            return LLMReply(content=msg.content or "", tool_calls=[], usage=u,
+                            raw_message={"role": "assistant", "content": msg.content or ""})
         u = Usage(tokens_in=getattr(resp.usage, "prompt_tokens", 0) or 0,
                   tokens_out=getattr(resp.usage, "completion_tokens", 0) or 0,
                   calls=1, seconds=dt)

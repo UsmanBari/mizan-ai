@@ -1,0 +1,233 @@
+[
+ {
+  "id": "psx2_cross_AGIL_OGDC_roe",
+  "type": "cross_company",
+  "question": "Between Agriauto Industries Limited (AGIL) and Oil & Gas Development Company Limited (OGDC), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "18.17% \u2014 Agriauto Industries Limited (AGIL) had the higher return on equity (ROE) (18.17% vs 16.90%).",
+  "answer": "I cannot determine which company had the higher return on equity in FY2026 because the provided passages do not contain a specific ROE figure for either Oil & Gas Development Company Limited or Agriauto Industries Limited, nor do they provide sufficient data to calculate ROE for both companies.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_cross_GHNI_HUBC_roe",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and The Hub Power Company Limited (HUBC), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "38.58% \u2014 Ghandhara Industries Limited (GHNI) had the higher return on equity (ROE) (38.58% vs 19.78%).",
+  "answer": "I cannot determine which company had the higher ROE in FY2026 because the provided passages do not contain ROE figures for Ghandhara Industries Limited or The Hub Power Company Limited.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_HUBC_POWER_net_margin",
+  "type": "cross_company",
+  "question": "Between The Hub Power Company Limited (HUBC) and Power Cement Limited (POWER), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "69.78% \u2014 The Hub Power Company Limited (HUBC) had the higher net profit margin (69.78% vs 11.14%).",
+  "answer": "The Hub Power Company Limited reported a net profit margin of about 79.15% in FY2026 (net profit Rs\u202f56,257,178\u202f000 on revenue Rs\u202f71,126,352\u202f000). Power Cement Limited reported a net profit margin of about 11.13% in FY2026 (net profit PKR\u202f3.78\u202fbillion on revenue PKR\u202f33.98\u202fbillion).",
+  "grounding": 0.667,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "ungrounded_number (hallucination)"
+ },
+ {
+  "id": "psx2_cross_HUBC_OGDC_net_margin",
+  "type": "cross_company",
+  "question": "Between The Hub Power Company Limited (HUBC) and Oil & Gas Development Company Limited (OGDC), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "69.78% \u2014 The Hub Power Company Limited (HUBC) had the higher net profit margin (69.78% vs 53.96%).",
+  "answer": "The Hub Power Company Limited recorded a net profit margin of about 79.15% (net profit Rs\u202f56,257,178\u202f'000 on revenue Rs\u202f71,126,352\u202f'000). Oil & Gas Development Company Limited recorded a net profit margin of about 53.96% (net profit Rs\u202f242,371,881\u202f'000 on revenue Rs\u202f449,190,752\u202f'000). Hence HUBC achieved the higher net profit margin in FY\u202f2026.",
+  "grounding": 0.667,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "ungrounded_number (hallucination)"
+ },
+ {
+  "id": "psx2_cross_GHNI_LUCK_net_margin",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and Lucky Cement Limited (LUCK), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "17.24% \u2014 Lucky Cement Limited (LUCK) had the higher net profit margin (17.24% vs 11.42%).",
+  "answer": "Lucky Cement Limited reported a net profit margin of approximately 18.69% (PKR 96,456,241 profit after tax on PKR 516,358,811 net revenue). Ghandhara Industries Limited reported a net profit margin of approximately 11.42% (Rs 6,926,718 profit after tax on Rs 60,658,134 net sales). Lucky Cement\u2019s margin is higher.",
+  "grounding": 0.667,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "ungrounded_number (hallucination)"
+ },
+ {
+  "id": "psx2_cross_LUCK_POL_net_margin",
+  "type": "cross_company",
+  "question": "Between Lucky Cement Limited (LUCK) and Pakistan Oilfields Limited (POL), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "52.61% \u2014 Pakistan Oilfields Limited (POL) had the higher net profit margin (52.61% vs 17.24%).",
+  "answer": "I cannot determine which company had the higher net profit margin because the FY2026 net profit and net revenue figures for Pakistan Oilfields Limited (POL) are not provided in the supplied passages. For Lucky Cement Limited (LUCK), the consolidated net profit was PKR 96,456 million and consolidated net revenue was PKR 516,359 million, giving a net profit margin of approximately 18.7%.",
+  "grounding": 0.667,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_OGDC_PRL_net_margin",
+  "type": "cross_company",
+  "question": "Between Oil & Gas Development Company Limited (OGDC) and Pakistan Refinery Limited (PRL), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "53.96% \u2014 Oil & Gas Development Company Limited (OGDC) had the higher net profit margin (53.96% vs 4.50%).",
+  "answer": "I cannot determine which company had the higher net profit margin because the FY2026 net profit and revenue figures for Pakistan Refinery Limited (PRL) are not provided in the supplied passages.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_GHNI_POWER_roe",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and Power Cement Limited (POWER), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "38.58% \u2014 Ghandhara Industries Limited (GHNI) had the higher return on equity (ROE) (38.58% vs 15.92%).",
+  "answer": "Power Cement Limited reported a return on equity of 15.76% for FY2026. The Ghandhara Industries Limited filing does not provide a ROE figure or the necessary net profit and equity data to calculate it, so a comparison cannot be made.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_cross_AGIL_OGDC_net_margin",
+  "type": "cross_company",
+  "question": "Between Agriauto Industries Limited (AGIL) and Oil & Gas Development Company Limited (OGDC), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "53.96% \u2014 Oil & Gas Development Company Limited (OGDC) had the higher net profit margin (53.96% vs 6.92%).",
+  "answer": "I cannot answer cleanly because the provided passages do not contain the net profit margin for Agriauto Industries Limited (AGIL) for FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_HUBC_PRL_net_margin",
+  "type": "cross_company",
+  "question": "Between The Hub Power Company Limited (HUBC) and Pakistan Refinery Limited (PRL), which company achieved the higher net profit margin in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "69.78% \u2014 The Hub Power Company Limited (HUBC) had the higher net profit margin (69.78% vs 4.50%).",
+  "answer": "Cannot determine definitively because PRL's revenue for FY2026 is not provided in the given passages, so its net profit margin cannot be calculated.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_cross_GHNI_LUCK_roe",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and Lucky Cement Limited (LUCK), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "38.58% \u2014 Ghandhara Industries Limited (GHNI) had the higher return on equity (ROE) (38.58% vs 20.66%).",
+  "answer": "Lucky Cement reported a return on equity (ROE) of 21.5% for FY2026. The Ghandhara Industries filing does not provide an ROE figure for FY2026, so a comparison cannot be made for GHNI.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_cross_HUBC_PIOC_roe",
+  "type": "cross_company",
+  "question": "Between The Hub Power Company Limited (HUBC) and Pioneer Cement Limited (PIOC), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "19.78% \u2014 The Hub Power Company Limited (HUBC) had the higher return on equity (ROE) (19.78% vs 13.65%).",
+  "answer": "The provided passages do not contain a return on equity (ROE) figure for The Hub Power Company Limited (HUBC) for FY2026, so a comparison cannot be made. Pioneer Cement Limited (PIOC) reported an ROE of 13.65% for FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_LUCK_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was Lucky Cement Limited (LUCK)'s consolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "15.71%",
+  "answer": "The consolidated net profit grew by approximately 14.2% in FY2026 versus FY2025.",
+  "grounding": 0.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "ungrounded_number (hallucination)"
+ },
+ {
+  "id": "psx2_OGDC_FY2026_eps_growth",
+  "type": "growth",
+  "question": "What was Oil & Gas Development Company Limited (OGDC)'s consolidated basic EPS growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "42.66%",
+  "answer": "I cannot determine OGDC's consolidated basic EPS growth percentage for FY2026 versus FY2025 because the provided passages only give the EPS figure for FY2026 (Rs\u202f56.35 per share) and do not contain a clear, unambiguous EPS figure for FY2025.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_POWER_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was Power Cement Limited (POWER)'s unconsolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "364.35%",
+  "answer": "The provided passages only contain profit after tax figures without specifying that they are unconsolidated; therefore the unconsolidated net profit growth percentage cannot be determined.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "retrieval_miss"
+ },
+ {
+  "id": "psx2_PIOC_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was Pioneer Cement Limited (PIOC)'s unconsolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "35.23%",
+  "answer": "The report does not provide unconsolidated profit after tax figures for FY2026 and FY2025, so the unconsolidated net\u2011profit growth percentage cannot be calculated.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_GHNI_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was Ghandhara Industries Limited (GHNI)'s unconsolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "51.12%",
+  "answer": "The report does not provide unconsolidated profit after tax figures, so the unconsolidated net profit growth percentage cannot be determined.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_PRL_FY2026_revenue_growth",
+  "type": "growth",
+  "question": "What was Pakistan Refinery Limited (PRL)'s unconsolidated revenue growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "13.05%",
+  "answer": "I cannot determine PRL's unconsolidated revenue growth percentage for FY2026 versus FY2025 from the provided passages.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "retrieval_miss"
+ },
+ {
+  "id": "psx2_POWER_FY2026_revenue_growth",
+  "type": "growth",
+  "question": "What was Power Cement Limited (POWER)'s unconsolidated revenue growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "15.10%",
+  "answer": "The report does not provide unconsolidated revenue figures for FY2026 and FY2025, so the unconsolidated revenue growth percentage cannot be determined.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "retrieval_miss"
+ },
+ {
+  "id": "psx2_POWER_FY2026_eps_growth",
+  "type": "growth",
+  "question": "What was Power Cement Limited (POWER)'s unconsolidated basic EPS growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "550.00%",
+  "answer": "I cannot determine Power Cement Limited\u2019s unconsolidated basic EPS growth percentage for FY2026 versus FY2025 because the provided passages do not contain unconsolidated basic EPS figures.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_HUBC_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was The Hub Power Company Limited (HUBC)'s consolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "7.59%",
+  "answer": "Cannot determine due to conflicting consolidated net profit figures in the provided passages.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ }
+]

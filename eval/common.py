@@ -164,6 +164,11 @@ def build_psx_store(cache_name: str = "psx_store.pkl") -> MemoryStore:
     cache = CACHE / cache_name
     if cache.exists():
         store = pickle.load(open(cache, "rb"))
+        for d in store.list_documents():
+            for fname, finfo in type(d).model_fields.items():
+                if not hasattr(d, fname):
+                    val = finfo.default_factory() if finfo.default_factory is not None else finfo.default
+                    object.__setattr__(d, fname, val)
         if not store.get_facts():
             load_psx_labels(store)
         return store
