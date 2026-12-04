@@ -231,7 +231,8 @@ class MemoryStore(Store):
                 self.docs = getattr(loaded, "docs", {})
                 self._chunks = getattr(loaded, "_chunks", {})
                 self._pages = getattr(loaded, "_pages", {})
-                self._vecs = getattr(loaded, "_vecs", {})
+                raw_vecs = getattr(loaded, "_vecs", {})
+                self._vecs = {k: np.asarray(v, dtype=np.float32) for k, v in raw_vecs.items()}
                 self._fin = getattr(loaded, "_fin", {})
                 self._facts = getattr(loaded, "_facts", [])
                 self._watch = getattr(loaded, "_watch", {})

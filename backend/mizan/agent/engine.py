@@ -24,6 +24,7 @@ from ..llm import LLM, Usage, extract_json
 from ..models import Answer, Calculation, Citation, FinancialFact, Hit
 from ..ratios import FIELD_ALIASES, RATIOS, canonical_ratio_name, compute as compute_ratio_fn
 from ..store import Store
+from ..telemetry import log_tool_call, trace_context
 from . import prompts as P
 
 MODES = ("closed_book", "rag_direct", "rag_calc", "agent")
@@ -200,17 +201,32 @@ class QAEngine:
             raise ValueError(f"mode must be one of {MODES}")
         t0 = time.perf_counter()
         usage = Usage()
-        ans = getattr(self, f"_{mode}")(question, doc_ids, usage)
-        ans.mode = mode
-        ans.latency_s = round(time.perf_counter() - t0, 3)
-        ans.tokens_in, ans.tokens_out = usage.tokens_in, usage.tokens_out
-        ans.cost_usd = round(usage.cost(self.llm.price_in, self.llm.price_out), 6)
-        if not ans.refused and REFUSAL_PAT.search(ans.answer):
-            ans.refused = True
-        if ans.refused and not ans.refusal_reason:
-            ans.refusal_reason = ans.answer[:300]
-        if not ans.explanation:
-            ans.explanation = DEFAULT_EXPLANATION
+        with trace_context(mode, P.PROMPT_VERSION, question) as tctx:
+            try:
+                ans = getattr(self, f"_{mode}")(question, doc_ids, usage)
+            except Exception as e:
+                tctx["error"] = f"{type(e).__name__}: {str(e)[:200]}"
+                tctx["latency_s"] = round(time.perf_counter() - t0, 3)
+                raise
+            ans.mode = mode
+            ans.latency_s = round(time.perf_counter() - t0, 3)
+            ans.tokens_in, ans.tokens_out = usage.tokens_in, usage.tokens_out
+            ans.cost_usd = round(usage.cost(self.llm.price_in, self.llm.price_out), 6)
+            ans.fallback = bool(getattr(usage, "fallback", False))
+            ans.fallback_model = getattr(usage, "fallback_model", None)
+            if not ans.refused and REFUSAL_PAT.search(ans.answer):
+                ans.refused = True
+            if ans.refused and not ans.refusal_reason:
+                ans.refusal_reason = ans.answer[:300]
+            if not ans.explanation:
+                ans.explanation = DEFAULT_EXPLANATION
+            tctx["model"] = ans.fallback_model or getattr(self.llm, "model", None)
+            tctx["latency_s"] = ans.latency_s
+            tctx["tokens_in"] = ans.tokens_in
+            tctx["tokens_out"] = ans.tokens_out
+            tctx["cost_usd"] = ans.cost_usd
+            tctx["fallback"] = ans.fallback
+            tctx["fallback_model"] = ans.fallback_model
         try:
             self.store.log_answer(ans)
         except Exception:
@@ -636,6 +652,8 @@ def build_agent_graph(engine: QAEngine, doc_ids, ctx: dict):
         final = state["final"]
         for tc in last.get("tool_calls", []):
             name = tc["function"]["name"]
+            t_tool0 = time.perf_counter()
+            tool_err = None
             try:
                 args = json.loads(tc["function"]["arguments"] or "{}")
             except json.JSONDecodeError:
@@ -656,10 +674,24 @@ def build_agent_graph(engine: QAEngine, doc_ids, ctx: dict):
                 try:
                     out = engine.tool(name, args, doc_ids, ctx)
                 except Exception as e:
+                    tool_err = str(e)
                     out = f"Tool error: {e}"
+            ok_tool = not str(out).startswith(("Tool error", "Unknown tool"))
+            if not ok_tool and not tool_err:
+                tool_err = str(out)[:200]
+            log_tool_call(
+                name=name,
+                step=state["steps"],
+                ok=ok_tool,
+                latency_s=time.perf_counter() - t_tool0,
+                error=tool_err,
+                prompt_version=P.PROMPT_VERSION,
+                mode="agent",
+                model=getattr(engine.llm, "model", None),
+            )
             ctx.setdefault("tool_trace", []).append(
-                {"step": state["steps"], "name": name,
-                 "ok": not str(out).startswith(("Tool error", "Unknown tool"))})
+                {"step": state["steps"], "name": name, "ok": ok_tool}
+            )
             msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": out})
         return {"messages": msgs, "final": final}
 
