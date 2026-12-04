@@ -348,6 +348,7 @@ class QAEngine:
             "requested_basis": req_basis,
             "basis": req_basis,
             "question": q,
+            "tool_trace": [],
         }
         graph = build_agent_graph(self, doc_ids, ctx)
         docs = self.store.list_documents()
@@ -451,6 +452,7 @@ class QAEngine:
             refusal_reason=refusal_reason,
             basis=basis,
             steps=state.get("steps", 0),
+            tool_trace=ctx["tool_trace"],
         )
 
     # ------------------------------------------------------------------ helpers
@@ -647,6 +649,9 @@ def build_agent_graph(engine: QAEngine, doc_ids, ctx: dict):
                     out = engine.tool(name, args, doc_ids, ctx)
                 except Exception as e:
                     out = f"Tool error: {e}"
+            ctx.setdefault("tool_trace", []).append(
+                {"step": state["steps"], "name": name,
+                 "ok": not str(out).startswith(("Tool error", "Unknown tool"))})
             msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": out})
         return {"messages": msgs, "final": final}
 

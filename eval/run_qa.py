@@ -203,7 +203,8 @@ def _file_tag(dataset: str, retriever_kind: str | None = None, custom_tag: str |
     return "_" + dataset
 
 
-def run(modes, runs, limit, retriever_kind, scoped, judge_model, dataset="financebench", custom_tag=None):
+def run(modes, runs, limit, retriever_kind, scoped, judge_model, dataset="financebench", custom_tag=None,
+        only_run: int | None = None):
     if dataset == "psx":
         qs, store = load_psx(), build_psx_store()
     elif dataset == "psx_v2":
@@ -219,7 +220,8 @@ def run(modes, runs, limit, retriever_kind, scoped, judge_model, dataset="financ
     tag = _file_tag(dataset, retriever_kind, custom_tag)
     print(f"dataset={dataset} tag={tag or 'default'} model={s.llm_model} retriever={retriever_kind} questions={len(qs)} runs={runs}")
 
-    for r in range(1, runs + 1):
+    run_ids = [only_run] if only_run else range(1, runs + 1)
+    for r in run_ids:
         for mode in modes:
             out = RESULTS / f"qa{tag}_{mode}_run{r}.jsonl"
             done = {row["id"] for row in map(json.loads, open(out, encoding="utf-8")) if "error" not in row} if out.exists() else set()
@@ -267,6 +269,7 @@ def run(modes, runs, limit, retriever_kind, scoped, judge_model, dataset="financ
                         "reported_figures": ans.reported_figures,
                         "citations": [c.model_dump() for c in ans.citations],
                         "context_pages": [c.model_dump() for c in ans.context_pages],
+                        "tool_trace": ans.tool_trace,
                         "model": s.llm_model,
                         "retriever": retriever_kind,
                         "prompt_version": PROMPT_VERSION,
@@ -396,8 +399,11 @@ if __name__ == "__main__":
     ap.add_argument("--dataset", choices=["financebench", "psx", "psx_v2"], default="financebench")
     ap.add_argument("--tag", default=None, help="optional suffix tag for output jsonl and summary section")
     ap.add_argument("--summarise-only", action="store_true")
+    ap.add_argument("--only-run", type=int, default=None,
+                    help="run just this repetition (e.g. 2 or 3), so two people can run different repeats")
     a = ap.parse_args()
     if a.summarise_only:
         summarise(a.modes, a.runs, a.dataset, retriever_kind=a.retriever, custom_tag=a.tag)
     else:
-        run(a.modes, a.runs, a.limit, a.retriever, a.scoped, a.judge_model or get_settings().llm_model, a.dataset, custom_tag=a.tag)
+        run(a.modes, a.runs, a.limit, a.retriever, a.scoped, a.judge_model or get_settings().llm_model, a.dataset, custom_tag=a.tag,
+            only_run=a.only_run)

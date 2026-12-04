@@ -44,6 +44,8 @@ def test_agent_uses_tools_then_answers(store):
     assert ans.citations[0].page == 2
     assert ans.tokens_in == 300 and ans.cost_usd > 0
     assert grounding_check(ans, store) == 1.0
+    assert [t["name"] for t in ans.tool_trace] == ["search_filings", "calculate", "final_answer"]
+    assert all(t["ok"] for t in ans.tool_trace)
 
 
 def test_agent_stops_at_step_limit(store):
