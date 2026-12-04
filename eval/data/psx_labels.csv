@@ -83,12 +83,12 @@ MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,net_profit,7945
 MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,eps_basic,20.23,15.85,194,burhan,Earnings per share - basic and diluted (Rupees) | type: annual | verify: burhan
 MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,total_assets,34135647,34881280,193,burhan,unlabelled total of assets | filled by hand | verify: burhan
 MTL_FY2026,MTL,Millat Tractors Limited,2026-06-30,thousands,true,total_equity,10881050,9278488,192,burhan,Total equity (incl. non-controlling interest) | filled by hand | verify: burhan
-DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,revenue,959910,,38,claude-draft,Sales - net | prior not found in code - fill by hand | type: annual | verify: usman
-DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,profit_before_tax,516723,,38,claude-draft,Profit/(loss) before taxation | prior not found in code - fill by hand | type: annual | verify: usman
-DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,net_profit,479682,,38,claude-draft,Net profit/ (loss) for the year | prior not found in code - fill by hand | type: annual | verify: usman
-DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,eps_basic,44.56,,38,claude-draft,Profit/ (loss) per share - basic and diluted | prior not found in code - fill by hand | type: annual | verify: usman
-DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,total_assets,2973109,,37,claude-draft,TOTAL ASSETS | prior not found in code - fill by hand | type: annual | verify: usman
-DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,total_equity,914485,,37,claude-draft,TOTAL EQUITY | prior not found in code - fill by hand | type: annual | verify: usman
+DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,revenue,959910,780943,38,burhan,Sales - net | prior filled by hand (2025 was a loss) | type: annual | verify: usman
+DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,profit_before_tax,516723,-390287,38,burhan,Profit/(loss) before taxation | prior filled by hand (2025 was a loss) | type: annual | verify: usman
+DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,net_profit,479682,-407047,38,burhan,Net profit/ (loss) for the year | prior filled by hand (2025 was a loss) | type: annual | verify: usman
+DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,eps_basic,44.56,-37.82,38,burhan,Profit/ (loss) per share - basic and diluted | prior filled by hand (2025 was a loss) | type: annual | verify: usman
+DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,total_assets,2973109,2873304,37,burhan,TOTAL ASSETS | prior filled by hand (2025 was a loss) | type: annual | verify: usman
+DADX_FY2026,DADX,Dadex Eternit Limited,2026-06-30,thousands,false,total_equity,914485,434804,37,burhan,TOTAL EQUITY | prior filled by hand (2025 was a loss) | type: annual | verify: usman
 SURC_FY2026,SURC,Suraj Cotton Mills Limited,2026-06-30,thousands,false,revenue,28650080,27411458,48,burhan,Revenue from Contracts with Customers | type: annual | verify: burhan
 SURC_FY2026,SURC,Suraj Cotton Mills Limited,2026-06-30,thousands,false,profit_before_tax,2392545,1878929,48,burhan,PROFIT BEFORE TAXATION | type: annual | verify: burhan
 SURC_FY2026,SURC,Suraj Cotton Mills Limited,2026-06-30,thousands,false,net_profit,1800967,1118683,48,burhan,PROFIT AFTER TAXATION | type: annual | verify: burhan
