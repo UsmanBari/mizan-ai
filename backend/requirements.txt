@@ -1,5 +1,6 @@
 # core
 fastapi>=0.115,<0.165.1  # 0.165.1 telemetry breaks with opentelemetry-api 1.46 (CI, 4 Dec)
+opentelemetry-api<1.46  # 1.46.0 breaks fastapi telemetry (get_logger signature); 1.45.2 works
 uvicorn[standard]>=0.30
 pydantic>=2.7
 pydantic-settings>=2.3

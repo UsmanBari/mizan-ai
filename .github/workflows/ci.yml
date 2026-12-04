@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install "fastapi<0.165.1" uvicorn pydantic pydantic-settings python-multipart httpx openai langgraph numpy rank-bm25 pymupdf pytest
+      - run: pip install "fastapi<0.165.1" "opentelemetry-api<1.46" uvicorn pydantic pydantic-settings python-multipart httpx openai langgraph numpy rank-bm25 pymupdf pytest
       - run: cd backend && pytest -q
   frontend:
     runs-on: ubuntu-latest
