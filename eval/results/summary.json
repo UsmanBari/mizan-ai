@@ -2389,5 +2389,45 @@
       "judge_share": 0.008
     },
     "paired_tests": {}
+  },
+  "human_eval": {
+    "n_rated_by_both": 75,
+    "raters": [
+      "usman",
+      "burhan"
+    ],
+    "criteria": {
+      "correct": {
+        "kappa_quadratic": 0.717,
+        "kappa_unweighted": 0.414,
+        "exact_agreement": 0.76,
+        "mean_usman": 2.73,
+        "mean_burhan": 2.53
+      },
+      "grounded": {
+        "kappa_quadratic": 0.673,
+        "kappa_unweighted": 0.637,
+        "exact_agreement": 0.92,
+        "mean_usman": 2.75,
+        "mean_burhan": 2.87
+      },
+      "clear": {
+        "kappa_quadratic": 0.486,
+        "kappa_unweighted": 0.182,
+        "exact_agreement": 0.667,
+        "mean_usman": 2.79,
+        "mean_burhan": 2.61
+      }
+    },
+    "auto_vs_human": {
+      "agreement": 0.747,
+      "kappa": 0.366,
+      "auto_correct_human_wrong": 16,
+      "auto_wrong_human_correct": 3
+    },
+    "llm_judge_vs_human": {
+      "n": 15,
+      "agreement": 0.8
+    }
   }
 }
