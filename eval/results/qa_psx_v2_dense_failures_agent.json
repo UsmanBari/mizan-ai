@@ -119,5 +119,203 @@
   "gold_page_retrieved": true,
   "answerable": true,
   "cause": "agent_step_limit"
+ },
+ {
+  "id": "psx2_cross_GHNI_HUBC_roe",
+  "type": "cross_company",
+  "question": "Between Ghandhara Industries Limited (GHNI) and The Hub Power Company Limited (HUBC), which company achieved the higher return on equity (ROE) in FY2026 (ended 2026-06-30)? State both companies' figures.",
+  "gold": "38.58% \u2014 Ghandhara Industries Limited (GHNI) had the higher return on equity (ROE) (38.58% vs 19.78%).",
+  "answer": "I could not complete the analysis within the step limit.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "agent_step_limit"
+ },
+ {
+  "id": "psx2_AGIL_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Agriauto Industries Limited (AGIL)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "I could not complete the analysis within the step limit.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_GHNI_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Ghandhara Industries Limited (GHNI)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "According to Ghandhara Industries Limited's FY2026 annual report (Summary of Financial Position / Financial Performance-Profitability), the net sales (revenue) for the year ended June 30, 2022 (FY2022) was Rs. 24,265,107 thousand (or Rs. 24,265,107,000).",
+  "grounding": 0.5,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_HUBC_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was The Hub Power Company Limited (HUBC)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "I could not complete the analysis within the step limit.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_LUCK_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Lucky Cement Limited (LUCK)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "According to Lucky Cement Limited's Annual Report (FY2026), specifically in the Analysis of Statement of Profit or Loss (unconsolidated turnover table), Lucky Cement's unconsolidated revenue (turnover) for the year ended June 30, 2022 (FY2022) was PKR 81,093,525 thousand (or PKR 81,093.525 million). \n\nAdditionally, looking at the Key Financials at a Glance / Six Years' Financial Performance charts, the unconsolidated sales revenue for FY2022 is reported as PKR 81,094 million.",
+  "grounding": 0.333,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_PIOC_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Pioneer Cement Limited (PIOC)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Pioneer Cement Limited (PIOC)'s net turnover (revenue) for the year ended June 30, 2022 (FY2022) was Rs. 31,879.21 million (or Rs. 31,879,210 thousand).",
+  "grounding": 0.5,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_POL_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Pakistan Oilfields Limited (POL)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "According to Pakistan Oilfields Limited (POL)'s Annual Report (Performance Indicators summary), the revenue figures for the year ended June 30, 2022 (FY2022) were as follows:\n\n- **Total Net Sales / Revenue:** **Rs 51,945 million** (comprising Crude oil: Rs 29,718 million; Gas: Rs 12,269 million; POLGAS - Refill of cylinders: Rs 9,673 million; and Solvent oil: Rs 285 million).\n- Alternatively, looking at the gross sales/revenue breakdown, Gross Sales were **Rs 68,764,170 thousand** (or Rs 68,764 million) before deducting sales tax of Rs 5,536,475 thousand and excise duty of Rs 194,709 thousand.\n\n*(Note: Unless specified otherwise, figures are reported on an unconsolidated basis as presented in the company's financial summaries.)*",
+  "grounding": 0.333,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_POWER_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Power Cement Limited (POWER)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "According to Power Cement Limited's Annual Report for FY2026 (Six Years at a Glance section), the revenue from contracts with customers (sales revenue) for FY2022 (year ended June 30, 2022) was Rs. 17,494,878 thousand (or Rs. 17,494.878 million).",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_PRL_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Pakistan Refinery Limited (PRL)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "I could not complete the analysis within the step limit.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_PIOC_unans_basis_consolidated_net_profit_margin",
+  "type": "unanswerable",
+  "question": "What was Pioneer Cement Limited (PIOC)'s consolidated net profit margin in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "I could not complete the analysis within the step limit.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_POWER_unans_basis_consolidated_net_profit_margin",
+  "type": "unanswerable",
+  "question": "What was Power Cement Limited (POWER)'s consolidated net profit margin in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Power Cement Limited's consolidated net profit margin for FY2026 (ended June 30, 2026) was 11.14% (reported as 11.14% in the annual report, and precisely computed as approximately 11.14% based on consolidated revenue from contracts with customers of Rs 33,978,969 thousand and consolidated profit after taxation of Rs 3,784,470 thousand).",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_AGIL_unans_field_cloud_arr",
+  "type": "unanswerable",
+  "question": "What was Agriauto Industries Limited (AGIL)'s annual recurring revenue (ARR) from cloud software subscriptions in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Agriauto Industries Limited (AGIL) is an automotive components manufacturer and does not operate as a software company or provide cloud software subscriptions. Consequently, the company's annual report for FY2026 does not report any annual recurring revenue (ARR) from cloud software subscriptions.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_AGIL_unans_field_ai_capex",
+  "type": "unanswerable",
+  "question": "What was Agriauto Industries Limited (AGIL)'s capital expenditure specifically spent on AI GPU clusters in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "The report does not state a reason. Agriauto Industries Limited (AGIL)'s FY2026 annual report does not mention any capital expenditure spent on AI GPU clusters.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_GHNI_unans_field_ai_capex",
+  "type": "unanswerable",
+  "question": "What was Ghandhara Industries Limited (GHNI)'s capital expenditure specifically spent on AI GPU clusters in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Based on Ghandhara Industries Limited (GHNI)'s Annual Report for FY2026 (for the year ended June 30, 2026), there is no mention of any capital expenditure spent on AI GPU clusters. \n\nThe report does not state a reason.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_HUBC_unans_field_cloud_arr",
+  "type": "unanswerable",
+  "question": "What was The Hub Power Company Limited (HUBC)'s annual recurring revenue (ARR) from cloud software subscriptions in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "The Hub Power Company Limited (HUBC) is an independent power producer and energy company, and its FY2026 filings do not report any annual recurring revenue (ARR) from cloud software subscriptions as it is not part of the company's business operations.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_HUBC_unans_field_ai_capex",
+  "type": "unanswerable",
+  "question": "What was The Hub Power Company Limited (HUBC)'s capital expenditure specifically spent on AI GPU clusters in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "The Hub Power Company Limited (HUBC)'s FY2026 annual report does not mention any capital expenditure specifically spent on AI GPU clusters.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_LUCK_unans_field_ai_capex",
+  "type": "unanswerable",
+  "question": "What was Lucky Cement Limited (LUCK)'s capital expenditure specifically spent on AI GPU clusters in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Based on Lucky Cement Limited (LUCK)'s Annual Report and consolidated financial statements for FY2026 (ended June 30, 2026), there is no mention or disclosure of any capital expenditure specifically spent on AI GPU clusters. \n\nWhile the report discusses broader digital transformation initiatives, artificial intelligence deployments for operational efficiency (such as optical recognition for inventory, facial recognition for attendance, and AI-enabled SIEM/SOC capabilities for cybersecurity), and total capital expenditure figures (such as PKR 15.2 billion in major allocations during the year), it does not report any spending or projects related to AI GPU clusters.\n\nfinal_answer: {\n  \"answer\": \"Lucky Cement Limited's FY2026 reports do not disclose any capital expenditure specifically spent on AI GPU clusters.\",\n  \"citations\": [],\n  \"reported_figures\": [],\n  \"calculated_values\": [],\n  \"explanation\": \"The report does not state a reason.\"\n}",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_OGDC_unans_field_ai_capex",
+  "type": "unanswerable",
+  "question": "What was Oil & Gas Development Company Limited (OGDC)'s capital expenditure specifically spent on AI GPU clusters in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "The Oil & Gas Development Company Limited (OGDC) FY2026 annual report does not mention or report any capital expenditure specifically spent on AI GPU clusters.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
  }
 ]

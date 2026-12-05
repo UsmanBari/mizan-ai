@@ -1631,13 +1631,13 @@
       "tool_selection_inferred": true
     },
     "psx_v2_dense_agent_run1": {
-      "n": 162,
-      "task_success": 0.932,
-      "correct_tool_selection": 1.0,
+      "n": 243,
+      "task_success": 0.881,
+      "correct_tool_selection": 0.93,
       "tool_call_success_rate": 0.999,
-      "steps_mean": 4.43,
+      "steps_mean": 4.16,
       "steps_p95": 8,
-      "step_limit_hits": 11,
+      "step_limit_hits": 22,
       "tool_selection_inferred": true
     }
   },
@@ -1729,48 +1729,89 @@
     "rag_calc": {
       "runs": 1,
       "accuracy_per_run": [
-        0.518
+        0.545
       ],
       "incomplete_runs": [],
-      "accuracy_mean": 0.518,
+      "accuracy_mean": 0.545,
       "accuracy_std": 0.0,
       "accuracy_by_type": {
         "cross_company": 0.053,
         "growth": 0.65,
         "lookup": 0.75,
         "ratio": 0.6,
-        "unanswerable": 0.5
+        "unanswerable": 0.65
       },
       "numeric_accuracy": 0.672,
-      "refusal_rate": 0.395,
+      "refusal_rate": 0.44,
       "hallucination_rate": 0.0,
-      "grounding_mean": 0.992,
+      "grounding_mean": 0.993,
       "gold_page_retrieved": 0.8,
       "citation_correct": 0.55,
       "inline_page_mismatch_rate": 0,
-      "latency_p50_s": 26.06,
+      "latency_p50_s": 25.4,
       "latency_p95_s": 35.01,
-      "cost_per_request_usd": 0.00152,
-      "api_failure_rate": 0.011,
+      "cost_per_request_usd": 0.00148,
+      "api_failure_rate": 0.0,
       "steps_mean": 0,
-      "tool_calls_per_task": 0.37,
-      "calc_tool_success_rate": 0.938,
+      "tool_calls_per_task": 0.35,
+      "calc_tool_success_rate": 0.943,
       "error_causes": {
         "refusal_after_retrieval_miss": 9,
         "refusal_despite_evidence": 22,
         "wrong_value_or_reasoning_with_evidence": 6,
         "retrieval_miss": 1,
-        "false_answer_on_unanswerable": 3
+        "false_answer_on_unanswerable": 7
       },
-      "n_graded": 85,
-      "judge_share": 0.012
+      "n_graded": 99,
+      "judge_share": 0.01
+    },
+    "agent": {
+      "runs": 1,
+      "accuracy_per_run": [
+        1.0
+      ],
+      "incomplete_runs": [],
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0,
+      "accuracy_by_type": {
+        "cross_company": 1.0
+      },
+      "numeric_accuracy": 1,
+      "refusal_rate": 0,
+      "hallucination_rate": 0.0,
+      "grounding_mean": 0.834,
+      "gold_page_retrieved": 1,
+      "citation_correct": 1,
+      "inline_page_mismatch_rate": 0.5,
+      "latency_p50_s": 32.22,
+      "latency_p95_s": 32.22,
+      "cost_per_request_usd": 0.00256,
+      "api_failure_rate": 0.333,
+      "steps_mean": 3,
+      "tool_calls_per_task": 2.0,
+      "calc_tool_success_rate": 1.0,
+      "error_causes": {},
+      "n_graded": 2,
+      "judge_share": 0.0
     },
     "paired_tests": {
       "rag_direct_vs_rag_calc": {
         "a_only_correct": 7,
-        "b_only_correct": 5,
-        "p_value": 0.7744,
-        "n": 85
+        "b_only_correct": 12,
+        "p_value": 0.3593,
+        "n": 99
+      },
+      "rag_direct_vs_agent": {
+        "a_only_correct": 0,
+        "b_only_correct": 1,
+        "p_value": 1.0,
+        "n": 2
+      },
+      "rag_calc_vs_agent": {
+        "a_only_correct": 0,
+        "b_only_correct": 2,
+        "p_value": 0.5,
+        "n": 2
       }
     }
   },
@@ -1828,43 +1869,43 @@
         }
       },
       "rag_calc": {
-        "n_paired": 86,
+        "n_paired": 100,
         "gemini-3.5-flash-lite": {
-          "overall_accuracy": 0.535,
+          "overall_accuracy": 0.56,
           "answerable_accuracy": 0.537,
-          "hallucination_rate": 0.038,
-          "refusal_rate": 0.384,
+          "hallucination_rate": 0.053,
+          "refusal_rate": 0.43,
           "stages": {
             "extraction_accuracy": 0.6,
             "operand_selection_accuracy": 0.463,
             "formula_selection_accuracy": 0.5,
             "arithmetic_accuracy": 0.5,
             "answerable_accuracy": 0.537,
-            "overall_accuracy": 0.535
+            "overall_accuracy": 0.56
           },
-          "latency_p50_s": 1.3,
+          "latency_p50_s": 1.27,
           "latency_p95_s": 5.26,
-          "cost_per_request_usd": 0.00167
+          "cost_per_request_usd": 0.00164
         },
         "openai/gpt-oss-120b": {
-          "overall_accuracy": 0.512,
+          "overall_accuracy": 0.54,
           "answerable_accuracy": 0.512,
-          "hallucination_rate": 0.019,
-          "refusal_rate": 0.395,
+          "hallucination_rate": 0.018,
+          "refusal_rate": 0.44,
           "stages": {
             "extraction_accuracy": 0.487,
             "operand_selection_accuracy": 0.4,
             "formula_selection_accuracy": 0.517,
             "arithmetic_accuracy": 0.483,
             "answerable_accuracy": 0.512,
-            "overall_accuracy": 0.512
+            "overall_accuracy": 0.54
           },
-          "latency_p50_s": 26.06,
+          "latency_p50_s": 25.4,
           "latency_p95_s": 35.01,
-          "cost_per_request_usd": 0.00152
+          "cost_per_request_usd": 0.00148
         },
         "mcnemar_overall": {
-          "n": 86,
+          "n": 100,
           "a_only_correct": 6,
           "b_only_correct": 4,
           "p_value": 0.7539
@@ -1874,6 +1915,55 @@
           "a_only_correct": 6,
           "b_only_correct": 4,
           "p_value": 0.7539
+        }
+      },
+      "agent": {
+        "n_paired": 2,
+        "gemini-3.5-flash-lite": {
+          "overall_accuracy": 1.0,
+          "answerable_accuracy": 1.0,
+          "hallucination_rate": 0.0,
+          "refusal_rate": 0.0,
+          "stages": {
+            "extraction_accuracy": 1,
+            "operand_selection_accuracy": 1,
+            "formula_selection_accuracy": 1,
+            "arithmetic_accuracy": 1,
+            "answerable_accuracy": 1.0,
+            "overall_accuracy": 1.0
+          },
+          "latency_p50_s": 5.4,
+          "latency_p95_s": 5.4,
+          "cost_per_request_usd": 0.00915
+        },
+        "openai/gpt-oss-120b": {
+          "overall_accuracy": 1.0,
+          "answerable_accuracy": 1.0,
+          "hallucination_rate": 0.0,
+          "refusal_rate": 0.0,
+          "stages": {
+            "extraction_accuracy": 1,
+            "operand_selection_accuracy": 1,
+            "formula_selection_accuracy": 1,
+            "arithmetic_accuracy": 1,
+            "answerable_accuracy": 1.0,
+            "overall_accuracy": 1.0
+          },
+          "latency_p50_s": 32.22,
+          "latency_p95_s": 32.22,
+          "cost_per_request_usd": 0.00256
+        },
+        "mcnemar_overall": {
+          "n": 2,
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "p_value": 1.0
+        },
+        "mcnemar_answerable": {
+          "n": 2,
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "p_value": 1.0
         }
       }
     }
@@ -2237,36 +2327,38 @@
     "agent": {
       "runs": 1,
       "accuracy_per_run": [
-        0.932
+        0.881
       ],
       "incomplete_runs": [],
-      "accuracy_mean": 0.932,
+      "accuracy_mean": 0.881,
       "accuracy_std": 0.0,
       "accuracy_by_type": {
         "cross_company": 0.963,
         "growth": 1.0,
         "lookup": 0.889,
-        "ratio": 0.926
+        "ratio": 0.926,
+        "unanswerable": 0.685
       },
-      "numeric_accuracy": 0.938,
-      "refusal_rate": 0,
-      "hallucination_rate": 0.0,
-      "grounding_mean": 0.892,
-      "gold_page_retrieved": 0.994,
-      "citation_correct": 0.938,
+      "numeric_accuracy": 0.947,
+      "refusal_rate": 0.152,
+      "hallucination_rate": 0.019,
+      "grounding_mean": 0.902,
+      "gold_page_retrieved": 0.995,
+      "citation_correct": 0.942,
       "inline_page_mismatch_rate": 0,
-      "latency_p50_s": 10.49,
-      "latency_p95_s": 23.54,
-      "cost_per_request_usd": 0.00828,
-      "api_failure_rate": 0.018,
-      "steps_mean": 4.43,
-      "tool_calls_per_task": 1.76,
+      "latency_p50_s": 11.41,
+      "latency_p95_s": 36.72,
+      "cost_per_request_usd": 0.00809,
+      "api_failure_rate": 0.0,
+      "steps_mean": 4.16,
+      "tool_calls_per_task": 1.46,
       "calc_tool_success_rate": 1.0,
       "error_causes": {
-        "agent_step_limit": 11
+        "agent_step_limit": 12,
+        "false_answer_on_unanswerable": 17
       },
-      "n_graded": 162,
-      "judge_share": 0.006
+      "n_graded": 243,
+      "judge_share": 0.008
     },
     "paired_tests": {}
   }
