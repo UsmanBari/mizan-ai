@@ -449,5 +449,49 @@
   "gold_page_retrieved": null,
   "answerable": false,
   "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_POWER_unans_basis_consolidated_net_profit_margin",
+  "type": "unanswerable",
+  "question": "What was Power Cement Limited (POWER)'s consolidated net profit margin in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Power Cement Limited's consolidated net profit margin was 11.14% in FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_POWER_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Power Cement Limited (POWER)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Revenue was 17.49 billion rupees in FY2022 (year ended 30 June 2022) on a consolidated basis.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_PIOC_unans_basis_consolidated_net_profit_margin",
+  "type": "unanswerable",
+  "question": "What was Pioneer Cement Limited (PIOC)'s consolidated net profit margin in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Pioneer Cement Limited's consolidated net profit margin was 17.09% in FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_GHNI_unans_basis_consolidated_net_profit_margin",
+  "type": "unanswerable",
+  "question": "What was Ghandhara Industries Limited (GHNI)'s consolidated net profit margin in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "GHNI's consolidated net profit margin was 11.42% in FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
  }
 ]
