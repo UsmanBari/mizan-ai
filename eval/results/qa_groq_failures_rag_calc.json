@@ -438,5 +438,16 @@
   "gold_page_retrieved": null,
   "answerable": false,
   "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_LUCK_unans_period_FY2022",
+  "type": "unanswerable",
+  "question": "What was Lucky Cement Limited (LUCK)'s revenue in FY2022 (year ended 2022-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Lucky Cement Limited's revenue in FY2022 (year ended 30 June 2022) was 81,093,525 PKR thousand on an unconsolidated basis.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
  }
 ]
