@@ -43,16 +43,16 @@ No model is fine-tuned. The prompts are versioned (`PROMPT_VERSION` in `agent/pr
 
 | Measure | Value | Source |
 |---|---|---|
-| Accuracy | 0.881 | `qa_psx_v2.agent.accuracy_mean` |
-| Hallucination rate | 0.024 | `qa_psx_v2.agent.hallucination_rate` |
+| Accuracy | 0.877 ± 0.015 (3 runs: 0.881, 0.860, 0.889) | `psx_v2_runs["agent\|hybridx"]` |
+| Hallucination rate | 0.030 ± 0.006 | `psx_v2_runs["agent\|hybridx"]` |
 | Gold page cited | 0.958 | `qa_psx_v2.agent.citation_correct` |
 | Arithmetic / formula accuracy | 1.0 / 1.0 | `psx_v2_stages["agent\|hybridx"]` |
-| Operand selection accuracy | 0.873 | `psx_v2_stages["agent\|hybridx"]` |
-| Abstention precision / recall | 1.0 / 0.63 | `psx_v2_abstention["agent\|hybridx"]` |
-| Latency p50 / p95 | 4.65 s / 8.46 s | `qa_psx_v2.agent` |
-| Cost per question | USD 0.00759 | `qa_psx_v2.agent` |
+| Operand selection accuracy | 0.875 ± 0.014 | `psx_v2_runs["agent\|hybridx"]` |
+| Abstention precision / recall | 0.97 ± 0.03 / 0.61 ± 0.03 | `psx_v2_runs["agent\|hybridx"]` |
+| Latency p50 / p95 | 6.89 s / 23.01 s (all 3 runs) | `qa_psx_v2.agent` |
+| Cost per question | USD 0.00754 | `qa_psx_v2.agent` |
 
-For comparison, standard RAG (`rag_direct`) reached 0.601 with a hallucination rate of 0.151 (run 1, all 243 questions; partial repeat runs are not averaged in).
+For comparison, standard RAG (`rag_direct`) reached 0.575 ± 0.023 over 3 runs, with a hallucination rate of 0.140 (`psx_v2_runs`). With the dense retriever instead of hybridx the agent scored 0.881 (`qa_psx_v2_dense`).
 
 **Extraction** (120 examples from 20 reports): Gemini 0.908 overall, 0.939 on the 11 held-out reports; column-aware rules 0.683 (`extraction`).
 
