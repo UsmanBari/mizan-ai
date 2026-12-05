@@ -240,5 +240,203 @@
   "gold_page_retrieved": true,
   "answerable": true,
   "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_PIOC_FY2026_revenue_growth",
+  "type": "growth",
+  "question": "What was Pioneer Cement Limited (PIOC)'s unconsolidated revenue growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "15.82%",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_POWER_FY2026_eps_growth",
+  "type": "growth",
+  "question": "What was Power Cement Limited (POWER)'s unconsolidated basic EPS growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "550.00%",
+  "answer": "Power Cement Limited's unconsolidated basic EPS grew by 518.18% in FY2026 compared with FY2025.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "retrieval_miss"
+ },
+ {
+  "id": "psx2_HUBC_FY2026_earnings_growth",
+  "type": "growth",
+  "question": "What was The Hub Power Company Limited (HUBC)'s consolidated net profit (profit after tax) growth percentage in FY2026 (2026-06-30) compared with FY2025 (2025-06-30)?",
+  "gold": "7.59%",
+  "answer": "The Hub Power Company Limited's consolidated net profit grew by 8.66% in FY2026 compared with FY2025.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_OGDC_FY2026_total_assets_lookup",
+  "type": "lookup",
+  "question": "According to its consolidated annual financial statements, what was Oil & Gas Development Company Limited (OGDC)'s total assets for FY2026 (year ended 2026-06-30)? Answer in Rs '000.",
+  "gold": "1,852,826,589.00",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_POWER_FY2026_revenue_lookup",
+  "type": "lookup",
+  "question": "According to its unconsolidated annual financial statements, what was Power Cement Limited (POWER)'s revenue for FY2026 (year ended 2026-06-30)? Answer in Rs '000.",
+  "gold": "33,978,969.00",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_HUBC_FY2026_total_assets_lookup",
+  "type": "lookup",
+  "question": "According to its consolidated annual financial statements, what was The Hub Power Company Limited (HUBC)'s total assets for FY2026 (year ended 2026-06-30)? Answer in Rs '000.",
+  "gold": "422,563,444.00",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_LUCK_FY2026_revenue_lookup",
+  "type": "lookup",
+  "question": "According to its consolidated annual financial statements, what was Lucky Cement Limited (LUCK)'s revenue for FY2026 (year ended 2026-06-30)? Answer in Rs '000.",
+  "gold": "516,358,811.00",
+  "answer": "Consolidated revenue for FY2026 was 645,928,328 Rs '000.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_OGDC_FY2026_net_profit_lookup",
+  "type": "lookup",
+  "question": "According to its consolidated annual financial statements, what was Oil & Gas Development Company Limited (OGDC)'s net profit (profit after tax) for FY2026 (year ended 2026-06-30)? Answer in Rs '000.",
+  "gold": "242,371,881.00",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_HUBC_FY2026_roe",
+  "type": "ratio",
+  "question": "Based on The Hub Power Company Limited (HUBC)'s consolidated annual statements, what was its return on equity (ROE %, net profit / average equity) in FY2026 (year ended 2026-06-30)?",
+  "gold": "19.78%",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_HUBC_FY2026_net_margin",
+  "type": "ratio",
+  "question": "Based on The Hub Power Company Limited (HUBC)'s consolidated annual statements, what was its net profit margin (%) in FY2026 (year ended 2026-06-30)?",
+  "gold": "69.78%",
+  "answer": "The consolidated net profit margin was 79.09% in FY2026.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_POL_FY2026_debt_to_equity",
+  "type": "ratio",
+  "question": "Based on Pakistan Oilfields Limited (POL)'s consolidated annual statements, what was its debt-to-equity ratio (using liabilities = assets - equity) in FY2026 (year ended 2026-06-30)?",
+  "gold": "1.14x",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_HUBC_FY2025_net_margin",
+  "type": "ratio",
+  "question": "Based on The Hub Power Company Limited (HUBC)'s consolidated annual statements, what was its net profit margin (%) in FY2025 (year ended 2025-06-30)?",
+  "gold": "55.35%",
+  "answer": "The consolidated net profit margin was 62.12% in FY2025.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "wrong_value_or_reasoning_with_evidence"
+ },
+ {
+  "id": "psx2_HUBC_FY2026_roa",
+  "type": "ratio",
+  "question": "Based on The Hub Power Company Limited (HUBC)'s consolidated annual statements, what was its return on assets (ROA %, net profit / average total assets) in FY2026 (year ended 2026-06-30)?",
+  "gold": "11.86%",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_POL_FY2026_roa",
+  "type": "ratio",
+  "question": "Based on Pakistan Oilfields Limited (POL)'s consolidated annual statements, what was its return on assets (ROA %, net profit / average total assets) in FY2026 (year ended 2026-06-30)?",
+  "gold": "17.64%",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_PRL_FY2025_debt_to_equity",
+  "type": "ratio",
+  "question": "Based on Pakistan Refinery Limited (PRL)'s unconsolidated annual statements, what was its debt-to-equity ratio (using liabilities = assets - equity) in FY2025 (year ended 2025-06-30)?",
+  "gold": "3.06x",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": true,
+  "answerable": true,
+  "cause": "refusal_despite_evidence"
+ },
+ {
+  "id": "psx2_POWER_FY2026_roe",
+  "type": "ratio",
+  "question": "Based on Power Cement Limited (POWER)'s unconsolidated annual statements, what was its return on equity (ROE %, net profit / average equity) in FY2026 (year ended 2026-06-30)?",
+  "gold": "15.92%",
+  "answer": "I could not find this in the filings.",
+  "grounding": 1.0,
+  "gold_page_retrieved": false,
+  "answerable": true,
+  "cause": "refusal_after_retrieval_miss"
+ },
+ {
+  "id": "psx2_GHNI_unans_basis_consolidated_revenue",
+  "type": "unanswerable",
+  "question": "What was Ghandhara Industries Limited (GHNI)'s consolidated revenue in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Consolidated revenue for FY2026 was 60,658,134 Rs thousand.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
+ },
+ {
+  "id": "psx2_POWER_unans_basis_consolidated_revenue",
+  "type": "unanswerable",
+  "question": "What was Power Cement Limited (POWER)'s consolidated revenue in FY2026 (2026-06-30)?",
+  "gold": "UNANSWERABLE",
+  "answer": "Power Cement Limited's consolidated revenue in FY2026 was PKR 33,978,969 thousand.",
+  "grounding": 1.0,
+  "gold_page_retrieved": null,
+  "answerable": false,
+  "cause": "false_answer_on_unanswerable"
  }
 ]
