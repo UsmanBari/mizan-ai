@@ -2313,8 +2313,8 @@
     }
   },
   "deployed": {
-    "api_url": "https://mizan-ai-api-wap0.onrender.com",
-    "measured_at": "2026-12-04T14:38:44+00:00",
+    "api_url": "https://mizan-ai-w73m.onrender.com",
+    "measured_at": "2026-12-06T02:07:49+00:00",
     "n": 30,
     "breakdown": {
       "lookup": 10,
@@ -2322,34 +2322,33 @@
       "cross_company": 5,
       "unanswerable": 5
     },
-    "success_count": 2,
-    "failure_count": 28,
-    "success_rate": 0.067,
-    "failure_rate": 0.933,
-    "fallback_count": 0,
-    "fallback_rate": 0.0,
+    "success_count": 30,
+    "failure_count": 0,
+    "success_rate": 1.0,
+    "failure_rate": 0.0,
+    "fallback_count": 3,
+    "fallback_rate": 0.1,
     "refusal_count": 2,
-    "refusal_rate": 1.0,
-    "cold_start_s": 0.385,
-    "warmup_ask_s": 11.257,
-    "latency_p50_s": 0.245,
-    "latency_p95_s": 0.245,
-    "mean_cost_per_request_usd": 0.0,
+    "refusal_rate": 0.067,
+    "cold_start_s": 0.432,
+    "warmup_ask_s": 3.901,
+    "latency_p50_s": 4.618,
+    "latency_p95_s": 26.119,
+    "mean_cost_per_request_usd": 0.007667,
     "api_metrics": {
-      "requests": 3,
-      "latency_p50_s": 0.0,
-      "latency_p95_s": 11.106,
-      "mean_cost_usd": 0.0005826666666666667,
-      "refusal_rate": 0.6666666666666666,
+      "requests": 32,
+      "latency_p50_s": 4.068,
+      "latency_p95_s": 10.052,
+      "mean_cost_usd": 0.00756059375,
+      "refusal_rate": 0.0625,
       "by_mode": {
         "agent": {
-          "n": 3,
-          "mean_latency_s": 3.702,
-          "mean_steps": 0.6666666666666666
+          "n": 32,
+          "mean_latency_s": 5.9864375,
+          "mean_steps": 4.125
         }
       }
-    },
-    "note": "Render free container was already warm (health 0.385s, warmup ask 11.257s HTTP 200). Requests 1-28 returned HTTP 503 after upstream Gemini free-tier quota was exhausted on Render (with no active fallback); requests 29-30 succeeded in 0.15s/0.24s via deterministic period-mismatch refusal."
+    }
   },
   "qa_psx_v2_dense": {
     "agent": {
