@@ -16,7 +16,7 @@ Rubric reminder: every member must present a part and explain the architecture, 
 ## 10-Step Live Demo Script (10 minutes)
 
 1. **Warm up the Render API (~1 min if sleeping):**
-   Open `https://mizan-ai-api-wap0.onrender.com/health` first (so Render wakes from its 15-minute free-tier sleep) and confirm `{"status":"ok","store":"memory","llm":"gemini-3.5-flash-lite","documents":9}`, then open **`https://mmizan-ai.netlify.app/`** and wait for the top-right chip to show **`9 reports`**.
+   Open `https://mizan-ai-w73m.onrender.com/health` first (so Render wakes from its 15-minute free-tier sleep) and confirm `{"status":"ok","store":"memory","llm":"gemini-3.5-flash-lite","documents":9}`, then open **`https://mmizan-ai.netlify.app/`** and wait for the top-right chip to show **`9 reports`**.
 2. **Ask a lookup (green number → page boxed):**
    In **Ask**, query *"What was Lucky Cement's revenue in FY2026?"*. Show the **green** `reported_figures` chip (grounded directly in the filing), click the citation chip, and show the PDF page viewer opening with the exact line highlighted/boxed.
 3. **Ask a ratio (blue number + formula):**
