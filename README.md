@@ -1,55 +1,42 @@
-# Mizan AI: an agentic analyst for Pakistan Stock Exchange filings
+# Mizan AI — Agentic Financial Analyst for Pakistan Stock Exchange Filings
 
-**AI-4009 Generative AI · Assignment 4 (final project) · R&D Product track**
-Usman Bari (23i-0680) · Syed Burhan Ahmad (23i-0757) · Section A · FAST-NUCES Islamabad
+An end-to-end production-ready financial analyst and market-monitoring platform for listed companies on the Pakistan Stock Exchange (PSX). Ask questions about annual or quarterly filings to receive **three-part grounded answers with exact page citations**, where every number is **verified and calculated deterministically by Python code rather than the LLM**, compare companies, track share prices and technicals, and receive **Telegram or email alerts** on newly published filings.
 
-Ask a question about a listed company's annual or quarterly report. You get an answer with **page citations**, and every number is **calculated by code, not by the language model**. Watch a company and get a **Telegram or email alert** when it publishes new results.
+Built by Usman Bari & Syed Burhan Ahmad · [Live Web App](https://mmizan-ai.netlify.app/) · [Live API (`/health`)](https://mizan-ai-w73m.onrender.com/health) · [Research Paper (`paper/mizan_paper.pdf`)](paper/mizan_paper.pdf) · [Architecture](docs/ARCHITECTURE.md) · [Deploy](docs/DEPLOY.md) · [AI Card](docs/AI_CARD.md) · [AI Tools Declaration](docs/AI_TOOLS_DECLARATION.md) · [Error Analysis](docs/ERROR_ANALYSIS.md)
 
-**Live app:** Frontend https://mmizan-ai.netlify.app/ · API https://mizan-ai-w73m.onrender.com (`/health`) · traces in Langfuse · **Paper:** `paper/mizan_paper.pdf` · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Deploy](docs/DEPLOY.md) · [AI card](docs/AI_CARD.md) · [AI tools declaration](docs/AI_TOOLS_DECLARATION.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
+## Production Architecture & Live Deployment
 
-## Deployment notes
+- **Frontend (Netlify static export):** Deployed at https://mmizan-ai.netlify.app/ across 6 routes (`/`, `/compare`, `/documents`, `/eval`, `/trends`, `/watchlist`).
+- **Backend (Render Docker — Oregon, US West):** Deployed at https://mizan-ai-w73m.onrender.com (`backend/Dockerfile.render`), serving 9 preloaded PSX filings via `bm25x` within the 512 MB memory footprint, with automatic fallback from `gemini-3.5-flash-lite` to Groq (`openai/gpt-oss-120b`) and OpenTelemetry traces exported to Langfuse Cloud v4.
+  - Offline retrieval/QA ablation confirmed no statistically significant difference in end-to-end agent accuracy between `bm25` and `hybridx` (McNemar $p = 1.0$ across all 243 questions, `eval/results/summary.json`).
+- **Automated Daily Market Data:** A scheduled GitHub Actions workflow (`.github/workflows/market-data.yml`, Mon–Fri at 16:30 PKT after PSX close) refreshes closing prices for 14 PSX tickers via Playwright and updates `backend/market_cache/`, allowing Render to serve daily PSX price charts, EMA/RSI, and reaction windows without running headless Chromium in the API container.
+- **Live End-to-End Reliability (`eval/results/deployed_metrics.json`):** Verified 30/30 (`100%`) HTTP `200` responses across stratified `lookup`, `ratio`, `cross_company`, and `unanswerable` queries (`p50 = 4.62s`, `p95 = 26.12s`, `10%` Groq fallback, `$0.00767/request`).
 
-- Render free tier (512 MB RAM) runs the `bm25x` retriever (no dense embedding model in RAM); offline evaluation used `hybridx`, and agent accuracy did not differ significantly between `bm25` and `hybridx` (McNemar $p = 1.0$ across all 243 questions, [summary.json](eval/results/summary.json) `psx_v2_retrieval_qa`).
-- Live PSX share prices (**Trends**) require Playwright/Chromium, so live scraping runs in the local/Docker build rather than on the Render free container.
-- Render free tier sleeps after 15 minutes of inactivity; the first request after idle takes ~1 minute to cold-start.
-- Hugging Face Docker Spaces required a paid PRO plan, so the backend moved to Render Free (`backend/Dockerfile.render`) with Netlify static export (`frontend/out`) for the frontend.
+## Key Capabilities
 
-## Status (Assignment 4)
+| Area | Capabilities | Status |
+|---|---|---|
+| **Document Ingestion & Parsing** | Upload PDFs or fetch latest reports directly from `dps.psx.com.pk`; row-preserving extraction with OCR fallback and chunking | Complete |
+| **Agentic Q&A & Verification** | 4 modes (`closed_book`, `rag_direct`, `rag_calc`, tool-calling `agent`) with three-part answers, evidence trail, inline page-citation & grounding checks, multi-turn sessions, and deterministic unanswerable refusals | Complete |
+| **Deterministic Ratios & AST Calculator** | Safe AST math engine (`mizan/calculator.py`) + ratio library (`mizan/ratios.py`) with period, basis, missing-operand, and zero-base safeguards | Complete |
+| **Compare & Market Trends** | Cross-company 2–4 ticker financial comparison (`/compare`), PSX share price charts, EMA/RSI indicators, P/E, and earnings-date price reaction (`/trends`) | Complete |
+| **Structured Extraction & Watchlist Alerts** | Schema-validated financial highlight extraction (`gemini-3.5-flash-lite` + rule/column fallback), Celery + Redis polling, diff computation in code, and Telegram/email notifications (held for review on failed validation) | Complete |
+| **Evaluation & Observability** | Full benchmark suite (`eval/`), 3 repeated runs per condition (`n=729` per mode), retriever ablations, cross-model comparison, 2-rater human evaluation, Langfuse tracing, and 128 automated backend tests + CI | Complete |
 
-| Area | Status |
-|---|---|
-| Ask with three-part answers, evidence trail, refusals, follow-up questions in a session | Done |
-| Compare (2–4 companies), Trends, Reports, Watchlist + Telegram/email alerts (held for review when figures fail a check) | Done |
-| Evaluation: retrieval, QA modes, RQ1 stages, RQ2 transfer, RQ3 abstention, extraction, robustness/safety, alerts, human evaluation, agent tool metrics | Done; robustness, alerts and human ratings are filled in by the scripts below |
-| Repeated runs (3 per condition) | Run 1 complete; 3-fold mean ± std reported; runs 2–3 in progress (`--only-run`) |
-| Deployment, Langfuse traces, CI | See docs/DEPLOY.md |
-
-## Reproduce the paper's results (no API calls)
+## Reproduce Evaluation Results (No API Calls)
 ```bash
-make results          # = python eval/score_stages.py && python eval/score_folds.py && python eval/agent_metrics.py && python eval/make_results.py
+make results          # runs score_stages.py, score_folds.py, agent_metrics.py, and make_results.py (tables + figures)
 ```
-Tables are written to `eval/results/tables/` (markdown + CSV); every number comes from the logged runs in `eval/results/*.jsonl`.
+All tables (`eval/results/tables/`) and figures (`eval/results/figures/`) are generated deterministically from the logged runs in `eval/results/*.jsonl` and `eval/results/summary.json`.
 
-To re-run experiments (needs `MIZAN_LLM_API_KEY`, resumable, stops cleanly at the free-tier quota):
+To re-run live experiments from scratch (requires `MIZAN_LLM_API_KEY`; all runners are resumable):
 ```bash
-python -u eval/run_qa.py --dataset psx_v2 --modes rag_direct rag_calc agent --retriever hybridx --only-run 2
+python -u eval/run_qa.py --dataset psx_v2 --modes rag_direct rag_calc agent --retriever hybridx --runs 3
 python eval/build_robustness.py && python -u eval/run_robustness.py
 python -u eval/run_alerts.py
-python eval/human_eval.py sample   # then both raters fill eval/data/human_eval/rater_*.csv
-python eval/human_eval.py score
+python -u eval/run_deployed.py --api-url https://mizan-ai-w73m.onrender.com
+python eval/human_eval.py sample && python eval/human_eval.py score
 ```
-
-## What works in this version (Assignment 3)
-
-| ID | Feature | Status |
-|---|---|---|
-| F1 | Get reports: upload a PDF, or fetch the latest reports for a PSX symbol from dps.psx.com.pk | ✅ |
-| F2 | Parse PDFs: row-preserving text, OCR fallback, chunking | ✅ |
-| F3 | Ask questions in 4 modes (closed-book, RAG, RAG + calculator, tool-calling agent), with citations, a calculator trace and a grounding check | ✅ |
-| F4 | Extract financial highlights into a validated schema (LLM or rules), with deterministic checks | ✅ |
-| F5 | Watchlist → scheduled PSX polling → extraction → change % computed in code → Telegram / email alert | ✅ |
-| F6 | Evaluation dashboard + live latency / cost metrics | ✅ |
-| X1–X4 | Urdu queries and voice, red-flag detector, multi-company comparison charts, QLoRA fine-tuning | Assignment 4 |
 
 ## Architecture
 
@@ -96,7 +83,7 @@ docker compose up --build
 
 ### Tests
 ```bash
-cd backend && pytest -q          # 104 unit + functional tests, no network needed
+cd backend && pytest -q          # 128 unit + functional tests, no network needed
 ```
 
 ## Evaluation
@@ -133,6 +120,7 @@ Dev/test hygiene: 10 FinanceBench questions (`eval/data/financebench_split.json`
 - **PSX v2 Open Retrieval R@5 (`9 filings`)**: `bm25` **0.053** · `dense` **0.507** · `hybridx` **0.629**.
 - **PSX v2 QA (`hybridx`, n=243, 3 runs each, mean ± std)**: `rag_direct` **0.575 ± 0.023** (halluc 0.140) · `rag_calc` **0.530 ± 0.006** (halluc 0.046) · **`agent`** **0.877 ± 0.015** overall / **0.952 ± 0.011** answerable (halluc **0.030**, formula/arithmetic **1.000**, abstention precision **0.97**, McNemar $p<10^{-4}$ vs both RAG baselines). `agent | bm25`: **0.885** (p = 1.0 vs hybridx) · `agent | dense`: **0.881**.
 - **Human evaluation (75 answers, 2 raters)**: quadratic Cohen's κ correctness **0.72**, groundedness **0.67**, clarity **0.49**; automatic grader vs human consensus 0.747 agreement.
+- **Deployed Render API (`https://mizan-ai-w73m.onrender.com`, n=30)**: **30/30 (`100%`)** HTTP `200`, `p50 = 4.62s`, `10%` Groq fallback, `$0.00767/request`.
 - **PSX Structured Extraction (`n=120`, 20 reports)**: `rules` **0.342** → `rules+columns` **0.683** (\$0.00) · `gemini-3.5-flash-lite` **0.908** (held-out **0.939**, \$0.00405/report).
 
 ⚠ The FinanceBench glossary was written after reading 8 BM25 failures from the test split, so its FinanceBench gain is re-checked independently on the unseen PSX corpus.
@@ -151,11 +139,12 @@ backend/mizan/
   alerts/                watcher (diff + summary) and notifiers (Telegram, email)
   store.py               MemoryStore (disk persistence + facts table + conflict detection) / PgStore
   worker.py              Celery worker + 30-min beat schedule
-backend/tests/           104 unit + functional tests (scripted fake LLM)
-eval/                    experiment scripts, data, results, notebooks; `make results` rebuilds the tables
+backend/tests/           128 unit + functional tests (scripted fake LLM)
+eval/                    experiment scripts, data, results, figures, notebooks; `make results` rebuilds tables & plots
 paper/                   IEEE research paper (LaTeX source + PDF)
-frontend/                Next.js app (Ask · Reports · Watchlist · Evaluation)
-docs/                    error analysis, proposal results, demo + viva guide, AI tool declaration
+frontend/                Next.js app (Ask · Compare · Trends · Watchlist · Documents · Eval)
+.github/workflows/       CI test runner + daily automated PSX market-cache sync
+docs/                    architecture, deploy guide, error analysis, AI card, demo walkthrough, AI tool declaration
 ```
 
 ## Responsible use
