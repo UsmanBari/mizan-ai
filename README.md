@@ -5,7 +5,7 @@ Usman Bari (23i-0680) · Syed Burhan Ahmad (23i-0757) · Section A · FAST-NUCES
 
 Ask a question about a listed company's annual or quarterly report. You get an answer with **page citations**, and every number is **calculated by code, not by the language model**. Watch a company and get a **Telegram or email alert** when it publishes new results.
 
-**Live app:** Frontend https://mmizan-ai.netlify.app/ · API https://mizan-ai-api-wap0.onrender.com (`/health`) · traces in Langfuse · **Paper:** `paper/mizan_paper.pdf` · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Deploy](docs/DEPLOY.md) · [AI card](docs/AI_CARD.md) · [AI tools declaration](docs/AI_TOOLS_DECLARATION.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
+**Live app:** Frontend https://mmizan-ai.netlify.app/ · API https://mizan-ai-w73m.onrender.com (`/health`) · traces in Langfuse · **Paper:** `paper/mizan_paper.pdf` · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Deploy](docs/DEPLOY.md) · [AI card](docs/AI_CARD.md) · [AI tools declaration](docs/AI_TOOLS_DECLARATION.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
 
 ## Deployment notes
 
