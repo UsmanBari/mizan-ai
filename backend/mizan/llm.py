@@ -61,6 +61,15 @@ class LLMReply:
     model: str = ""
 
 
+def _error_detail(exc: Exception, limit: int = 300) -> str:
+    """Include raw HTTP error body when the OpenAI SDK omits JSON-list responses."""
+    msg = str(exc)
+    body = getattr(getattr(exc, "response", None), "text", None)
+    if isinstance(body, str) and body.strip() and body.strip() not in msg:
+        msg = f"{msg} | {' '.join(body.split())}"
+    return msg[:limit]
+
+
 class LLM:
     def __init__(self, base_url: str | None = None, api_key: str | None = None,
                  model: str | None = None, price_in: float | None = None,
@@ -128,13 +137,14 @@ class LLM:
             else:
                 dt_err = time.perf_counter() - t0
                 fb = self._get_groq_fallback() if _allow_fallback else None
+                err_detail = _error_detail(e)
                 log_llm_call(
                     model=self.model, prompt_version=pv, mode=mode, latency_s=dt_err,
-                    error=str(e)[:300], fallback=bool(fb),
+                    error=err_detail, fallback=bool(fb),
                 )
                 if fb is not None:
                     log.warning("Primary LLM (%s) failed (%s); retrying once with Groq fallback (%s)",
-                                self.model, str(e)[:120], fb.model)
+                                self.model, err_detail[:220], fb.model)
                     rep = fb.chat(messages, tools=tools, temperature=temperature,
                                   max_tokens=max_tokens, json_mode=json_mode, _allow_fallback=False)
                     rep.fallback = True

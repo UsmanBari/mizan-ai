@@ -135,3 +135,13 @@ def test_retriever_kind_bm25x_override(monkeypatch):
     assert isinstance(retr, ExpandedRetriever)
     assert retr.name == "bm25x"
     services.reset_retriever()
+
+
+def test_error_detail_includes_response_body():
+    from mizan.llm import _error_detail
+
+    exc = RuntimeError("Error code: 400")
+    exc.response = SimpleNamespace(text='[{"error": {"message": "User location is not supported"}}]')
+    detail = _error_detail(exc)
+    assert "Error code: 400" in detail
+    assert "User location is not supported" in detail
